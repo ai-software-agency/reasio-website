@@ -126,7 +126,7 @@ const Home = () => {
                       Other AI tools
                     </span>
                   </th>
-                  <th className="text-left py-3 font-normal text-muted-foreground uppercase tracking-wider text-xs">
+                  <th className="text-left py-3 font-medium text-foreground uppercase tracking-wider text-xs">
                     <span className="inline-flex items-center gap-2">
                       <span className="w-3 h-3 bg-foreground" />
                       Reasio
@@ -137,23 +137,23 @@ const Home = () => {
               <tbody>
                 <tr className="border-b border-border/30">
                   <td className="py-4 pr-8 text-muted-foreground">Prompts & embeddings</td>
-                  <td className="py-4 text-foreground">Versioned skills (code)</td>
+                  <td className="py-4 text-foreground font-medium">Versioned skills (code)</td>
                 </tr>
                 <tr className="border-b border-border/30">
                   <td className="py-4 pr-8 text-muted-foreground">Opaque generation</td>
-                  <td className="py-4 text-foreground">Bounded synthesis</td>
+                  <td className="py-4 text-foreground font-medium">Bounded synthesis</td>
                 </tr>
                 <tr className="border-b border-border/30">
                   <td className="py-4 pr-8 text-muted-foreground">Answers</td>
-                  <td className="py-4 text-foreground">Judgments</td>
+                  <td className="py-4 text-foreground font-medium">Judgments</td>
                 </tr>
                 <tr className="border-b border-border/30">
                   <td className="py-4 pr-8 text-muted-foreground">None or post-hoc</td>
-                  <td className="py-4 text-foreground">Full reasoning trace</td>
+                  <td className="py-4 text-foreground font-medium">Full reasoning trace</td>
                 </tr>
                 <tr>
                   <td className="py-4 pr-8 text-muted-foreground">Guess → verify</td>
-                  <td className="py-4 text-foreground">Confidence bounds</td>
+                  <td className="py-4 text-foreground font-medium">Confidence bounds</td>
                 </tr>
               </tbody>
             </table>
