@@ -119,13 +119,11 @@ const Home = () => {
           
           {/* Four-step flow */}
           <div className="grid md:grid-cols-4 gap-6 md:gap-4 relative">
-            {/* Connecting line - desktop only */}
-            <div className="hidden md:block absolute top-4 left-[12.5%] right-[12.5%] h-px bg-border" />
             
             {/* Step 1 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground">1</span>
+                <span className="text-sm font-mono text-foreground pl-2">1</span>
                 <div className="flex items-center gap-3 mt-2">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <DatabaseZap className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
@@ -141,7 +139,7 @@ const Home = () => {
             {/* Step 2 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground">2</span>
+                <span className="text-sm font-mono text-foreground pl-2">2</span>
                 <div className="flex items-center gap-3 mt-2">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <GitFork className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
@@ -157,7 +155,7 @@ const Home = () => {
             {/* Step 3 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground">3</span>
+                <span className="text-sm font-mono text-foreground pl-2">3</span>
                 <div className="flex items-center gap-3 mt-2">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <TextCursorInput className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
@@ -173,7 +171,7 @@ const Home = () => {
             {/* Step 4 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground">4</span>
+                <span className="text-sm font-mono text-foreground pl-2">4</span>
                 <div className="flex items-center gap-3 mt-2">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <Layers className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
