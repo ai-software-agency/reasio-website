@@ -3,7 +3,7 @@ import { LogoMark } from "@/components/logos/LogoMark";
 import { HeroDiagram } from "@/components/HeroDiagram";
 import { HeroTypingAnimation } from "@/components/HeroTypingAnimation";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, DatabaseZap, GitFork, TextCursorInput, Layers } from "lucide-react";
 
 const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
   <div className="mb-8">
@@ -128,6 +128,9 @@ const Home = () => {
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">1</span>
                 <h3 className="font-medium text-foreground text-sm">Connect data</h3>
               </div>
+              <div className="pl-11 md:pl-0 mb-2">
+                <DatabaseZap className="w-4 h-4 text-muted-foreground/70" strokeWidth={1.5} />
+              </div>
               <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
                 Connect databases, APIs, or platforms using secure, read-only credentials.
               </p>
@@ -138,6 +141,9 @@ const Home = () => {
               <div className="flex items-center gap-3 mb-3 bg-background relative z-10 pr-2">
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">2</span>
                 <h3 className="font-medium text-foreground text-sm">Understand structure</h3>
+              </div>
+              <div className="pl-11 md:pl-0 mb-2">
+                <GitFork className="w-4 h-4 text-muted-foreground/70" strokeWidth={1.5} />
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
                 Reasio scans schemas and relationships so queries are grounded in how your data actually works.
@@ -150,6 +156,9 @@ const Home = () => {
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">3</span>
                 <h3 className="font-medium text-foreground text-sm">Ask questions</h3>
               </div>
+              <div className="pl-11 md:pl-0 mb-2">
+                <TextCursorInput className="w-4 h-4 text-muted-foreground/70" strokeWidth={1.5} />
+              </div>
               <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
                 Ask operational questions in natural language. Reasio synthesizes executable logic against live data.
               </p>
@@ -160,6 +169,9 @@ const Home = () => {
               <div className="flex items-center gap-3 mb-3 bg-background relative z-10 pr-2">
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">4</span>
                 <h3 className="font-medium text-foreground text-sm">Capture expertise</h3>
+              </div>
+              <div className="pl-11 md:pl-0 mb-2">
+                <Layers className="w-4 h-4 text-muted-foreground/70" strokeWidth={1.5} />
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
                 Turn validated reasoning into reusable skills that persist beyond individual answers.
