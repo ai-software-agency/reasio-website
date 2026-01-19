@@ -87,58 +87,41 @@ export const HeroTypingAnimation = () => {
   const isFading = phase === 'fading';
 
   return (
-    <section>
-      <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
-        <div className="max-w-3xl mb-20">
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground mb-6">
-            Operational reasoning, made executable.
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
-            Connect your databases and APIs. Ask real operational questions. Turn expert logic into repeatable,
-            auditable decisions.
-          </p>
-        </div>
-
-        {/* Typing Animation Container */}
-        <div className="mt-16">
-          <div className={`transition-opacity duration-300 ${isFading ? 'opacity-30' : 'opacity-100'}`}>
-            {/* Ask label + question */}
-            <div className="mb-6">
-              <span className="text-muted-foreground font-mono text-sm">Ask:</span>
-              <div className="font-mono text-lg md:text-xl text-foreground mt-2 min-h-[3.5rem] md:min-h-[2rem]">
-                {displayedText}
-                <span className="inline-block w-0.5 h-5 bg-foreground ml-0.5 animate-pulse" />
-              </div>
-            </div>
-
-            {/* Synthesizing + Result indicators (shared space) */}
-            <div className="h-20 font-mono text-sm">
-              {phase === 'synthesizing' && (
-                <span className="text-xs text-muted-foreground/60 animate-fade-in">
-                  Synthesizing against connected data + skills…
-                </span>
-              )}
-              {phase === 'showing-results' && (
-                <div className="space-y-1">
-                  {resultIndicators.map((indicator, index) => (
-                    <div
-                      key={index}
-                      className={`transition-all duration-200 text-foreground ${
-                        index < visibleResultCount
-                          ? 'opacity-100 translate-y-0'
-                          : 'opacity-0 -translate-y-1'
-                      }`}
-                    >
-                      {indicator}
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+    <div className={`transition-opacity duration-300 ${isFading ? 'opacity-30' : 'opacity-100'}`}>
+      {/* Ask label + question */}
+      <div className="mb-6">
+        <span className="text-muted-foreground font-mono text-sm">Ask:</span>
+        <div className="font-mono text-lg md:text-xl text-foreground mt-2 min-h-[3.5rem] md:min-h-[2rem]">
+          {displayedText}
+          <span className="inline-block w-0.5 h-5 bg-foreground ml-0.5 animate-pulse" />
         </div>
       </div>
-    </section>
+
+      {/* Synthesizing + Result indicators (shared space) */}
+      <div className="h-20 font-mono text-sm">
+        {phase === 'synthesizing' && (
+          <span className="text-xs text-muted-foreground/60 animate-fade-in">
+            Synthesizing against connected data + skills…
+          </span>
+        )}
+        {phase === 'showing-results' && (
+          <div className="space-y-1">
+            {resultIndicators.map((indicator, index) => (
+              <div
+                key={index}
+                className={`transition-all duration-200 text-foreground ${
+                  index < visibleResultCount
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 -translate-y-1'
+                }`}
+              >
+                {indicator}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 
