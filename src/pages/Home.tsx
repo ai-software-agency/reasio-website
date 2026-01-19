@@ -1,4 +1,3 @@
-import { WordmarkPrimary } from "@/components/logos/WordmarkPrimary";
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { LogoMark } from "@/components/logos/LogoMark";
 import { HeroDiagram } from "@/components/HeroDiagram";
@@ -12,8 +11,9 @@ const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }
   </div>
 );
 
+// Feature blocks - no borders, just spacing and typography
 const FeatureBlock = ({ title, description }: { title: string; description: string }) => (
-  <div className="border-l-2 border-foreground pl-6 py-2">
+  <div className="py-2">
     <h3 className="font-semibold text-foreground mb-2 text-base">{title}</h3>
     <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
   </div>
@@ -21,7 +21,7 @@ const FeatureBlock = ({ title, description }: { title: string; description: stri
 
 const RoleCard = ({ role, description }: { role: string; description: string }) => (
   <div className="flex items-start gap-4">
-    <div className="w-2.5 h-2.5 bg-foreground mt-1.5 flex-shrink-0" />
+    <div className="w-1.5 h-1.5 bg-foreground mt-2 flex-shrink-0" />
     <div>
       <h3 className="font-semibold text-foreground mb-1">{role}</h3>
       <p className="text-sm text-muted-foreground">{description}</p>
@@ -52,10 +52,10 @@ const Home = () => {
       {/* Spacer for fixed header */}
       <div className="h-20" />
 
-      {/* Hero */}
-      <section className="border-b-2 border-foreground">
+      {/* Hero — no heavy border, let it breathe */}
+      <section>
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
-          <div className="max-w-3xl mb-16">
+          <div className="max-w-3xl mb-20">
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground mb-6">
               Operational reasoning, made executable.
             </h1>
@@ -69,14 +69,14 @@ const Home = () => {
             </Button>
           </div>
 
-          {/* Hero Diagram - THE system diagram */}
-          <HeroDiagram className="mt-16 pt-16 border-t-2 border-foreground" />
+          {/* Hero Diagram - THE system diagram, calm and structural */}
+          <HeroDiagram className="mt-16" />
         </div>
       </section>
 
-      {/* Section 1 — What Reasio Does */}
-      <section className="border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
+      {/* Section 1 — What Reasio Does — increased vertical breathing room */}
+      <section className="border-t border-border">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader title="Understand problems. Fix them. Don't start over." />
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
             Reasio helps teams answer complex operational questions, monitor conditions continuously, and safely
@@ -85,11 +85,11 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Section 2 — Why Reasio Is Different - NO diagrams, just structured blocks */}
-      <section className="border-b border-border">
+      {/* Section 2 — Why Reasio Is Different — no vertical dividers */}
+      <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader title="Most AI tools give answers you can't explain." subtitle="Reasio shows its work." />
-          <div className="grid md:grid-cols-3 gap-8 md:gap-12">
+          <div className="grid md:grid-cols-3 gap-12 md:gap-16">
             <FeatureBlock
               title="Skills, not prompts"
               description="Expert reasoning is stored as skills—real code that can be versioned, tested, and validated."
@@ -106,57 +106,45 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Section 3 — Skills, Synthesis, Judgments - numbered flow, not boxes */}
-      <section className="border-b border-border bg-muted/20">
+      {/* Section 3 — How Reasio works — simplified, one sentence per step */}
+      <section className="border-t border-border bg-muted/10">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader title="How Reasio works" />
           <div className="grid md:grid-cols-3 gap-12 md:gap-16">
-            <div className="space-y-4">
-              <div className="flex items-baseline gap-4">
-                <span className="text-4xl font-semibold text-foreground font-display">1</span>
-                <h3 className="font-semibold text-foreground text-lg">Skills</h3>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Executable units of expert logic. Each skill encodes a specific piece of domain knowledge as validated,
-                versioned code.
+            <div>
+              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">1. Skills</span>
+              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                Expert logic encoded as versioned, validated code.
               </p>
             </div>
-            <div className="space-y-4">
-              <div className="flex items-baseline gap-4">
-                <span className="text-4xl font-semibold text-foreground font-display">2</span>
-                <h3 className="font-semibold text-foreground text-lg">Synthesis</h3>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Composes skills against live data to reach conclusions. The composition is deterministic and fully
-                traceable.
+            <div>
+              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">2. Synthesis</span>
+              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                Skills composed against live data, deterministically.
               </p>
             </div>
-            <div className="space-y-4">
-              <div className="flex items-baseline gap-4">
-                <span className="text-4xl font-semibold text-foreground font-display">3</span>
-                <h3 className="font-semibold text-foreground text-lg">Judgments</h3>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Reusable outputs with full provenance. Every judgment logs what skills were used, what data was
-                evaluated, and why.
+            <div>
+              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">3. Judgments</span>
+              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
+                Reusable outputs with full provenance and audit trails.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 4 — Execution Roles - icon + label, no diagrams */}
-      <section className="border-b border-border">
+      {/* Section 4 — Execution Roles — text-first, minimal */}
+      <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader title="One system. Different execution roles." />
           <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-8">
             <RoleCard
               role="Analyst"
-              description="Answers questions using skills. Queries data, applies logic, and returns structured conclusions."
+              description="Answers questions using skills. Queries data, applies logic, returns structured conclusions."
             />
             <RoleCard
               role="Monitor"
-              description="Watches conditions continuously. Evaluates thresholds and triggers alerts or downstream actions."
+              description="Watches conditions continuously. Evaluates thresholds, triggers alerts or downstream actions."
             />
             <RoleCard
               role="Operator"
@@ -169,8 +157,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Section 5 — Explainability — one log artifact, BIG */}
-      <section className="border-b-2 border-foreground bg-muted/20">
+      {/* Section 5 — Trace Log — simple monospace block, no decoration */}
+      <section className="border-t border-border bg-muted/10">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-24 md:py-32">
           <SectionHeader title="Every decision has a trail" />
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mb-12">
@@ -178,44 +166,22 @@ const Home = () => {
             audit, trust, and improve the system over time.
           </p>
           
-          {/* Hero artifact - the trace log */}
-          <div className="border-2 border-foreground bg-background max-w-2xl">
-            {/* Artifact header rail */}
-            <div className="border-b-2 border-foreground px-6 py-3 bg-foreground text-background flex items-center gap-3">
-              <div className="w-2 h-2 bg-background" />
-              <span className="text-xs font-semibold uppercase tracking-widest">Trace Log</span>
-              <span className="ml-auto font-mono text-xs opacity-70">2024-01-15 14:32:07 UTC</span>
-            </div>
-            
-            {/* Log content - larger, more whitespace */}
-            <div className="p-8 font-mono text-base space-y-4">
-              <div className="flex justify-between items-baseline py-2 border-b border-border">
-                <span className="text-muted-foreground text-sm">judgment</span>
-                <span className="text-foreground font-semibold text-lg">quota_exceeded</span>
-              </div>
-              <div className="flex justify-between items-baseline py-2 border-b border-border">
-                <span className="text-muted-foreground text-sm">confidence</span>
-                <span className="text-foreground font-semibold">0.94</span>
-              </div>
-              <div className="flex justify-between items-baseline py-2 border-b border-border">
-                <span className="text-muted-foreground text-sm">skills_used</span>
-                <span className="text-foreground">[usage_trend, threshold_check]</span>
-              </div>
-              <div className="flex justify-between items-baseline py-2 border-b border-border">
-                <span className="text-muted-foreground text-sm">data_sources</span>
-                <span className="text-foreground">[metrics_api, config_store]</span>
-              </div>
-              <div className="flex justify-between items-baseline py-2">
-                <span className="text-muted-foreground text-sm">trace_id</span>
-                <span className="text-foreground">8f3a2b1c</span>
-              </div>
+          {/* Trace log — simple, trustworthy, like a raw log */}
+          <div className="border border-border bg-background max-w-xl font-mono text-sm">
+            <div className="p-6 space-y-2 text-muted-foreground">
+              <div>judgment: <span className="text-foreground">quota_exceeded</span></div>
+              <div>confidence: <span className="text-foreground">0.94</span></div>
+              <div>skills: <span className="text-foreground">[usage_trend, threshold_check]</span></div>
+              <div>sources: <span className="text-foreground">[metrics_api, config_store]</span></div>
+              <div>trace_id: <span className="text-foreground">8f3a2b1c</span></div>
+              <div className="text-muted-foreground/60 pt-2">2024-01-15 14:32:07 UTC</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Closing Section */}
-      <section className="border-b border-border">
+      <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28 text-center">
           <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-4">
             Turn expert reasoning into something that runs.
