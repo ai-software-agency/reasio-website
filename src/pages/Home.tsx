@@ -136,24 +136,24 @@ const Home = () => {
               </thead>
               <tbody>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-8 text-muted-foreground">Prompts & embeddings</td>
-                  <td className="py-4 text-foreground font-medium">Versioned skills (code)</td>
+                  <td className="py-3 pr-8 text-muted-foreground">Prompts & embeddings</td>
+                  <td className="py-3 text-foreground font-medium">Versioned skills (code)</td>
                 </tr>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-8 text-muted-foreground">Opaque generation</td>
-                  <td className="py-4 text-foreground font-medium">Bounded synthesis</td>
+                  <td className="py-3 pr-8 text-muted-foreground">Opaque generation</td>
+                  <td className="py-3 text-foreground font-medium">Bounded synthesis</td>
                 </tr>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-8 text-muted-foreground">Answers</td>
-                  <td className="py-4 text-foreground font-medium">Judgments</td>
+                  <td className="py-3 pr-8 text-muted-foreground">Answers</td>
+                  <td className="py-3 text-foreground font-medium">Judgments</td>
                 </tr>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-8 text-muted-foreground">None or post-hoc</td>
-                  <td className="py-4 text-foreground font-medium">Full reasoning trace</td>
+                  <td className="py-3 pr-8 text-muted-foreground">None or post-hoc</td>
+                  <td className="py-3 text-foreground font-medium">Full reasoning trace</td>
                 </tr>
                 <tr>
-                  <td className="py-4 pr-8 text-muted-foreground">Guess → verify</td>
-                  <td className="py-4 text-foreground font-medium">Confidence bounds</td>
+                  <td className="py-3 pr-8 text-muted-foreground">Guess → verify</td>
+                  <td className="py-3 text-foreground font-medium">Confidence bounds</td>
                 </tr>
               </tbody>
             </table>
