@@ -216,7 +216,7 @@ const Home = () => {
           </p>
           
           {/* Trace log — simple, trustworthy, like a raw log */}
-          <div className="border border-border bg-background max-w-xl font-mono text-sm">
+          <div className="border border-foreground/60 bg-background max-w-xl font-mono text-sm">
             <div className="p-6 space-y-2 text-muted-foreground">
               <div>judgment: <span className="text-foreground">quota_exceeded</span></div>
               <div>confidence: <span className="text-foreground">0.94</span></div>
