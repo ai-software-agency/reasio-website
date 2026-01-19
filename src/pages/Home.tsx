@@ -63,10 +63,7 @@ const Home = () => {
               Reasio captures expert logic as code and applies it across your systems—so every decision is explainable,
               auditable, and reusable.
             </p>
-            <p className="text-base text-muted-foreground/80 leading-relaxed mb-8 max-w-2xl">
-              Reasio captures expert logic as code and applies it across your systems—so every decision is explainable,
-              auditable, and reusable.
-            </p>
+            <div className="mb-8" />
             <Button className="gap-2">
               See how it works
               <ArrowRight className="w-4 h-4" />
