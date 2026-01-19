@@ -5,8 +5,19 @@ import WordmarkColon from './logos/WordmarkColon';
 import WordmarkArrow from './logos/WordmarkArrow';
 import WordmarkBoxed from './logos/WordmarkBoxed';
 import WordmarkSlash from './logos/WordmarkSlash';
+import WordmarkPipe from './logos/WordmarkPipe';
+import WordmarkHash from './logos/WordmarkHash';
+import WordmarkCaret from './logos/WordmarkCaret';
+import WordmarkTilde from './logos/WordmarkTilde';
+import WordmarkAt from './logos/WordmarkAt';
+import WordmarkUnderscore from './logos/WordmarkUnderscore';
+import WordmarkDoubleColon from './logos/WordmarkDoubleColon';
+import WordmarkDash from './logos/WordmarkDash';
+import WordmarkVersion from './logos/WordmarkVersion';
+import WordmarkCursor from './logos/WordmarkCursor';
+import WordmarkSemicolon from './logos/WordmarkSemicolon';
+import WordmarkAsterisk from './logos/WordmarkAsterisk';
 import LogoMark from './logos/LogoMark';
-
 interface ShowcaseCardProps {
   label: string;
   description?: string;
@@ -269,6 +280,99 @@ export const LogoShowcase = () => {
                 Favicon, app icon, social media avatar, and constrained spaces.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Extended Symbol Exploration */}
+        <section>
+          <h2 className="text-lg font-display font-medium mb-2">Extended Symbol Exploration</h2>
+          <p className="text-sm text-muted-foreground mb-6">
+            Minimal structural symbols suggesting versioned artifacts or execution units. 
+            Each symbol is optional and never overpowers the wordmark.
+          </p>
+          
+          {/* Delimiter Symbols */}
+          <h3 className="text-sm font-medium text-muted-foreground mb-4">Delimiters & Separators</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <ShowcaseCard label="Pipe Prefix" description="CLI argument separator, stream operator">
+              <WordmarkPipe size="lg" pipePosition="prefix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Pipe Suffix" description="Output redirection, pipeline">
+              <WordmarkPipe size="lg" pipePosition="suffix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Double Colon" description="Namespace scope resolution">
+              <WordmarkDoubleColon size="lg" colonPosition="prefix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Em Dash" description="Documentation flag style">
+              <WordmarkDash size="lg" dashStyle="em" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Double Dash" description="CLI long-form argument">
+              <WordmarkDash size="lg" dashStyle="double" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Semicolon" description="Statement termination, completion">
+              <WordmarkSemicolon size="lg" />
+            </ShowcaseCard>
+          </div>
+
+          {/* Version & Reference Symbols */}
+          <h3 className="text-sm font-medium text-muted-foreground mb-4">Version & Reference</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <ShowcaseCard label="Hash Prefix" description="Tag, issue reference, anchor">
+              <WordmarkHash size="lg" hashPosition="prefix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="At Symbol" description="Scoped package, user reference">
+              <WordmarkAt size="lg" atPosition="prefix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Caret Up" description="Version range, pointer">
+              <WordmarkCaret size="lg" caretStyle="up" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Tilde Prefix" description="Approximate version, home path">
+              <WordmarkTilde size="lg" tildePosition="prefix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Version v" description="Explicit version marker">
+              <WordmarkVersion size="lg" versionStyle="v" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Semver Style" description="Semantic version suffix">
+              <WordmarkVersion size="lg" versionStyle="semver" />
+            </ShowcaseCard>
+          </div>
+
+          {/* Execution & State Symbols */}
+          <h3 className="text-sm font-medium text-muted-foreground mb-4">Execution & State</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <ShowcaseCard label="Block Cursor" description="Active input, ready state">
+              <WordmarkCursor size="lg" cursorStyle="block" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Line Cursor" description="Minimal insertion point">
+              <WordmarkCursor size="lg" cursorStyle="line" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Underscore Suffix" description="Naming convention, incomplete">
+              <WordmarkUnderscore size="lg" underscorePosition="suffix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Underscore Prefix" description="Private/internal marker">
+              <WordmarkUnderscore size="lg" underscorePosition="prefix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Asterisk" description="Wildcard, modified state">
+              <WordmarkAsterisk size="lg" asteriskPosition="suffix" />
+            </ShowcaseCard>
+            
+            <ShowcaseCard label="Asterisk Superscript" description="Footnote, annotation style">
+              <WordmarkAsterisk size="lg" asteriskPosition="superscript" />
+            </ShowcaseCard>
           </div>
         </section>
       </main>
