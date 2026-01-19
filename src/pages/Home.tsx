@@ -129,7 +129,7 @@ const Home = () => {
                     <DatabaseZap className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
                   <span className="text-sm font-mono text-foreground">1</span>
-                  <h3 className="font-medium text-foreground text-sm">Connect data</h3>
+                  <h3 className="font-medium text-foreground text-sm">Connect your data.</h3>
                 </div>
                 {/* Desktop: number on top, icon + title below */}
                 <div className="hidden md:block">
@@ -138,12 +138,12 @@ const Home = () => {
                     <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                       <DatabaseZap className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                     </span>
-                    <h3 className="font-medium text-foreground text-sm">Connect data</h3>
+                    <h3 className="font-medium text-foreground text-sm">Connect your data.</h3>
                   </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                Connect databases, APIs, or platforms using secure, read-only credentials.
+                Bring your data as it is—databases, tools, and services. Reasio works directly with systems like BigQuery, Postgres, or Zendesk without copying or flattening your data.
               </p>
             </div>
             
@@ -156,7 +156,7 @@ const Home = () => {
                     <GitFork className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
                   <span className="text-sm font-mono text-foreground">2</span>
-                  <h3 className="font-medium text-foreground text-sm">Understand structure</h3>
+                  <h3 className="font-medium text-foreground text-sm">Teach Reasio how things relate.</h3>
                 </div>
                 {/* Desktop: number on top, icon + title below */}
                 <div className="hidden md:block">
@@ -165,12 +165,12 @@ const Home = () => {
                     <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                       <GitFork className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                     </span>
-                    <h3 className="font-medium text-foreground text-sm">Understand structure</h3>
+                    <h3 className="font-medium text-foreground text-sm">Teach Reasio how things relate.</h3>
                   </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                Reasio scans schemas and relationships so queries are grounded in how your data actually works.
+                Show Reasio how pieces of your data connect—like how customers relate to accounts, tickets, or events. You can do this visually or just describe it in plain language. Reasio builds a shared understanding of how your world works.
               </p>
             </div>
             
@@ -183,7 +183,7 @@ const Home = () => {
                     <TextCursorInput className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
                   <span className="text-sm font-mono text-foreground">3</span>
-                  <h3 className="font-medium text-foreground text-sm">Ask questions</h3>
+                  <h3 className="font-medium text-foreground text-sm">Ask questions and think together.</h3>
                 </div>
                 {/* Desktop: number on top, icon + title below */}
                 <div className="hidden md:block">
@@ -192,12 +192,12 @@ const Home = () => {
                     <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                       <TextCursorInput className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                     </span>
-                    <h3 className="font-medium text-foreground text-sm">Ask questions</h3>
+                    <h3 className="font-medium text-foreground text-sm">Ask questions and think together.</h3>
                   </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                Ask operational questions in natural language. Reasio synthesizes executable logic against live data.
+                Ask operational questions in natural language. If something is unclear, Reasio asks follow-up questions—like a colleague would—before reasoning against live data and showing its work.
               </p>
             </div>
             
@@ -210,7 +210,7 @@ const Home = () => {
                     <Layers className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
                   <span className="text-sm font-mono text-foreground">4</span>
-                  <h3 className="font-medium text-foreground text-sm">Capture expertise</h3>
+                  <h3 className="font-medium text-foreground text-sm">Reasio gets better the more you use it.</h3>
                 </div>
                 {/* Desktop: number on top, icon + title below */}
                 <div className="hidden md:block">
@@ -219,12 +219,12 @@ const Home = () => {
                     <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                       <Layers className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                     </span>
-                    <h3 className="font-medium text-foreground text-sm">Capture expertise</h3>
+                    <h3 className="font-medium text-foreground text-sm">Reasio gets better the more you use it.</h3>
                   </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                Turn validated reasoning into reusable skills that persist beyond individual answers.
+                As you work with Reasio, it learns from your decisions and explanations. Useful reasoning becomes reusable skills—with documentation and version control. So answers improve over time—like working with a teammate who keeps getting smarter.
               </p>
             </div>
           </div>
