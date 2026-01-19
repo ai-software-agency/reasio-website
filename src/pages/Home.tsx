@@ -121,16 +121,10 @@ const Home = () => {
               <thead>
                 <tr className="border-b border-border/50">
                   <th className="text-left py-3 pr-8 font-normal text-muted-foreground/70 uppercase tracking-wider text-xs">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="w-3 h-3 border border-muted-foreground/40" />
-                      Other AI tools
-                    </span>
+                    Other AI tools
                   </th>
-                  <th className="text-left py-3 font-medium text-foreground uppercase tracking-wider text-xs">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="w-3 h-3 bg-foreground" />
-                      Reasio
-                    </span>
+                  <th className="text-left py-3 font-medium text-foreground">
+                    <WordmarkBoxed size="sm" />
                   </th>
                 </tr>
               </thead>
