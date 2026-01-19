@@ -50,28 +50,33 @@ const RoleCard = ({
 const Home = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 py-4 flex items-center justify-between">
-          <WordmarkPrimary size="sm" weight="medium" />
-          <div className="flex items-center gap-6">
-            <a href="/brand" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              Brand
-            </a>
-            <Button variant="outline" size="sm">
-              Talk to us
-            </Button>
+      {/* Floating Navigation */}
+      <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
+        <nav className="max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-2xl shadow-sm">
+          <div className="px-6 py-3 flex items-center justify-between">
+            <WordmarkBoxed size="md" />
+            <div className="flex items-center gap-6">
+              <a href="/brand" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                Brand
+              </a>
+              <Button variant="outline" size="sm">
+                Talk to us
+              </Button>
+            </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
+
+      {/* Spacer for fixed header */}
+      <div className="h-20" />
 
       {/* Hero */}
       <section className="border-b border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
           <div className="max-w-3xl mb-12">
-            <div className="mb-6">
-              <WordmarkBoxed size="xl" />
-            </div>
+            <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-foreground mb-4">
+              reasio
+            </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-4">
               Operational reasoning, made executable.
             </p>
