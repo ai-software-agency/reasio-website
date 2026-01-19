@@ -60,13 +60,13 @@ export const HeroTypingAnimation = () => {
     if (visibleResultCount < resultIndicators.length) {
       const timeout = setTimeout(() => {
         setVisibleResultCount(prev => prev + 1);
-      }, 250);
+      }, 450);
       return () => clearTimeout(timeout);
     } else {
       // All results shown, pause then fade
       const timeout = setTimeout(() => {
         setPhase('fading');
-      }, 800);
+      }, 1800);
       return () => clearTimeout(timeout);
     }
   }, [phase, visibleResultCount]);
