@@ -13,19 +13,19 @@ const SkillArtifact = ({ label }: { label: string }) => (
 
 const FlowArrow = () => (
   <div className="hidden lg:flex items-center justify-center px-8">
-    <div className="flex items-center gap-1">
-      <div className="w-12 h-px bg-foreground/40" />
-      <ArrowRight className="w-4 h-4 text-foreground/40" strokeWidth={1.5} />
-    </div>
+    <svg width="64" height="16" viewBox="0 0 64 16" fill="none" className="text-foreground/40">
+      <line x1="0" y1="8" x2="56" y2="8" stroke="currentColor" strokeWidth="1" />
+      <path d="M56 8L50 4M56 8L50 12" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+    </svg>
   </div>
 );
 
 const MobileFlowArrow = () => (
   <div className="flex lg:hidden justify-center py-6">
-    <div className="flex flex-col items-center gap-1">
-      <div className="w-px h-6 bg-foreground/40" />
-      <ArrowRight className="w-4 h-4 text-foreground/40 rotate-90" strokeWidth={1.5} />
-    </div>
+    <svg width="16" height="40" viewBox="0 0 16 40" fill="none" className="text-foreground/40">
+      <line x1="8" y1="0" x2="8" y2="32" stroke="currentColor" strokeWidth="1" />
+      <path d="M8 32L4 26M8 32L12 26" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+    </svg>
   </div>
 );
 
