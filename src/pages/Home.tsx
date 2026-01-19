@@ -133,35 +133,12 @@ const Home = () => {
               </tbody>
             </table>
           </div>
+          <p className="text-sm text-muted-foreground mt-8 max-w-2xl">
+            Reasio does this by storing expert logic as skills, composing them deterministically against live data, and producing reusable judgments.
+          </p>
         </div>
       </section>
 
-      {/* Section 3 — How Reasio works — simplified, one sentence per step */}
-      <section className="border-t border-border bg-muted/10">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
-          <SectionHeader title="How Reasio works" />
-          <div className="grid md:grid-cols-3 gap-12 md:gap-16">
-            <div>
-              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">1. Skills</span>
-              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                Expert logic encoded as versioned, validated code.
-              </p>
-            </div>
-            <div>
-              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">2. Synthesis</span>
-              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                Skills composed against live data, deterministically.
-              </p>
-            </div>
-            <div>
-              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wide">3. Judgments</span>
-              <p className="text-sm text-muted-foreground leading-relaxed mt-2">
-                Reusable outputs with full provenance and audit trails.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Section 4 — Execution Roles — text-first, minimal */}
       <section className="border-t border-border">
