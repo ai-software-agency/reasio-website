@@ -39,7 +39,7 @@ const ArtifactCard = ({
     <p className="text-sm text-muted-foreground mb-6">{outcome}</p>
     
     {/* Artifact visual — looks like a judgment/log output */}
-    <div className="border border-border bg-muted/20 font-mono text-xs flex-1">
+    <div className="border border-foreground/60 bg-background font-mono text-xs flex-1">
       <div className="p-4 space-y-1.5">
         {fields.map((field, i) => (
           <div key={i} className="text-muted-foreground">
