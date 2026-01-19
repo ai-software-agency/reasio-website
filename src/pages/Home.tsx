@@ -85,23 +85,53 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Section 2 — Why Reasio Is Different — no vertical dividers */}
+      {/* Section 2 — Systems Comparison Table */}
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader title="Most AI tools give answers you can't explain." subtitle="Reasio shows its work." />
-          <div className="grid md:grid-cols-3 gap-12 md:gap-16">
-            <FeatureBlock
-              title="Skills, not prompts"
-              description="Expert reasoning is stored as skills—real code that can be versioned, tested, and validated."
-            />
-            <FeatureBlock
-              title="Traceable logic"
-              description="Every judgment includes a clear reasoning trace, so you can see exactly how a conclusion was reached."
-            />
-            <FeatureBlock
-              title="Confidence bounds"
-              description="Outputs include explicit confidence levels and uncertainty, so you know when to trust—and when to verify."
-            />
+          
+          {/* Comparison table — no outer border, no vertical lines, minimal */}
+          <div className="max-w-2xl">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-border/50">
+                  <th className="text-left py-3 pr-8 font-normal text-muted-foreground/70 uppercase tracking-wider text-xs">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="w-3 h-3 border border-muted-foreground/40" />
+                      Other AI tools
+                    </span>
+                  </th>
+                  <th className="text-left py-3 font-normal text-muted-foreground uppercase tracking-wider text-xs">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="w-3 h-3 bg-foreground" />
+                      Reasio
+                    </span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b border-border/30">
+                  <td className="py-4 pr-8 text-muted-foreground">Prompts & embeddings</td>
+                  <td className="py-4 text-foreground">Versioned skills (code)</td>
+                </tr>
+                <tr className="border-b border-border/30">
+                  <td className="py-4 pr-8 text-muted-foreground">Opaque generation</td>
+                  <td className="py-4 text-foreground">Bounded synthesis</td>
+                </tr>
+                <tr className="border-b border-border/30">
+                  <td className="py-4 pr-8 text-muted-foreground">Answers</td>
+                  <td className="py-4 text-foreground">Judgments</td>
+                </tr>
+                <tr className="border-b border-border/30">
+                  <td className="py-4 pr-8 text-muted-foreground">None or post-hoc</td>
+                  <td className="py-4 text-foreground">Full reasoning trace</td>
+                </tr>
+                <tr>
+                  <td className="py-4 pr-8 text-muted-foreground">Guess → verify</td>
+                  <td className="py-4 text-foreground">Confidence bounds</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
