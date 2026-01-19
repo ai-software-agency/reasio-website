@@ -24,11 +24,13 @@ const FeatureBlock = ({ title, description }: { title: string; description: stri
 const ArtifactCard = ({
   name,
   outcome,
+  useCase,
   fields,
   meta,
 }: {
   name: string;
   outcome: string;
+  useCase?: string;
   fields: { key: string; value: string }[];
   meta?: string;
 }) => (
@@ -37,7 +39,11 @@ const ArtifactCard = ({
     <h3 className="font-semibold text-foreground text-lg mb-2">{name}</h3>
 
     {/* One-line outcome */}
-    <p className="text-sm text-muted-foreground mb-6">{outcome}</p>
+    <p className="text-sm text-muted-foreground mb-1">{outcome}</p>
+    
+    {/* When you'd use this */}
+    {useCase && <p className="text-xs text-muted-foreground/70 mb-6">{useCase}</p>}
+    {!useCase && <div className="mb-5" />}
 
     {/* Artifact visual — looks like a judgment/log output */}
     <div className="border border-foreground/60 bg-background font-mono text-xs flex-1 rounded">
@@ -171,6 +177,7 @@ const Home = () => {
             <ArtifactCard
               name="Analyst"
               outcome="You get answers."
+              useCase="Ad hoc questions and investigations"
               fields={[
                 { key: "judgment", value: "quota_exceeded" },
                 { key: "confidence", value: "0.94" },
@@ -180,6 +187,7 @@ const Home = () => {
             <ArtifactCard
               name="Monitor"
               outcome="You get continuous watch."
+              useCase="Continuous checks and alerts (planned)"
               fields={[
                 { key: "judgment", value: "threshold_crossed" },
                 { key: "confidence", value: "0.91" },
@@ -190,6 +198,7 @@ const Home = () => {
             <ArtifactCard
               name="Operator"
               outcome="You get action."
+              useCase="Automated actions (future)"
               fields={[
                 { key: "judgment", value: "session_stale" },
                 { key: "action", value: "reset_session" },
