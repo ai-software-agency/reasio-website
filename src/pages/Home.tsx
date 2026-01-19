@@ -39,7 +39,7 @@ const ArtifactCard = ({
     <p className="text-sm text-muted-foreground mb-6">{outcome}</p>
     
     {/* Artifact visual — looks like a judgment/log output */}
-    <div className="border border-foreground/60 bg-background font-mono text-xs flex-1">
+    <div className="border border-foreground/60 bg-background font-mono text-xs flex-1 rounded">
       <div className="p-4 space-y-1.5">
         {fields.map((field, i) => (
           <div key={i} className="text-muted-foreground">
@@ -216,7 +216,7 @@ const Home = () => {
           </p>
           
           {/* Trace log — simple, trustworthy, like a raw log */}
-          <div className="border border-foreground/60 bg-background max-w-xl font-mono text-sm">
+          <div className="border border-foreground/60 bg-background max-w-xl font-mono text-sm rounded">
             <div className="p-6 space-y-2 text-muted-foreground">
               <div>judgment: <span className="text-foreground">quota_exceeded</span></div>
               <div>confidence: <span className="text-foreground">0.94</span></div>

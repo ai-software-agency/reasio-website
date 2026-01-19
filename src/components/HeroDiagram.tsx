@@ -6,7 +6,7 @@ interface DiagramProps {
 
 // Simple skill artifact - just a label, calm and structural
 const SkillArtifact = ({ label }: { label: string }) => (
-  <div className="border border-foreground/60 bg-background px-4 py-2.5">
+  <div className="border border-foreground/60 bg-background px-4 py-2.5 rounded">
     <span className="text-foreground font-mono text-sm">{label}</span>
   </div>
 );
@@ -54,7 +54,7 @@ export const HeroDiagram = ({ className = '' }: DiagramProps) => {
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">
             Synthesis
           </div>
-          <div className="border border-foreground/60 bg-muted/10 p-6">
+          <div className="border border-foreground/60 bg-muted/10 p-6 rounded">
             <div className="flex items-center justify-center gap-3 text-sm font-mono text-muted-foreground">
               <span>skills</span>
               <span className="text-foreground/40">+</span>
@@ -73,7 +73,7 @@ export const HeroDiagram = ({ className = '' }: DiagramProps) => {
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">
             Judgment
           </div>
-          <div className="border border-foreground/60 bg-background p-6">
+          <div className="border border-foreground/60 bg-background p-6 rounded">
             <div className="font-mono text-sm space-y-3">
               <div className="flex justify-between gap-6">
                 <span className="text-muted-foreground">result</span>
