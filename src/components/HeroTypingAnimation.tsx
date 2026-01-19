@@ -111,19 +111,15 @@ export const HeroTypingAnimation = () => {
               </div>
             </div>
 
-            {/* Synthesizing indicator */}
-            <div className="h-6 mb-4">
+            {/* Synthesizing + Result indicators (shared space) */}
+            <div className="h-20 font-mono text-sm">
               {phase === 'synthesizing' && (
-                <span className="font-mono text-xs text-muted-foreground/60 animate-fade-in">
+                <span className="text-xs text-muted-foreground/60 animate-fade-in">
                   Synthesizing against connected data + skills…
                 </span>
               )}
-            </div>
-
-            {/* Result indicators - sequential reveal */}
-            <div className="h-20 font-mono text-sm space-y-1">
               {phase === 'showing-results' && (
-                <>
+                <div className="space-y-1">
                   {resultIndicators.map((indicator, index) => (
                     <div
                       key={index}
@@ -136,7 +132,7 @@ export const HeroTypingAnimation = () => {
                       {indicator}
                     </div>
                   ))}
-                </>
+                </div>
               )}
             </div>
           </div>
