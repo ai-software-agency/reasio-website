@@ -127,16 +127,10 @@ export const HeroTypingAnimation = () => {
                   {resultIndicators.map((indicator, index) => (
                     <div
                       key={index}
-                      className={`transition-all duration-200 ${
+                      className={`transition-all duration-200 text-foreground ${
                         index < visibleResultCount
                           ? 'opacity-100 translate-y-0'
                           : 'opacity-0 -translate-y-1'
-                      } ${
-                        index === 0
-                          ? 'text-foreground'
-                          : index === 1
-                          ? 'text-muted-foreground/70'
-                          : 'text-muted-foreground/50'
                       }`}
                     >
                       {indicator}
