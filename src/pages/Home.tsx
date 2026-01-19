@@ -109,6 +109,121 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Onboarding Flow Section */}
+      <section className="border-t border-border">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
+          <SectionHeader
+            title="From data to decision in minutes"
+            subtitle="Reasio connects to your existing systems, understands their structure, and applies expert reasoning to produce explainable judgments."
+          />
+          
+          {/* Four-step flow */}
+          <div className="grid md:grid-cols-4 gap-6 md:gap-4 relative">
+            {/* Connecting line - desktop only */}
+            <div className="hidden md:block absolute top-4 left-[12.5%] right-[12.5%] h-px bg-border" />
+            
+            {/* Step 1 */}
+            <div className="relative">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground relative z-10">1</span>
+                <h3 className="font-medium text-foreground text-sm">Connect data</h3>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
+                Connect databases, APIs, or platforms using secure, read-only credentials.
+              </p>
+            </div>
+            
+            {/* Step 2 */}
+            <div className="relative">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground relative z-10">2</span>
+                <h3 className="font-medium text-foreground text-sm">Understand structure</h3>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
+                Reasio scans schemas and relationships so queries are grounded in how your data actually works.
+              </p>
+            </div>
+            
+            {/* Step 3 */}
+            <div className="relative">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground relative z-10">3</span>
+                <h3 className="font-medium text-foreground text-sm">Ask questions</h3>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
+                Ask operational questions in natural language. Reasio synthesizes executable logic against live data.
+              </p>
+            </div>
+            
+            {/* Step 4 */}
+            <div className="relative">
+              <div className="flex items-center gap-3 mb-3">
+                <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground relative z-10">4</span>
+                <h3 className="font-medium text-foreground text-sm">Capture expertise</h3>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed pl-11 md:pl-0">
+                Turn validated reasoning into reusable skills that persist beyond individual answers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Data Sources Section */}
+      <section className="border-t border-border">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
+          <SectionHeader
+            title="Works with your existing data"
+            subtitle="Reasio operates directly on live systems—no data duplication, no black-box ingestion."
+          />
+          
+          {/* Data sources grid */}
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-6 mb-8">
+            {/* Databases */}
+            <div>
+              <h3 className="text-sm font-medium text-foreground mb-3">Databases</h3>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li>PostgreSQL</li>
+                <li>MySQL</li>
+                <li>Supabase</li>
+              </ul>
+            </div>
+            
+            {/* Document & search stores */}
+            <div>
+              <h3 className="text-sm font-medium text-foreground mb-3">Document & search stores</h3>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li>MongoDB</li>
+                <li>Elasticsearch</li>
+              </ul>
+            </div>
+            
+            {/* APIs */}
+            <div>
+              <h3 className="text-sm font-medium text-foreground mb-3">APIs</h3>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li>REST APIs</li>
+                <li>OpenAPI-based services</li>
+              </ul>
+            </div>
+            
+            {/* Platforms */}
+            <div>
+              <h3 className="text-sm font-medium text-foreground mb-3">Platforms (via MCP)</h3>
+              <ul className="space-y-1.5 text-sm text-muted-foreground">
+                <li>Stripe</li>
+                <li>Shopify</li>
+                <li>GitHub</li>
+              </ul>
+            </div>
+          </div>
+          
+          <p className="text-sm text-muted-foreground/70">
+            You can start with a single source and expand over time. Cross-source reasoning is incremental, not required on day one.
+          </p>
+        </div>
+      </section>
+
       {/* Section 1 — What Reasio Does — increased vertical breathing room */}
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
