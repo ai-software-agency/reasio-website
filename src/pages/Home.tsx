@@ -19,12 +19,37 @@ const FeatureBlock = ({ title, description }: { title: string; description: stri
   </div>
 );
 
-const RoleCard = ({ role, description }: { role: string; description: string }) => (
-  <div className="flex items-start gap-4">
-    <div className="w-1.5 h-1.5 bg-foreground mt-2 flex-shrink-0" />
-    <div>
-      <h3 className="font-semibold text-foreground mb-1">{role}</h3>
-      <p className="text-sm text-muted-foreground">{description}</p>
+// Artifact card for execution modes — looks like a system output
+const ArtifactCard = ({ 
+  name, 
+  outcome, 
+  fields, 
+  meta 
+}: { 
+  name: string; 
+  outcome: string; 
+  fields: { key: string; value: string }[]; 
+  meta?: string;
+}) => (
+  <div className="flex flex-col h-full">
+    {/* Name */}
+    <h3 className="font-semibold text-foreground text-lg mb-2">{name}</h3>
+    
+    {/* One-line outcome */}
+    <p className="text-sm text-muted-foreground mb-6">{outcome}</p>
+    
+    {/* Artifact visual — looks like a judgment/log output */}
+    <div className="border border-border bg-muted/20 font-mono text-xs flex-1">
+      <div className="p-4 space-y-1.5">
+        {fields.map((field, i) => (
+          <div key={i} className="text-muted-foreground">
+            {field.key}: <span className="text-foreground">{field.value}</span>
+          </div>
+        ))}
+        {meta && (
+          <div className="text-muted-foreground/50 pt-2 text-[10px]">{meta}</div>
+        )}
+      </div>
     </div>
   </div>
 );
@@ -140,26 +165,43 @@ const Home = () => {
       </section>
 
 
-      {/* Section 4 — Execution Roles — text-first, minimal */}
+      {/* Section 4 — Three Execution Modes — product pillars with artifact cards */}
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
-          <SectionHeader title="One system. Different execution roles." />
-          <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-8">
-            <RoleCard
-              role="Analyst"
-              description="Answers questions using skills. Queries data, applies logic, returns structured conclusions."
+          <SectionHeader title="Three execution modes, one system." />
+          <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-10">
+            <ArtifactCard
+              name="Analyst"
+              outcome="You get answers."
+              fields={[
+                { key: "judgment", value: "quota_exceeded" },
+                { key: "confidence", value: "0.94" },
+                { key: "trace_id", value: "8f3a2b1c" },
+              ]}
             />
-            <RoleCard
-              role="Monitor"
-              description="Watches conditions continuously. Evaluates thresholds, triggers alerts or downstream actions."
+            <ArtifactCard
+              name="Monitor"
+              outcome="You get continuous watch."
+              fields={[
+                { key: "judgment", value: "threshold_crossed" },
+                { key: "confidence", value: "0.91" },
+                { key: "trace_id", value: "2d4e6f8a" },
+              ]}
+              meta="runs every 5m"
             />
-            <RoleCard
-              role="Operator"
-              description="Executes approved actions within strict bounds. Every action is logged and reversible."
+            <ArtifactCard
+              name="Operator"
+              outcome="You get action."
+              fields={[
+                { key: "judgment", value: "session_stale" },
+                { key: "action", value: "reset_session" },
+                { key: "status", value: "executed" },
+              ]}
+              meta="logged · reversible"
             />
           </div>
-          <p className="text-sm text-muted-foreground border-t border-border pt-6">
-            All roles use the same skills and produce the same explainable judgments.
+          <p className="text-sm text-muted-foreground">
+            All three use the same skills and produce the same explainable judgments.
           </p>
         </div>
       </section>
