@@ -241,14 +241,13 @@ const Home = () => {
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28 text-center">
           <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-4">
-            Turn expert reasoning into something that runs.
+            Ready to try this with your data?
           </h2>
           <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-            Reasio helps teams stop firefighting by making their operational knowledge durable, executable, and
-            consistent.
+            We're working closely with early teams connecting real systems and shaping the product.
           </p>
           <Button size="lg" className="gap-2">
-            Get started
+            Talk to us
             <ArrowRight className="w-4 h-4" />
           </Button>
         </div>
