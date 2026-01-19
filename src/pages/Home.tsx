@@ -136,41 +136,6 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Section 2 Alt — Paired Columns (editorial, no table) */}
-      <section className="border-t border-border">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
-          <SectionHeader title="Most AI tools give answers you can't explain." subtitle="Reasio shows its work." />
-          
-          <div className="grid md:grid-cols-2 gap-16 md:gap-24 max-w-3xl">
-            {/* Left column: Other AI tools */}
-            <div>
-              <div className="inline-flex items-center gap-2 mb-8">
-                <span className="w-3 h-3 border border-muted-foreground/40" />
-                <span className="text-xs uppercase tracking-wider text-muted-foreground/70">Other AI tools</span>
-              </div>
-              <div className="space-y-6 text-muted-foreground">
-                <p>Prompts & embeddings</p>
-                <p>Opaque generation</p>
-                <p>Post-hoc explanation</p>
-              </div>
-            </div>
-            
-            {/* Right column: Reasio */}
-            <div>
-              <div className="inline-flex items-center gap-2 mb-8">
-                <span className="w-3 h-3 bg-foreground" />
-                <span className="text-xs uppercase tracking-wider text-muted-foreground">Reasio</span>
-              </div>
-              <div className="space-y-6 text-foreground">
-                <p>Versioned skills (code)</p>
-                <p>Bounded synthesis</p>
-                <p>Judgments with full trace</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Section 3 — How Reasio works — simplified, one sentence per step */}
       <section className="border-t border-border bg-muted/10">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
