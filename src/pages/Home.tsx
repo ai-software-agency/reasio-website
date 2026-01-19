@@ -76,7 +76,7 @@ const Home = () => {
       {/* Spacer for fixed header */}
       <div className="h-20" />
 
-      {/* Hero Option A — Diagram version */}
+      {/* Hero — Diagram + Typing Animation */}
       <section>
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
           <div className="max-w-3xl mb-20">
@@ -93,20 +93,15 @@ const Home = () => {
             </Button>
           </div>
 
-          {/* Hero Diagram - THE system diagram, calm and structural */}
+          {/* Hero Diagram */}
           <HeroDiagram className="mt-16" />
+
+          {/* Typing Animation - below diagram */}
+          <div className="mt-20">
+            <HeroTypingAnimation />
+          </div>
         </div>
       </section>
-
-      {/* Divider between hero options */}
-      <div className="border-t border-dashed border-foreground/20 max-w-5xl mx-auto">
-        <div className="py-4 px-6 text-center">
-          <span className="text-xs font-mono text-muted-foreground/50 uppercase tracking-widest">Hero Option B below</span>
-        </div>
-      </div>
-
-      {/* Hero Option B — Typing animation version */}
-      <HeroTypingAnimation />
 
       {/* Section 1 — What Reasio Does — increased vertical breathing room */}
       <section className="border-t border-border">
