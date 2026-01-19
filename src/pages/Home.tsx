@@ -59,7 +59,7 @@ const Home = () => {
     <div className="min-h-screen bg-background">
       {/* Floating Navigation */}
       <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
-        <nav className="max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-2xl shadow-sm">
+        <nav className="max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-lg shadow-sm">
           <div className="px-6 py-3 flex items-center justify-between">
             <WordmarkBoxed size="md" />
             <div className="flex items-center gap-6">
