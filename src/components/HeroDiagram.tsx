@@ -21,7 +21,7 @@ const FlowArrow = () => (
 );
 
 const MobileFlowArrow = () => (
-  <div className="flex lg:hidden justify-center py-6">
+  <div className="flex lg:hidden w-full justify-center py-6">
     <svg width="16" height="40" viewBox="0 0 16 40" fill="none" className="text-foreground/40">
       <line x1="8" y1="0" x2="8" y2="32" stroke="currentColor" strokeWidth="1" />
       <path d="M8 32L4 26M8 32L12 26" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
@@ -33,7 +33,7 @@ export const HeroDiagram = ({ className = '' }: DiagramProps) => {
   return (
     <div className={`w-full ${className}`}>
       {/* Main Flow Container */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-start justify-center gap-0">
+      <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-0">
         
         {/* Stage 1: Skills — stack of simple artifacts */}
         <div className="flex-1 max-w-xs">
@@ -69,17 +69,17 @@ export const HeroDiagram = ({ className = '' }: DiagramProps) => {
         <MobileFlowArrow />
 
         {/* Stage 3: Judgment — one clean output */}
-        <div className="flex-1 max-w-xs">
+        <div className="flex-1 max-w-xs lg:min-w-[280px]">
           <div className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">
             Judgment
           </div>
           <div className="border border-foreground/60 bg-background p-6">
             <div className="font-mono text-sm space-y-3">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-6">
                 <span className="text-muted-foreground">result</span>
                 <span className="text-foreground">quota_exceeded</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-6">
                 <span className="text-muted-foreground">confidence</span>
                 <span className="text-foreground">0.94</span>
               </div>
