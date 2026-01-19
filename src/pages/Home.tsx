@@ -123,12 +123,23 @@ const Home = () => {
             {/* Step 1 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground pl-2">1</span>
-                <div className="flex items-center gap-3 mt-2">
+                {/* Mobile: Icon, number, title on same line */}
+                <div className="flex items-center gap-3 md:hidden">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <DatabaseZap className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
+                  <span className="text-sm font-mono text-foreground">1</span>
                   <h3 className="font-medium text-foreground text-sm">Connect data</h3>
+                </div>
+                {/* Desktop: number on top, icon + title below */}
+                <div className="hidden md:block">
+                  <span className="text-sm font-mono text-foreground pl-2">1</span>
+                  <div className="flex items-center gap-3 mt-2">
+                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
+                      <DatabaseZap className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                    </span>
+                    <h3 className="font-medium text-foreground text-sm">Connect data</h3>
+                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
@@ -139,12 +150,23 @@ const Home = () => {
             {/* Step 2 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground pl-2">2</span>
-                <div className="flex items-center gap-3 mt-2">
+                {/* Mobile: Icon, number, title on same line */}
+                <div className="flex items-center gap-3 md:hidden">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <GitFork className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
+                  <span className="text-sm font-mono text-foreground">2</span>
                   <h3 className="font-medium text-foreground text-sm">Understand structure</h3>
+                </div>
+                {/* Desktop: number on top, icon + title below */}
+                <div className="hidden md:block">
+                  <span className="text-sm font-mono text-foreground pl-2">2</span>
+                  <div className="flex items-center gap-3 mt-2">
+                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
+                      <GitFork className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                    </span>
+                    <h3 className="font-medium text-foreground text-sm">Understand structure</h3>
+                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
@@ -155,12 +177,23 @@ const Home = () => {
             {/* Step 3 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground pl-2">3</span>
-                <div className="flex items-center gap-3 mt-2">
+                {/* Mobile: Icon, number, title on same line */}
+                <div className="flex items-center gap-3 md:hidden">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <TextCursorInput className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
+                  <span className="text-sm font-mono text-foreground">3</span>
                   <h3 className="font-medium text-foreground text-sm">Ask questions</h3>
+                </div>
+                {/* Desktop: number on top, icon + title below */}
+                <div className="hidden md:block">
+                  <span className="text-sm font-mono text-foreground pl-2">3</span>
+                  <div className="flex items-center gap-3 mt-2">
+                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
+                      <TextCursorInput className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                    </span>
+                    <h3 className="font-medium text-foreground text-sm">Ask questions</h3>
+                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
@@ -171,12 +204,23 @@ const Home = () => {
             {/* Step 4 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                <span className="text-sm font-mono text-foreground pl-2">4</span>
-                <div className="flex items-center gap-3 mt-2">
+                {/* Mobile: Icon, number, title on same line */}
+                <div className="flex items-center gap-3 md:hidden">
                   <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
                     <Layers className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
                   </span>
+                  <span className="text-sm font-mono text-foreground">4</span>
                   <h3 className="font-medium text-foreground text-sm">Capture expertise</h3>
+                </div>
+                {/* Desktop: number on top, icon + title below */}
+                <div className="hidden md:block">
+                  <span className="text-sm font-mono text-foreground pl-2">4</span>
+                  <div className="flex items-center gap-3 mt-2">
+                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
+                      <Layers className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                    </span>
+                    <h3 className="font-medium text-foreground text-sm">Capture expertise</h3>
+                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
