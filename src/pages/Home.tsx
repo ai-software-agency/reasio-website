@@ -124,7 +124,7 @@ const Home = () => {
             
             {/* Step 1 */}
             <div className="relative">
-              <div className="flex items-center gap-3 mb-3 bg-background relative z-3 pr-2">
+              <div className="flex items-center gap-3 mb-3 bg-background relative z-10 pr-2">
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">1</span>
                 <h3 className="font-medium text-foreground text-sm">Connect data</h3>
               </div>
@@ -135,7 +135,7 @@ const Home = () => {
             
             {/* Step 2 */}
             <div className="relative">
-              <div className="flex items-center gap-3 mb-3 bg-background relative z-3 pr-2">
+              <div className="flex items-center gap-3 mb-3 bg-background relative z-10 pr-2">
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">2</span>
                 <h3 className="font-medium text-foreground text-sm">Understand structure</h3>
               </div>
@@ -146,7 +146,7 @@ const Home = () => {
             
             {/* Step 3 */}
             <div className="relative">
-              <div className="flex items-center gap-3 mb-3 bg-background relative z-3 pr-2">
+              <div className="flex items-center gap-3 mb-3 bg-background relative z-10 pr-2">
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">3</span>
                 <h3 className="font-medium text-foreground text-sm">Ask questions</h3>
               </div>
@@ -157,7 +157,7 @@ const Home = () => {
             
             {/* Step 4 */}
             <div className="relative">
-              <div className="flex items-center gap-3 mb-3 bg-background relative z-3 pr-2">
+              <div className="flex items-center gap-3 mb-3 bg-background relative z-10 pr-2">
                 <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-sm font-mono text-foreground">4</span>
                 <h3 className="font-medium text-foreground text-sm">Capture expertise</h3>
               </div>
