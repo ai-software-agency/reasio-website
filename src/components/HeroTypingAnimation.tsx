@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 
 const questions = [
   "Which customer accounts are at risk of churn this week, and why?",
@@ -9,16 +9,17 @@ const questions = [
 
 const resultIndicators = [
   "✓ Judgment produced",
-  "✓ Reasoning trace available",
+  "✓ Reasoning trace attached",
   "✓ Confidence bounds applied",
 ];
 
-type Phase = 'typing' | 'synthesizing' | 'showing-result' | 'fading';
+type Phase = 'typing' | 'synthesizing' | 'showing-results' | 'fading';
 
 export const HeroTypingAnimation = () => {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>('typing');
+  const [visibleResultCount, setVisibleResultCount] = useState(0);
 
   const currentQuestion = questions[questionIndex];
   const displayedText = currentQuestion.slice(0, charIndex);
@@ -41,25 +42,34 @@ export const HeroTypingAnimation = () => {
     }
   }, [phase, charIndex, currentQuestion.length]);
 
-  // Synthesizing phase
+  // Synthesizing phase - hold for 1.2 seconds
   useEffect(() => {
     if (phase !== 'synthesizing') return;
     
     const timeout = setTimeout(() => {
-      setPhase('showing-result');
-    }, 800);
-    return () => clearTimeout(timeout);
-  }, [phase]);
-
-  // Showing result phase
-  useEffect(() => {
-    if (phase !== 'showing-result') return;
-    
-    const timeout = setTimeout(() => {
-      setPhase('fading');
+      setPhase('showing-results');
+      setVisibleResultCount(0);
     }, 1200);
     return () => clearTimeout(timeout);
   }, [phase]);
+
+  // Showing results phase - reveal lines sequentially
+  useEffect(() => {
+    if (phase !== 'showing-results') return;
+    
+    if (visibleResultCount < resultIndicators.length) {
+      const timeout = setTimeout(() => {
+        setVisibleResultCount(prev => prev + 1);
+      }, 250);
+      return () => clearTimeout(timeout);
+    } else {
+      // All results shown, pause then fade
+      const timeout = setTimeout(() => {
+        setPhase('fading');
+      }, 800);
+      return () => clearTimeout(timeout);
+    }
+  }, [phase, visibleResultCount]);
 
   // Fading phase - transition to next question
   useEffect(() => {
@@ -68,12 +78,12 @@ export const HeroTypingAnimation = () => {
     const timeout = setTimeout(() => {
       setQuestionIndex(prev => (prev + 1) % questions.length);
       setCharIndex(0);
+      setVisibleResultCount(0);
       setPhase('typing');
     }, 400);
     return () => clearTimeout(timeout);
   }, [phase]);
 
-  const currentResultIndex = questionIndex % resultIndicators.length;
   const isFading = phase === 'fading';
 
   return (
@@ -104,23 +114,34 @@ export const HeroTypingAnimation = () => {
             {/* Synthesizing indicator */}
             <div className="h-6 mb-4">
               {phase === 'synthesizing' && (
-                <span className="font-mono text-xs text-muted-foreground/60">
+                <span className="font-mono text-xs text-muted-foreground/60 animate-fade-in">
                   Synthesizing against connected data + skills…
                 </span>
               )}
             </div>
 
-            {/* Result indicators */}
+            {/* Result indicators - sequential reveal */}
             <div className="h-20 font-mono text-sm space-y-1">
-              {phase === 'showing-result' && (
+              {phase === 'showing-results' && (
                 <>
-                  <div className="text-foreground">{resultIndicators[currentResultIndex]}</div>
-                  <div className="text-muted-foreground/70">
-                    {resultIndicators[(currentResultIndex + 1) % resultIndicators.length]}
-                  </div>
-                  <div className="text-muted-foreground/50">
-                    {resultIndicators[(currentResultIndex + 2) % resultIndicators.length]}
-                  </div>
+                  {resultIndicators.map((indicator, index) => (
+                    <div
+                      key={index}
+                      className={`transition-all duration-200 ${
+                        index < visibleResultCount
+                          ? 'opacity-100 translate-y-0'
+                          : 'opacity-0 -translate-y-1'
+                      } ${
+                        index === 0
+                          ? 'text-foreground'
+                          : index === 1
+                          ? 'text-muted-foreground/70'
+                          : 'text-muted-foreground/50'
+                      }`}
+                    >
+                      {indicator}
+                    </div>
+                  ))}
                 </>
               )}
             </div>
