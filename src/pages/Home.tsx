@@ -20,24 +20,24 @@ const FeatureBlock = ({ title, description }: { title: string; description: stri
 );
 
 // Artifact card for execution modes — looks like a system output
-const ArtifactCard = ({ 
-  name, 
-  outcome, 
-  fields, 
-  meta 
-}: { 
-  name: string; 
-  outcome: string; 
-  fields: { key: string; value: string }[]; 
+const ArtifactCard = ({
+  name,
+  outcome,
+  fields,
+  meta,
+}: {
+  name: string;
+  outcome: string;
+  fields: { key: string; value: string }[];
   meta?: string;
 }) => (
   <div className="flex flex-col h-full">
     {/* Name */}
     <h3 className="font-semibold text-foreground text-lg mb-2">{name}</h3>
-    
+
     {/* One-line outcome */}
     <p className="text-sm text-muted-foreground mb-6">{outcome}</p>
-    
+
     {/* Artifact visual — looks like a judgment/log output */}
     <div className="border border-foreground/60 bg-background font-mono text-xs flex-1 rounded">
       <div className="p-4 space-y-1.5">
@@ -46,9 +46,7 @@ const ArtifactCard = ({
             {field.key}: <span className="text-foreground">{field.value}</span>
           </div>
         ))}
-        {meta && (
-          <div className="text-muted-foreground/50 pt-2 text-[10px]">{meta}</div>
-        )}
+        {meta && <div className="text-muted-foreground/50 pt-2 text-[10px]">{meta}</div>}
       </div>
     </div>
   </div>
@@ -85,8 +83,8 @@ const Home = () => {
               Operational reasoning, made executable.
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
-              Reasio captures expert logic as code and applies it across your systems—so every decision is explainable,
-              auditable, and reusable.
+              Connect your databases and APIs. Ask real operational questions. Turn expert logic into repeatable,
+              auditable decisions.
             </p>
             <Button size="lg" className="gap-2">
               See how it works
@@ -114,7 +112,7 @@ const Home = () => {
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader title="Most AI tools give answers you can't explain." subtitle="Reasio shows its work." />
-          
+
           {/* Comparison table — no outer border, no vertical lines, minimal */}
           <div className="max-w-2xl">
             <table className="w-full text-sm">
@@ -153,11 +151,11 @@ const Home = () => {
             </table>
           </div>
           <p className="text-sm text-muted-foreground mt-8 max-w-2xl">
-            Reasio does this by storing expert logic as skills, composing them deterministically against live data, and producing reusable judgments.
+            Reasio does this by storing expert logic as skills, composing them deterministically against live data, and
+            producing reusable judgments.
           </p>
         </div>
       </section>
-
 
       {/* Section 4 — Three Execution Modes — product pillars with artifact cards */}
       <section className="border-t border-border">
@@ -208,15 +206,25 @@ const Home = () => {
             Reasio logs every step—from the skills used, to the data evaluated, to the final judgment—so teams can
             audit, trust, and improve the system over time.
           </p>
-          
+
           {/* Trace log — simple, trustworthy, like a raw log */}
           <div className="border border-foreground/60 bg-background max-w-xl font-mono text-sm rounded">
             <div className="p-6 space-y-2 text-muted-foreground">
-              <div>judgment: <span className="text-foreground">quota_exceeded</span></div>
-              <div>confidence: <span className="text-foreground">0.94</span></div>
-              <div>skills: <span className="text-foreground">[usage_trend, threshold_check]</span></div>
-              <div>sources: <span className="text-foreground">[metrics_api, config_store]</span></div>
-              <div>trace_id: <span className="text-foreground">8f3a2b1c</span></div>
+              <div>
+                judgment: <span className="text-foreground">quota_exceeded</span>
+              </div>
+              <div>
+                confidence: <span className="text-foreground">0.94</span>
+              </div>
+              <div>
+                skills: <span className="text-foreground">[usage_trend, threshold_check]</span>
+              </div>
+              <div>
+                sources: <span className="text-foreground">[metrics_api, config_store]</span>
+              </div>
+              <div>
+                trace_id: <span className="text-foreground">8f3a2b1c</span>
+              </div>
               <div className="text-muted-foreground/60 pt-2">2024-01-15 14:32:07 UTC</div>
             </div>
           </div>
