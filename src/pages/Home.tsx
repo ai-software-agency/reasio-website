@@ -1,43 +1,25 @@
-import { WordmarkPrimary } from '@/components/logos/WordmarkPrimary';
-import { WordmarkBoxed } from '@/components/logos/WordmarkBoxed';
-import { LogoMark } from '@/components/logos/LogoMark';
-import { HeroDiagram } from '@/components/HeroDiagram';
-import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { WordmarkPrimary } from "@/components/logos/WordmarkPrimary";
+import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
+import { LogoMark } from "@/components/logos/LogoMark";
+import { HeroDiagram } from "@/components/HeroDiagram";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
-const SectionHeader = ({ 
-  title, 
-  subtitle 
-}: { 
-  title: string; 
-  subtitle?: string;
-}) => (
+const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
   <div className="mb-8">
     <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-2">{title}</h2>
     {subtitle && <p className="text-lg text-muted-foreground">{subtitle}</p>}
   </div>
 );
 
-const FeatureBlock = ({ 
-  title, 
-  description 
-}: { 
-  title: string; 
-  description: string;
-}) => (
+const FeatureBlock = ({ title, description }: { title: string; description: string }) => (
   <div className="border border-border rounded-lg p-6 bg-surface-elevated">
     <h3 className="font-medium text-foreground mb-2">{title}</h3>
     <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
   </div>
 );
 
-const RoleCard = ({ 
-  role, 
-  description 
-}: { 
-  role: string; 
-  description: string;
-}) => (
+const RoleCard = ({ role, description }: { role: string; description: string }) => (
   <div className="border border-border rounded-lg p-6">
     <div className="flex items-center gap-3 mb-3">
       <div className="w-2 h-2 rounded-full bg-logo-primary" />
@@ -75,20 +57,22 @@ const Home = () => {
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
           <div className="max-w-3xl mb-12">
             <h1 className="font-display text-4xl md:text-5xl font-medium tracking-tight text-foreground mb-4">
-              reasio
+              Operational reasoning, made executable.
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-4">
-              Operational reasoning, made executable.
+              Reasio captures expert logic as code and applies it across your systems—so every decision is explainable,
+              auditable, and reusable.
             </p>
             <p className="text-base text-muted-foreground/80 leading-relaxed mb-8 max-w-2xl">
-              Reasio captures expert logic as code and applies it across your systems—so every decision is explainable, auditable, and reusable.
+              Reasio captures expert logic as code and applies it across your systems—so every decision is explainable,
+              auditable, and reusable.
             </p>
             <Button className="gap-2">
               See how it works
               <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
-          
+
           {/* Hero Diagram */}
           <HeroDiagram className="mt-12 pt-12 border-t border-border" />
         </div>
@@ -99,7 +83,8 @@ const Home = () => {
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
           <SectionHeader title="Understand problems. Fix them. Don't start over." />
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            Reasio helps teams answer complex operational questions, monitor conditions continuously, and safely automate routine actions—using the same underlying logic every time.
+            Reasio helps teams answer complex operational questions, monitor conditions continuously, and safely
+            automate routine actions—using the same underlying logic every time.
           </p>
         </div>
       </section>
@@ -107,20 +92,17 @@ const Home = () => {
       {/* Section 2 — Why Reasio Is Different */}
       <section className="border-b border-border bg-muted/30">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
-          <SectionHeader 
-            title="Most AI tools give answers you can't explain." 
-            subtitle="Reasio shows its work."
-          />
+          <SectionHeader title="Most AI tools give answers you can't explain." subtitle="Reasio shows its work." />
           <div className="grid md:grid-cols-3 gap-4">
-            <FeatureBlock 
+            <FeatureBlock
               title="Skills, not prompts"
               description="Expert reasoning is stored as skills—real code that can be versioned, tested, and validated."
             />
-            <FeatureBlock 
+            <FeatureBlock
               title="Traceable logic"
               description="Every judgment includes a clear reasoning trace, so you can see exactly how a conclusion was reached."
             />
-            <FeatureBlock 
+            <FeatureBlock
               title="Confidence bounds"
               description="Outputs include explicit confidence levels and uncertainty, so you know when to trust—and when to verify."
             />
@@ -135,29 +117,38 @@ const Home = () => {
           <div className="grid md:grid-cols-3 gap-6">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded border border-border flex items-center justify-center text-sm font-medium text-muted-foreground">1</span>
+                <span className="w-8 h-8 rounded border border-border flex items-center justify-center text-sm font-medium text-muted-foreground">
+                  1
+                </span>
                 <h3 className="font-medium text-foreground">Skills</h3>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed pl-11">
-                Executable units of expert logic. Each skill encodes a specific piece of domain knowledge as validated, versioned code.
+                Executable units of expert logic. Each skill encodes a specific piece of domain knowledge as validated,
+                versioned code.
               </p>
             </div>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded border border-border flex items-center justify-center text-sm font-medium text-muted-foreground">2</span>
+                <span className="w-8 h-8 rounded border border-border flex items-center justify-center text-sm font-medium text-muted-foreground">
+                  2
+                </span>
                 <h3 className="font-medium text-foreground">Synthesis</h3>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed pl-11">
-                Composes skills against live data to reach conclusions. The composition is deterministic and fully traceable.
+                Composes skills against live data to reach conclusions. The composition is deterministic and fully
+                traceable.
               </p>
             </div>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded border border-border flex items-center justify-center text-sm font-medium text-muted-foreground">3</span>
+                <span className="w-8 h-8 rounded border border-border flex items-center justify-center text-sm font-medium text-muted-foreground">
+                  3
+                </span>
                 <h3 className="font-medium text-foreground">Judgments</h3>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed pl-11">
-                Reusable outputs with full provenance. Every judgment logs what skills were used, what data was evaluated, and why.
+                Reusable outputs with full provenance. Every judgment logs what skills were used, what data was
+                evaluated, and why.
               </p>
             </div>
           </div>
@@ -169,15 +160,15 @@ const Home = () => {
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
           <SectionHeader title="One system. Different execution roles." />
           <div className="grid md:grid-cols-3 gap-4 mb-6">
-            <RoleCard 
+            <RoleCard
               role="Analyst"
               description="Answers questions using skills. Queries data, applies logic, and returns structured conclusions."
             />
-            <RoleCard 
+            <RoleCard
               role="Monitor"
               description="Watches conditions continuously. Evaluates thresholds and triggers alerts or downstream actions."
             />
-            <RoleCard 
+            <RoleCard
               role="Operator"
               description="Executes approved actions within strict bounds. Every action is logged and reversible."
             />
@@ -193,15 +184,26 @@ const Home = () => {
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
           <SectionHeader title="Every decision has a trail" />
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
-            Reasio logs every step—from the skills used, to the data evaluated, to the final judgment—so teams can audit, trust, and improve the system over time.
+            Reasio logs every step—from the skills used, to the data evaluated, to the final judgment—so teams can
+            audit, trust, and improve the system over time.
           </p>
           <div className="mt-8 border border-border rounded-lg p-6 bg-surface-elevated max-w-xl font-mono text-sm">
             <div className="text-muted-foreground space-y-1">
-              <p><span className="text-foreground">judgment:</span> quota_exceeded</p>
-              <p><span className="text-foreground">confidence:</span> 0.94</p>
-              <p><span className="text-foreground">skills_used:</span> [usage_trend, threshold_check]</p>
-              <p><span className="text-foreground">data_sources:</span> [metrics_api, config_store]</p>
-              <p><span className="text-foreground">trace_id:</span> 8f3a2b1c</p>
+              <p>
+                <span className="text-foreground">judgment:</span> quota_exceeded
+              </p>
+              <p>
+                <span className="text-foreground">confidence:</span> 0.94
+              </p>
+              <p>
+                <span className="text-foreground">skills_used:</span> [usage_trend, threshold_check]
+              </p>
+              <p>
+                <span className="text-foreground">data_sources:</span> [metrics_api, config_store]
+              </p>
+              <p>
+                <span className="text-foreground">trace_id:</span> 8f3a2b1c
+              </p>
             </div>
           </div>
         </div>
@@ -214,7 +216,8 @@ const Home = () => {
             Turn expert reasoning into something that runs.
           </h2>
           <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-            Reasio helps teams stop firefighting by making their operational knowledge durable, executable, and consistent.
+            Reasio helps teams stop firefighting by making their operational knowledge durable, executable, and
+            consistent.
           </p>
           <Button size="lg" className="gap-2">
             Get started
@@ -234,9 +237,15 @@ const Home = () => {
               <span className="font-display text-lg tracking-logo">reasio</span>
             </div>
             <div className="flex gap-8 text-sm text-white/60">
-              <a href="/brand" className="hover:text-white transition-colors">Brand</a>
-              <a href="#" className="hover:text-white transition-colors">Documentation</a>
-              <a href="#" className="hover:text-white transition-colors">Contact</a>
+              <a href="/brand" className="hover:text-white transition-colors">
+                Brand
+              </a>
+              <a href="#" className="hover:text-white transition-colors">
+                Documentation
+              </a>
+              <a href="#" className="hover:text-white transition-colors">
+                Contact
+              </a>
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-white/10 text-sm text-white/40">
