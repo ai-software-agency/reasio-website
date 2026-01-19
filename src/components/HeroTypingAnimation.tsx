@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 const questions = [
   "Which customer accounts are at risk of churn this week, and why?",
@@ -13,53 +13,68 @@ const resultIndicators = [
   "✓ Confidence bounds applied",
 ];
 
-export const HeroTypingAnimation = () => {
-  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
-  const [isTyping, setIsTyping] = useState(true);
-  const [showResult, setShowResult] = useState(false);
-  const [showSynthesizing, setShowSynthesizing] = useState(false);
-  const [isFading, setIsFading] = useState(false);
+type Phase = 'typing' | 'synthesizing' | 'showing-result' | 'fading';
 
+export const HeroTypingAnimation = () => {
+  const [questionIndex, setQuestionIndex] = useState(0);
+  const [charIndex, setCharIndex] = useState(0);
+  const [phase, setPhase] = useState<Phase>('typing');
+
+  const currentQuestion = questions[questionIndex];
+  const displayedText = currentQuestion.slice(0, charIndex);
+
+  // Typing phase
   useEffect(() => {
-    const currentQuestion = questions[currentQuestionIndex];
+    if (phase !== 'typing') return;
     
-    if (isTyping) {
-      if (displayedText.length < currentQuestion.length) {
-        // Type next character
-        const timeout = setTimeout(() => {
-          setDisplayedText(currentQuestion.slice(0, displayedText.length + 1));
-        }, 40 + Math.random() * 30); // Slight randomness for natural feel
-        return () => clearTimeout(timeout);
-      } else {
-        // Finished typing, show result after brief pause
-        setIsTyping(false);
-        const timeout = setTimeout(() => {
-          setShowSynthesizing(true);
-          setTimeout(() => {
-            setShowSynthesizing(false);
-            setShowResult(true);
-          }, 800);
-        }, 300);
-        return () => clearTimeout(timeout);
-      }
-    } else if (showResult) {
-      // Pause on completed question, then fade and move to next
+    if (charIndex < currentQuestion.length) {
       const timeout = setTimeout(() => {
-        setIsFading(true);
-        setTimeout(() => {
-          setDisplayedText('');
-          setShowResult(false);
-          setIsFading(false);
-          setIsTyping(true);
-          setCurrentQuestionIndex((prev) => (prev + 1) % questions.length);
-        }, 400);
-      }, 1200);
+        setCharIndex(prev => prev + 1);
+      }, 40 + Math.random() * 30);
+      return () => clearTimeout(timeout);
+    } else {
+      // Done typing, move to synthesizing
+      const timeout = setTimeout(() => {
+        setPhase('synthesizing');
+      }, 300);
       return () => clearTimeout(timeout);
     }
-  }, [displayedText, isTyping, showResult, currentQuestionIndex]);
+  }, [phase, charIndex, currentQuestion.length]);
 
-  const currentResultIndex = currentQuestionIndex % resultIndicators.length;
+  // Synthesizing phase
+  useEffect(() => {
+    if (phase !== 'synthesizing') return;
+    
+    const timeout = setTimeout(() => {
+      setPhase('showing-result');
+    }, 800);
+    return () => clearTimeout(timeout);
+  }, [phase]);
+
+  // Showing result phase
+  useEffect(() => {
+    if (phase !== 'showing-result') return;
+    
+    const timeout = setTimeout(() => {
+      setPhase('fading');
+    }, 1200);
+    return () => clearTimeout(timeout);
+  }, [phase]);
+
+  // Fading phase - transition to next question
+  useEffect(() => {
+    if (phase !== 'fading') return;
+    
+    const timeout = setTimeout(() => {
+      setQuestionIndex(prev => (prev + 1) % questions.length);
+      setCharIndex(0);
+      setPhase('typing');
+    }, 400);
+    return () => clearTimeout(timeout);
+  }, [phase]);
+
+  const currentResultIndex = questionIndex % resultIndicators.length;
+  const isFading = phase === 'fading';
 
   return (
     <section>
@@ -88,7 +103,7 @@ export const HeroTypingAnimation = () => {
 
             {/* Synthesizing indicator */}
             <div className="h-6 mb-4">
-              {showSynthesizing && (
+              {phase === 'synthesizing' && (
                 <span className="font-mono text-xs text-muted-foreground/60">
                   Synthesizing against connected data + skills…
                 </span>
@@ -97,7 +112,7 @@ export const HeroTypingAnimation = () => {
 
             {/* Result indicators */}
             <div className="h-20 font-mono text-sm space-y-1">
-              {showResult && (
+              {phase === 'showing-result' && (
                 <>
                   <div className="text-foreground">{resultIndicators[currentResultIndex]}</div>
                   <div className="text-muted-foreground/70">
