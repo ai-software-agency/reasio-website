@@ -25,11 +25,11 @@ const innerDotSizes = {
 
 export const WordmarkBoxed = ({ size = 'lg' }: WordmarkBoxedProps) => {
   return (
-    <span className={`logo-container gap-3 ${sizeClasses[size]}`}>
+    <span className={`logo-container gap-1.5 ${sizeClasses[size]}`}>
       <span className={`${boxSizes[size]} border-2 border-logo-primary rounded-sm flex items-center justify-center`}>
         <span className={`${innerDotSizes[size]} rounded-full bg-logo-primary`} />
       </span>
-      <span className="logo-wordmark font-medium">reasio</span>
+      <span className="logo-wordmark font-medium relative -top-0.5">reasio</span>
     </span>
   );
 };
