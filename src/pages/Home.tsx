@@ -1,6 +1,7 @@
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { LogoMark } from "@/components/logos/LogoMark";
 import { HeroDiagram } from "@/components/HeroDiagram";
+import { HeroTypingAnimation } from "@/components/HeroTypingAnimation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
@@ -75,7 +76,7 @@ const Home = () => {
       {/* Spacer for fixed header */}
       <div className="h-20" />
 
-      {/* Hero — no heavy border, let it breathe */}
+      {/* Hero — Diagram + Typing Animation */}
       <section>
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
           <div className="max-w-3xl mb-20">
@@ -83,8 +84,8 @@ const Home = () => {
               Operational reasoning, made executable.
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
-              Reasio captures expert logic as code and applies it across your systems—so every decision is explainable,
-              auditable, and reusable.
+              Connect your databases and APIs. Ask real operational questions. Turn expert logic into repeatable,
+              auditable decisions.
             </p>
             <Button size="lg" className="gap-2">
               See how it works
@@ -92,8 +93,13 @@ const Home = () => {
             </Button>
           </div>
 
-          {/* Hero Diagram - THE system diagram, calm and structural */}
+          {/* Hero Diagram */}
           <HeroDiagram className="mt-16" />
+
+          {/* Typing Animation - below diagram */}
+          <div className="mt-20">
+            <HeroTypingAnimation />
+          </div>
         </div>
       </section>
 
@@ -164,7 +170,7 @@ const Home = () => {
           <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-10">
             <ArtifactCard
               name="Analyst"
-              outcome="Ad hoc questions and investigations"
+              outcome="You get answers."
               fields={[
                 { key: "judgment", value: "quota_exceeded" },
                 { key: "confidence", value: "0.94" },
@@ -173,7 +179,7 @@ const Home = () => {
             />
             <ArtifactCard
               name="Monitor"
-              outcome="Continuous checks and alerts"
+              outcome="You get continuous watch."
               fields={[
                 { key: "judgment", value: "threshold_crossed" },
                 { key: "confidence", value: "0.91" },
@@ -183,7 +189,7 @@ const Home = () => {
             />
             <ArtifactCard
               name="Operator"
-              outcome="Automated actions"
+              outcome="You get action."
               fields={[
                 { key: "judgment", value: "session_stale" },
                 { key: "action", value: "reset_session" },
