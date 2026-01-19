@@ -1,6 +1,7 @@
 import { WordmarkPrimary } from '@/components/logos/WordmarkPrimary';
 import { WordmarkBoxed } from '@/components/logos/WordmarkBoxed';
 import { LogoMark } from '@/components/logos/LogoMark';
+import { HeroDiagram } from '@/components/HeroDiagram';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
@@ -66,15 +67,15 @@ const Home = () => {
 
       {/* Hero */}
       <section className="border-b border-border">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
-          <div className="max-w-3xl">
-            <div className="mb-8">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 py-16 md:py-24">
+          <div className="max-w-3xl mb-12">
+            <div className="mb-6">
               <WordmarkBoxed size="xl" />
             </div>
-            <p className="text-xl md:text-2xl text-muted-foreground mb-6">
+            <p className="text-xl md:text-2xl text-muted-foreground mb-4">
               Operational reasoning, made executable.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground/80 leading-relaxed mb-10 max-w-2xl">
+            <p className="text-base text-muted-foreground/80 leading-relaxed mb-8 max-w-2xl">
               Reasio captures expert logic as code and applies it across your systems—so every decision is explainable, auditable, and reusable.
             </p>
             <Button className="gap-2">
@@ -82,6 +83,9 @@ const Home = () => {
               <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
+          
+          {/* Hero Diagram */}
+          <HeroDiagram className="mt-12 pt-12 border-t border-border" />
         </div>
       </section>
 
