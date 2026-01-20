@@ -285,17 +285,20 @@ const Ecommerce = () => {
       {/* Performance Comparison Table */}
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
-          <SectionHeader title="What you see vs. what's real." />
+          <SectionHeader 
+            title="What you see vs. what's real." 
+            subtitle="While competitors show static charts, Reasio provides a Reasoning Trace for every answer."
+          />
 
-          <div className="max-w-3xl">
+          <div className="max-w-4xl overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border/50">
                   <th className="text-left py-3 pr-4 font-normal text-muted-foreground/70 uppercase tracking-wider text-xs">
-                    Metric
+                    Feature
                   </th>
                   <th className="text-left py-3 px-4 font-normal text-muted-foreground/70 uppercase tracking-wider text-xs">
-                    What Facebook Shows
+                    Triple Whale / Northbeam
                   </th>
                   <th className="text-left py-3 pl-4 font-medium text-foreground">
                     <WordmarkBoxed size="sm" />
@@ -304,19 +307,40 @@ const Ecommerce = () => {
               </thead>
               <tbody>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-4 text-foreground font-medium">Revenue</td>
-                  <td className="py-4 px-4 text-muted-foreground">Reported top-line</td>
-                  <td className="py-4 pl-4 text-foreground font-medium">Net after returns</td>
+                  <td className="py-4 pr-4 text-foreground font-medium">Data Logic</td>
+                  <td className="py-4 px-4 text-muted-foreground">
+                    <span className="font-medium text-foreground/80">Black Box:</span> You see the chart, but not the math.
+                  </td>
+                  <td className="py-4 pl-4 text-foreground font-medium">
+                    <span className="font-medium">Glass Box:</span> Full reasoning trace shows exactly how the answer was reached.
+                  </td>
                 </tr>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-4 text-foreground font-medium">ROAS</td>
-                  <td className="py-4 px-4 text-muted-foreground">Top-of-funnel</td>
-                  <td className="py-4 pl-4 text-foreground font-medium">True bottom-line</td>
+                  <td className="py-4 pr-4 text-foreground font-medium">Logic Storage</td>
+                  <td className="py-4 px-4 text-muted-foreground">
+                    <span className="font-medium text-foreground/80">Ephemeral:</span> Knowledge is trapped in their UI.
+                  </td>
+                  <td className="py-4 pl-4 text-foreground font-medium">
+                    <span className="font-medium">Durable Skills:</span> Logic is captured as versioned, reusable units of expert knowledge.
+                  </td>
+                </tr>
+                <tr className="border-b border-border/30">
+                  <td className="py-4 pr-4 text-foreground font-medium">Adoption</td>
+                  <td className="py-4 px-4 text-muted-foreground">
+                    <span className="font-medium text-foreground/80">Rigid:</span> You use their pre-built dashboards.
+                  </td>
+                  <td className="py-4 pl-4 text-foreground font-medium">
+                    <span className="font-medium">Collaborative:</span> Use the Skill Editor to teach the AI your specific business logic.
+                  </td>
                 </tr>
                 <tr>
-                  <td className="py-4 pr-4 text-foreground font-medium">Customer Quality</td>
-                  <td className="py-4 px-4 text-muted-foreground">Clicks & conversions</td>
-                  <td className="py-4 pl-4 text-foreground font-medium">LTV by channel</td>
+                  <td className="py-4 pr-4 text-foreground font-medium">Attribution</td>
+                  <td className="py-4 px-4 text-muted-foreground">
+                    <span className="font-medium text-foreground/80">Probabilistic:</span> Guessing based on pixels.
+                  </td>
+                  <td className="py-4 pl-4 text-foreground font-medium">
+                    <span className="font-medium">Deterministic:</span> Synthesized code queries your live databases and APIs directly.
+                  </td>
                 </tr>
               </tbody>
             </table>
