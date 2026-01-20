@@ -400,9 +400,6 @@ const Home = () => {
             </div>
             <div className="flex gap-8 text-sm text-white/60">
               <a href="#" className="hover:text-white transition-colors">
-                Documentation
-              </a>
-              <a href="#" className="hover:text-white transition-colors">
                 Contact
               </a>
             </div>
