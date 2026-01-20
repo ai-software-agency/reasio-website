@@ -68,9 +68,6 @@ const Home = () => {
           <div className="px-6 py-3 flex items-center justify-between">
             <WordmarkBoxed size="md" />
             <div className="flex items-center gap-6">
-              <a href="/brand" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                Brand
-              </a>
               <Button variant="outline" size="sm">
                 Talk to us
               </Button>
@@ -402,9 +399,6 @@ const Home = () => {
               <span className="font-display text-lg tracking-logo">reasio</span>
             </div>
             <div className="flex gap-8 text-sm text-white/60">
-              <a href="/brand" className="hover:text-white transition-colors">
-                Brand
-              </a>
               <a href="#" className="hover:text-white transition-colors">
                 Documentation
               </a>
@@ -414,7 +408,7 @@ const Home = () => {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-white/10 text-sm text-white/40">
-            © Reasio. Operational reasoning, made executable.
+            © 2026 Reasio. Operational reasoning, made executable.
           </div>
         </div>
       </footer>
