@@ -270,7 +270,7 @@ const Home = () => {
               <tbody>
                 <tr className="border-b border-border/30">
                   <td className="py-3 pr-8 text-muted-foreground">Prompts & embeddings</td>
-                  <td className="py-3 text-foreground font-medium">Versioned skills (code)</td>
+                  <td className="py-3 text-foreground font-medium">Versioned skills</td>
                 </tr>
                 <tr className="border-b border-border/30">
                   <td className="py-3 pr-8 text-muted-foreground">Opaque generation</td>
