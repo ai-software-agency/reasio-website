@@ -113,8 +113,8 @@ const Home = () => {
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader
-            title="From data to decision in minutes"
-            subtitle="Reasio connects to your existing systems, understands their structure, and applies expert reasoning to produce explainable judgments."
+            title="From your data to clear decisions—fast"
+            subtitle="Reasio operates on live systems, builds shared context across your data, and produces transparent, auditable reasoning as you use it."
           />
           
           {/* Four-step flow */}
@@ -146,7 +146,7 @@ const Home = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                Show Reasio how pieces of your data connect—like how customers relate to accounts, tickets, or events. You can do this visually or just describe it in plain language. Reasio builds a shared understanding of how your world works.
+                Show Reasio how pieces of your data connect—like how customers relate to accounts, tickets, or events. You can do this visually or just explain it in plain language.
               </p>
             </div>
             
@@ -161,7 +161,7 @@ const Home = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                Ask operational questions in natural language. If something is unclear, Reasio asks follow-up questions—like a colleague would—before reasoning against live data and showing its work.
+                Ask operational questions in natural language. When something isn't clear, Reasio asks follow-up questions before reasoning against live data and showing how it reached an answer.
               </p>
             </div>
             
@@ -172,11 +172,11 @@ const Home = () => {
                   <span className="w-10 h-10 rounded bg-muted flex items-center justify-center">
                     <Layers className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
-                  <h3 className="font-medium text-foreground text-sm">Reasio gets better the more you use it.</h3>
+                  <h3 className="font-medium text-foreground text-sm">Reasio gets better over time.</h3>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                As you work with Reasio, it learns from your decisions and explanations. Useful reasoning becomes reusable skills—with documentation and version control. So answers improve over time—like working with a teammate who keeps getting smarter.
+                As you work with Reasio, useful reasoning becomes reusable skills. Answers improve with use—like working with a teammate who keeps getting smarter.
               </p>
             </div>
           </div>
