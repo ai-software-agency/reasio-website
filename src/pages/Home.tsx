@@ -161,7 +161,7 @@ const Home = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
-                Ask operational questions in natural language. When something isn't clear, Reasio asks follow-up questions before reasoning against live data and showing how it reached an answer.
+                Ask operational questions in natural language. When something isn't clear, Reasio asks follow-up questions before reasoning, and showing how it reached an answer.
               </p>
             </div>
             
