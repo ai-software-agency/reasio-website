@@ -1,7 +1,8 @@
-import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { LogoMark } from "@/components/logos/LogoMark";
+import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { HeroDiagram } from "@/components/HeroDiagram";
 import { HeroTypingAnimation } from "@/components/HeroTypingAnimation";
+import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, DatabaseZap, GitFork, TextCursorInput, Layers, Calendar } from "lucide-react";
 
@@ -76,20 +77,7 @@ const openCalendly = () => {
 const Home = () => {
   return (
     <div className="min-h-screen bg-background">
-      {/* Floating Navigation */}
-      <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
-        <nav className="max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-lg shadow-sm">
-          <div className="px-6 py-3 flex items-center justify-between">
-            <WordmarkBoxed size="md" />
-            <div className="flex items-center gap-6">
-              <Button size="sm" onClick={openCalendly} className="gap-2">
-                Talk to us
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-        </nav>
-      </div>
+      <Navbar onCtaClick={openCalendly} />
 
       {/* Spacer for fixed header */}
       <div className="h-20" />
