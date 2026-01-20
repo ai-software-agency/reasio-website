@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { LogoMark } from "@/components/logos/LogoMark";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar } from "lucide-react";
+import { ArrowRight, Calendar, Play } from "lucide-react";
 
 declare global {
   interface Window {
@@ -26,91 +26,104 @@ const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }
   </div>
 );
 
-// Hero Diagram for e-commerce: FB Ads + Shopify Returns -> True Margin -> Judgment
-const EcommerceHeroDiagram = () => {
-  const FlowArrow = () => (
-    <div className="hidden lg:flex items-center justify-center px-6">
-      <svg width="48" height="16" viewBox="0 0 48 16" fill="none" className="text-foreground/40">
-        <line x1="0" y1="8" x2="40" y2="8" stroke="currentColor" strokeWidth="1" />
-        <path d="M40 8L34 4M40 8L34 12" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-      </svg>
-    </div>
-  );
+// Animated Terminal Window - Claude Code style
+const ExecutionTerminal = () => {
+  const [displayedLines, setDisplayedLines] = useState<string[]>([]);
+  const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const [currentCharIndex, setCurrentCharIndex] = useState(0);
+  const [isTyping, setIsTyping] = useState(true);
 
-  const MobileFlowArrow = () => (
-    <div className="flex lg:hidden w-full justify-center py-4">
-      <svg width="16" height="32" viewBox="0 0 16 32" fill="none" className="text-foreground/40">
-        <line x1="8" y1="0" x2="8" y2="24" stroke="currentColor" strokeWidth="1" />
-        <path d="M8 24L4 18M8 24L12 18" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-      </svg>
-    </div>
-  );
+  const terminalLines = [
+    { prefix: "[PLANNING]", text: " Scanning Shopify Orders for last 24 hours...", delay: 40 },
+    { prefix: "[MAPPING]", text: " Deterministically joining 1,240 returns to Meta Ad IDs via UTMs...", delay: 35 },
+    { prefix: "[SYNTHESIS]", text: " Reconciling Net Revenue (Shopify) vs. Ad Spend (Meta)...", delay: 35 },
+    { prefix: "[RESULT]", text: ' FINDING: "Winter Fleece" Campaign | FB ROAS: 3.2x | True ROAS: 1.4x', delay: 30 },
+    { prefix: "[JUDGMENT]", text: " High return rate (22%) detected. Suggest: PAUSE CAMPAIGN.", delay: 30 },
+  ];
+
+  useEffect(() => {
+    if (currentLineIndex >= terminalLines.length) {
+      setIsTyping(false);
+      // Reset after pause
+      const resetTimer = setTimeout(() => {
+        setDisplayedLines([]);
+        setCurrentLineIndex(0);
+        setCurrentCharIndex(0);
+        setIsTyping(true);
+      }, 4000);
+      return () => clearTimeout(resetTimer);
+    }
+
+    const currentLine = terminalLines[currentLineIndex];
+    const fullLine = currentLine.prefix + currentLine.text;
+
+    if (currentCharIndex < fullLine.length) {
+      const timer = setTimeout(() => {
+        setDisplayedLines(prev => {
+          const newLines = [...prev];
+          newLines[currentLineIndex] = fullLine.substring(0, currentCharIndex + 1);
+          return newLines;
+        });
+        setCurrentCharIndex(prev => prev + 1);
+      }, currentLine.delay);
+      return () => clearTimeout(timer);
+    } else {
+      // Move to next line after a pause
+      const timer = setTimeout(() => {
+        setCurrentLineIndex(prev => prev + 1);
+        setCurrentCharIndex(0);
+      }, 600);
+      return () => clearTimeout(timer);
+    }
+  }, [currentLineIndex, currentCharIndex, terminalLines.length]);
+
+  const getLineStyle = (line: string) => {
+    if (line.startsWith("[PLANNING]")) return "text-muted-foreground";
+    if (line.startsWith("[MAPPING]")) return "text-muted-foreground";
+    if (line.startsWith("[SYNTHESIS]")) return "text-muted-foreground";
+    if (line.startsWith("[RESULT]")) return "text-foreground";
+    if (line.startsWith("[JUDGMENT]")) return "text-foreground font-medium";
+    return "text-muted-foreground";
+  };
+
+  const getPrefixStyle = (line: string) => {
+    if (line.startsWith("[PLANNING]")) return "text-foreground/60";
+    if (line.startsWith("[MAPPING]")) return "text-foreground/60";
+    if (line.startsWith("[SYNTHESIS]")) return "text-foreground/60";
+    if (line.startsWith("[RESULT]")) return "text-primary";
+    if (line.startsWith("[JUDGMENT]")) return "text-primary";
+    return "text-foreground/60";
+  };
 
   return (
     <div className="w-full">
-      <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center gap-0">
-        {/* Stage 1: Data Sources */}
-        <div className="flex-1 max-w-xs">
-          <div className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">
-            Data Sources
+      {/* Terminal Window */}
+      <div className="border border-foreground/60 rounded bg-background overflow-hidden">
+        {/* Terminal Header */}
+        <div className="flex items-center gap-2 px-4 py-2.5 border-b border-foreground/20 bg-muted/20">
+          <div className="flex gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-foreground/20" />
+            <div className="w-2.5 h-2.5 rounded-full bg-foreground/20" />
+            <div className="w-2.5 h-2.5 rounded-full bg-foreground/20" />
           </div>
-          <div className="space-y-2">
-            <div className="border border-foreground/60 bg-background px-4 py-2.5 rounded">
-              <span className="text-foreground font-mono text-sm">FB Ads Data</span>
-            </div>
-            <div className="border border-foreground/60 bg-background px-4 py-2.5 rounded">
-              <span className="text-foreground font-mono text-sm">Shopify Returns</span>
-            </div>
-          </div>
+          <span className="ml-2 text-xs text-muted-foreground font-mono">reasio analyst — live investigation</span>
         </div>
-
-        <FlowArrow />
-        <MobileFlowArrow />
-
-        {/* Stage 2: Synthesis */}
-        <div className="flex-1 max-w-xs">
-          <div className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">
-            Synthesis
-          </div>
-          <div className="border border-foreground/60 bg-muted/10 p-6 rounded">
-            <div className="flex flex-col items-center gap-2 text-sm font-mono text-muted-foreground">
-              <div className="flex items-center gap-2">
-                <span>revenue</span>
-                <span className="text-foreground/40">−</span>
-                <span>returns</span>
-                <span className="text-foreground/40">−</span>
-                <span>shipping</span>
+        
+        {/* Terminal Body */}
+        <div className="p-6 font-mono text-sm min-h-[200px]">
+          {displayedLines.map((line, index) => {
+            const prefix = line.match(/^\[.*?\]/)?.[0] || "";
+            const rest = line.substring(prefix.length);
+            return (
+              <div key={index} className={`${getLineStyle(line)} leading-relaxed`}>
+                <span className={getPrefixStyle(line)}>{prefix}</span>
+                <span>{rest}</span>
               </div>
-              <ArrowRight className="w-3 h-3 text-foreground/40" strokeWidth={1.5} />
-              <span className="text-foreground">True Margin</span>
-            </div>
-          </div>
-        </div>
-
-        <FlowArrow />
-        <MobileFlowArrow />
-
-        {/* Stage 3: Judgment */}
-        <div className="flex-1 max-w-xs lg:min-w-[280px]">
-          <div className="text-xs font-medium text-muted-foreground uppercase tracking-widest mb-4">
-            Judgment
-          </div>
-          <div className="border border-foreground/60 bg-background p-6 rounded">
-            <div className="font-mono text-sm space-y-3">
-              <div className="flex justify-between gap-6">
-                <span className="text-muted-foreground">result</span>
-                <span className="text-foreground">DO_NOT_SCALE</span>
-              </div>
-              <div className="flex justify-between gap-6">
-                <span className="text-muted-foreground">true_roas</span>
-                <span className="text-foreground">1.9x</span>
-              </div>
-              <div className="flex justify-between gap-6">
-                <span className="text-muted-foreground">confidence</span>
-                <span className="text-foreground">0.94</span>
-              </div>
-            </div>
-          </div>
+            );
+          })}
+          {isTyping && (
+            <span className="inline-block w-2 h-4 bg-foreground/60 animate-pulse ml-0.5" />
+          )}
         </div>
       </div>
     </div>
@@ -152,37 +165,40 @@ const ResultIndicators = () => (
     <div className="text-foreground">✓ Judgment produced</div>
     <div className="text-foreground">✓ Reasoning trace attached</div>
     <div className="text-foreground">✓ Confidence bounds applied</div>
+    <div className="text-foreground">✓ Deterministic join verified</div>
   </div>
 );
 
-// Timeline Stepper
-const TimelineStepper = () => {
-  const steps = [
-    { time: "0:00", title: "Connect Facebook & Shopify", description: "OAuth into both platforms. No CSV uploads." },
-    { time: "3:00", title: "Ask your first question", description: '"What\'s my net revenue after returns for FB customers last month?"' },
-    { time: "5:00", title: "See the Judgment", description: "Judgment produced with 0.94 confidence score." },
-    { time: "8:00", title: "Train a skill", description: '"Weekly true ROAS by campaign" — reusable forever.' },
+// Operational Skill Gallery
+const SkillGallery = () => {
+  const skills = [
+    { 
+      name: "Net Margin Auditor", 
+      description: "Calculates true margin after returns, shipping, and payment processing fees.",
+      version: "v2.3"
+    },
+    { 
+      name: "Refund Outlier Detector", 
+      description: "Flags campaigns with refund rates 2σ above your baseline.",
+      version: "v1.8"
+    },
+    { 
+      name: "90-Day LTV by Channel", 
+      description: "Computes customer lifetime value segmented by acquisition source.",
+      version: "v3.1"
+    },
   ];
 
   return (
-    <div className="space-y-0">
-      {steps.map((step, index) => (
-        <div key={index} className="flex gap-6 relative">
-          {/* Timeline line */}
-          {index < steps.length - 1 && (
-            <div className="absolute left-[2.75rem] top-10 w-px h-full bg-foreground/20" />
-          )}
-          
-          {/* Time badge */}
-          <div className="flex-shrink-0 w-14 pt-1">
-            <span className="font-mono text-sm text-muted-foreground">{step.time}</span>
+    <div className="grid md:grid-cols-3 gap-6">
+      {skills.map((skill, index) => (
+        <div key={index} className="border border-foreground/60 rounded bg-background p-6">
+          <div className="flex items-center justify-between mb-3">
+            <span className="font-mono text-xs text-muted-foreground">{skill.version}</span>
+            <span className="text-xs text-muted-foreground uppercase tracking-wider">Skill</span>
           </div>
-          
-          {/* Content */}
-          <div className="pb-10">
-            <h3 className="font-medium text-foreground mb-1">{step.title}</h3>
-            <p className="text-sm text-muted-foreground">{step.description}</p>
-          </div>
+          <h3 className="font-mono text-foreground font-medium mb-2">{skill.name}</h3>
+          <p className="text-sm text-muted-foreground">{skill.description}</p>
         </div>
       ))}
     </div>
@@ -199,9 +215,13 @@ const Ecommerce = () => {
             <Link to="/">
               <WordmarkBoxed size="md" />
             </Link>
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" size="sm" onClick={openCalendly} className="gap-2 text-muted-foreground hover:text-foreground">
+                <Play className="w-3 h-3" />
+                See the Reasoning Engine
+              </Button>
               <Button size="sm" onClick={openCalendly} className="gap-2">
-                Talk to us
+                Audit Your True ROAS
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
@@ -212,30 +232,69 @@ const Ecommerce = () => {
       {/* Spacer for fixed header */}
       <div className="h-20" />
 
-      {/* Hero Section */}
+      {/* Hero Section - The Execution Room */}
       <section>
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
           <div className="max-w-3xl mb-16">
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground mb-6">
-              Stop Scaling Losing Ads.<br />Get True ROAS in 10 Minutes.
+              Ads Manager says you're winning.<br />Your bank account says otherwise.
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
-              Connect Facebook Ads and Shopify. Reasio reasons across both to find your actual profit after returns and shipping—not just the inflated numbers in Ads Manager.
+              Stop scaling based on probabilistic guesses. Reasio performs <span className="text-foreground">deterministic joins</span> across your APIs to show you the true margin on every ad spend—with a full reasoning trace to prove the math.
             </p>
-            <Button size="lg" className="gap-2" onClick={openCalendly}>
-              Get Started
-              <ArrowRight className="w-4 h-4" />
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button size="lg" className="gap-2" onClick={openCalendly}>
+                Audit Your True ROAS
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+              <Button variant="outline" size="lg" className="gap-2" onClick={openCalendly}>
+                <Play className="w-4 h-4" />
+                See the Reasoning Engine
+              </Button>
+            </div>
           </div>
 
-          {/* Hero Diagram */}
-          <EcommerceHeroDiagram />
+          {/* Animated Terminal */}
+          <ExecutionTerminal />
+
+          {/* Result Indicators - Prominent trust builders */}
+          <ResultIndicators />
 
           {/* Ask Input */}
           <AskInput />
+        </div>
+      </section>
 
-          {/* Result Indicators */}
-          <ResultIndicators />
+      {/* No New Pixels Section */}
+      <section className="border-t border-border">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
+          <SectionHeader 
+            title="No New Pixels. No Guessing." 
+            subtitle="Reasio doesn't need to 'warm up' or track users. It reasons over the ground-truth data already in your Shopify and Meta APIs."
+          />
+          
+          <div className="max-w-3xl">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="border border-foreground/60 rounded bg-background p-6">
+                <div className="font-mono text-xs text-muted-foreground uppercase tracking-wider mb-3">Traditional Pixel</div>
+                <div className="font-mono text-sm text-muted-foreground space-y-2">
+                  <div>⨯ Needs 7-14 days to "learn"</div>
+                  <div>⨯ Blocked by iOS privacy</div>
+                  <div>⨯ Probabilistic attribution</div>
+                  <div>⨯ Platform-controlled</div>
+                </div>
+              </div>
+              <div className="border border-foreground/60 rounded bg-background p-6">
+                <div className="font-mono text-xs text-primary uppercase tracking-wider mb-3">Reasio</div>
+                <div className="font-mono text-sm text-foreground space-y-2">
+                  <div>✓ Answers in 10 minutes</div>
+                  <div>✓ Privacy-proof (API-based)</div>
+                  <div>✓ Deterministic joins</div>
+                  <div>✓ You own the logic</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -250,12 +309,12 @@ const Ecommerce = () => {
               <div className="font-mono text-sm space-y-4">
                 <div className="flex justify-between items-center gap-8">
                   <span className="text-muted-foreground">Facebook says ROAS is</span>
-                  <span className="text-foreground text-lg">2.8x</span>
+                  <span className="text-foreground text-lg">3.2x</span>
                 </div>
                 <div className="border-t border-foreground/20" />
                 <div className="flex justify-between items-center gap-8">
-                  <span className="text-muted-foreground">After returns and shipping, Reasio shows</span>
-                  <span className="text-foreground text-lg">1.9x</span>
+                  <span className="text-muted-foreground">After returns (22%) and shipping, Reasio shows</span>
+                  <span className="text-foreground text-lg">1.4x</span>
                 </div>
               </div>
             </div>
@@ -263,22 +322,22 @@ const Ecommerce = () => {
             {/* Callout */}
             <div className="bg-muted/20 border border-foreground/30 rounded px-6 py-4">
               <p className="font-mono text-sm text-foreground">
-                ⚠ You've been scaling a losing campaign.
+                ⚠ You've been scaling a losing campaign. The reasoning trace shows exactly why.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 10-Minute Aha Section */}
+      {/* Operational Skill Gallery */}
       <section className="border-t border-border">
         <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
           <SectionHeader 
-            title="The 10-Minute Aha" 
-            subtitle="From connect to insight, faster than you'd expect."
+            title="Skills as Assets" 
+            subtitle="Durable units of expert logic that you own. Train once, reuse forever."
           />
           
-          <TimelineStepper />
+          <SkillGallery />
         </div>
       </section>
 
@@ -309,11 +368,11 @@ const Ecommerce = () => {
                 <tr className="border-b border-border/30">
                   <td className="py-4 pr-4 text-foreground font-medium align-top">Data Logic</td>
                   <td className="py-4 px-4 text-muted-foreground align-top">
-                    <div className="font-medium text-foreground/80">Black Box</div>
-                    <div>You see the chart, but not the math.</div>
+                    <div className="font-medium text-foreground/80">Probabilistic Black Box</div>
+                    <div>You see the chart, but not the math. Trust their algorithm.</div>
                   </td>
                   <td className="py-4 pl-4 text-foreground align-top">
-                    <div className="font-medium">Glass Box</div>
+                    <div className="font-medium">Deterministic Glass Box</div>
                     <div>Full reasoning trace shows exactly how the answer was reached.</div>
                   </td>
                 </tr>
@@ -321,7 +380,7 @@ const Ecommerce = () => {
                   <td className="py-4 pr-4 text-foreground font-medium align-top">Logic Storage</td>
                   <td className="py-4 px-4 text-muted-foreground align-top">
                     <div className="font-medium text-foreground/80">Ephemeral</div>
-                    <div>Knowledge is trapped in their UI.</div>
+                    <div>Knowledge is trapped in their UI. You can't export it.</div>
                   </td>
                   <td className="py-4 pl-4 text-foreground align-top">
                     <div className="font-medium">Durable Skills</div>
@@ -332,7 +391,7 @@ const Ecommerce = () => {
                   <td className="py-4 pr-4 text-foreground font-medium align-top">Adoption</td>
                   <td className="py-4 px-4 text-muted-foreground align-top">
                     <div className="font-medium text-foreground/80">Rigid</div>
-                    <div>You use their pre-built dashboards.</div>
+                    <div>You use their pre-built dashboards. Take it or leave it.</div>
                   </td>
                   <td className="py-4 pl-4 text-foreground align-top">
                     <div className="font-medium">Collaborative</div>
@@ -342,11 +401,11 @@ const Ecommerce = () => {
                 <tr>
                   <td className="py-4 pr-4 text-foreground font-medium align-top">Attribution</td>
                   <td className="py-4 px-4 text-muted-foreground align-top">
-                    <div className="font-medium text-foreground/80">Probabilistic</div>
-                    <div>Guessing based on pixels.</div>
+                    <div className="font-medium text-foreground/80">Proprietary Pixel Guesswork</div>
+                    <div>Guessing based on pixel data and probabilistic models.</div>
                   </td>
                   <td className="py-4 pl-4 text-foreground align-top">
-                    <div className="font-medium">Deterministic</div>
+                    <div className="font-medium">Auditable Reasoning Trace</div>
                     <div>Synthesized code queries your live databases and APIs directly.</div>
                   </td>
                 </tr>
@@ -363,12 +422,18 @@ const Ecommerce = () => {
             Ready to see your true margins?
           </h2>
           <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
-            Join our early access for bootstrapped merchants.
+            Join our early access for high-growth merchants who want answers, not dashboards.
           </p>
-          <Button size="lg" className="gap-2" onClick={openCalendly}>
-            Get Started
-            <ArrowRight className="w-4 h-4" />
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button size="lg" className="gap-2" onClick={openCalendly}>
+              Audit Your True ROAS
+              <ArrowRight className="w-4 h-4" />
+            </Button>
+            <Button variant="outline" size="lg" className="gap-2" onClick={openCalendly}>
+              <Play className="w-4 h-4" />
+              See the Reasoning Engine
+            </Button>
+          </div>
         </div>
       </section>
 
@@ -395,7 +460,7 @@ const Ecommerce = () => {
         className="fixed bottom-4 right-6 z-50 flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-lg shadow-lg hover:bg-primary/90 transition-colors"
       >
         <Calendar className="w-5 h-5" />
-        <span className="text-sm font-medium">Book a tour</span>
+        <span className="text-sm font-medium">Audit Your ROAS</span>
       </button>
     </div>
   );
