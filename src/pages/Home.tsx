@@ -82,8 +82,9 @@ const Home = () => {
           <div className="px-6 py-3 flex items-center justify-between">
             <WordmarkBoxed size="md" />
             <div className="flex items-center gap-6">
-              <Button variant="outline" size="sm" onClick={openCalendly}>
+              <Button size="sm" onClick={openCalendly} className="gap-2">
                 Talk to us
+                <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
@@ -426,15 +427,11 @@ const Home = () => {
 
       {/* Floating Calendly Widget Button */}
       <button
-        onClick={() => {
-          if (window.Calendly) {
-            window.Calendly.initPopupWidget({ url: 'https://calendly.com/bdeol2/quick-chat' });
-          }
-        }}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-foreground text-background px-4 py-3 rounded-lg shadow-lg hover:bg-foreground/90 transition-colors"
+        onClick={openCalendly}
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-lg shadow-lg hover:bg-primary/90 transition-colors"
       >
         <Calendar className="w-5 h-5" />
-        <span className="text-sm font-medium">Schedule time with me</span>
+        <span className="text-sm font-medium">Book a tour</span>
       </button>
     </div>
   );
