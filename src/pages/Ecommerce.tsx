@@ -307,39 +307,47 @@ const Ecommerce = () => {
               </thead>
               <tbody>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-4 text-foreground font-medium">Data Logic</td>
-                  <td className="py-4 px-4 text-muted-foreground">
-                    <span className="font-medium text-foreground/80">Black Box:</span> You see the chart, but not the math.
+                  <td className="py-4 pr-4 text-foreground font-medium align-top">Data Logic</td>
+                  <td className="py-4 px-4 text-muted-foreground align-top">
+                    <div className="font-medium text-foreground/80">Black Box</div>
+                    <div>You see the chart, but not the math.</div>
                   </td>
-                  <td className="py-4 pl-4 text-foreground font-medium">
-                    <span className="font-medium">Glass Box:</span> Full reasoning trace shows exactly how the answer was reached.
-                  </td>
-                </tr>
-                <tr className="border-b border-border/30">
-                  <td className="py-4 pr-4 text-foreground font-medium">Logic Storage</td>
-                  <td className="py-4 px-4 text-muted-foreground">
-                    <span className="font-medium text-foreground/80">Ephemeral:</span> Knowledge is trapped in their UI.
-                  </td>
-                  <td className="py-4 pl-4 text-foreground font-medium">
-                    <span className="font-medium">Durable Skills:</span> Logic is captured as versioned, reusable units of expert knowledge.
+                  <td className="py-4 pl-4 text-foreground align-top">
+                    <div className="font-medium">Glass Box</div>
+                    <div>Full reasoning trace shows exactly how the answer was reached.</div>
                   </td>
                 </tr>
                 <tr className="border-b border-border/30">
-                  <td className="py-4 pr-4 text-foreground font-medium">Adoption</td>
-                  <td className="py-4 px-4 text-muted-foreground">
-                    <span className="font-medium text-foreground/80">Rigid:</span> You use their pre-built dashboards.
+                  <td className="py-4 pr-4 text-foreground font-medium align-top">Logic Storage</td>
+                  <td className="py-4 px-4 text-muted-foreground align-top">
+                    <div className="font-medium text-foreground/80">Ephemeral</div>
+                    <div>Knowledge is trapped in their UI.</div>
                   </td>
-                  <td className="py-4 pl-4 text-foreground font-medium">
-                    <span className="font-medium">Collaborative:</span> Use the Skill Editor to teach the AI your specific business logic.
+                  <td className="py-4 pl-4 text-foreground align-top">
+                    <div className="font-medium">Durable Skills</div>
+                    <div>Logic is captured as versioned, reusable units of expert knowledge.</div>
+                  </td>
+                </tr>
+                <tr className="border-b border-border/30">
+                  <td className="py-4 pr-4 text-foreground font-medium align-top">Adoption</td>
+                  <td className="py-4 px-4 text-muted-foreground align-top">
+                    <div className="font-medium text-foreground/80">Rigid</div>
+                    <div>You use their pre-built dashboards.</div>
+                  </td>
+                  <td className="py-4 pl-4 text-foreground align-top">
+                    <div className="font-medium">Collaborative</div>
+                    <div>Use the Skill Editor to teach the AI your specific business logic.</div>
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-4 pr-4 text-foreground font-medium">Attribution</td>
-                  <td className="py-4 px-4 text-muted-foreground">
-                    <span className="font-medium text-foreground/80">Probabilistic:</span> Guessing based on pixels.
+                  <td className="py-4 pr-4 text-foreground font-medium align-top">Attribution</td>
+                  <td className="py-4 px-4 text-muted-foreground align-top">
+                    <div className="font-medium text-foreground/80">Probabilistic</div>
+                    <div>Guessing based on pixels.</div>
                   </td>
-                  <td className="py-4 pl-4 text-foreground font-medium">
-                    <span className="font-medium">Deterministic:</span> Synthesized code queries your live databases and APIs directly.
+                  <td className="py-4 pl-4 text-foreground align-top">
+                    <div className="font-medium">Deterministic</div>
+                    <div>Synthesized code queries your live databases and APIs directly.</div>
                   </td>
                 </tr>
               </tbody>
