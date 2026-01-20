@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { LogoMark } from "@/components/logos/LogoMark";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Play } from "lucide-react";
+import { ArrowRight, Calendar } from "lucide-react";
 
 declare global {
   interface Window {
@@ -215,13 +215,9 @@ const Ecommerce = () => {
             <Link to="/">
               <WordmarkBoxed size="md" />
             </Link>
-            <div className="flex items-center gap-4">
-              <Button variant="ghost" size="sm" onClick={openCalendly} className="gap-2 text-muted-foreground hover:text-foreground">
-                <Play className="w-3 h-3" />
-                See the Reasoning Engine
-              </Button>
+            <div className="flex items-center gap-6">
               <Button size="sm" onClick={openCalendly} className="gap-2">
-                Audit Your True ROAS
+                Talk to us
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
@@ -242,16 +238,10 @@ const Ecommerce = () => {
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
               Stop scaling based on probabilistic guesses. Reasio performs <span className="text-foreground">deterministic joins</span> across your APIs to show you the true margin on every ad spend—with a full reasoning trace to prove the math.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="gap-2" onClick={openCalendly}>
-                Audit Your True ROAS
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-              <Button variant="outline" size="lg" className="gap-2" onClick={openCalendly}>
-                <Play className="w-4 h-4" />
-                See the Reasoning Engine
-              </Button>
-            </div>
+            <Button size="lg" className="gap-2" onClick={openCalendly}>
+              See how it works
+              <ArrowRight className="w-4 h-4" />
+            </Button>
           </div>
 
           {/* Animated Terminal */}
@@ -424,16 +414,10 @@ const Ecommerce = () => {
           <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             Join our early access for high-growth merchants who want answers, not dashboards.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="gap-2" onClick={openCalendly}>
-              Audit Your True ROAS
-              <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button variant="outline" size="lg" className="gap-2" onClick={openCalendly}>
-              <Play className="w-4 h-4" />
-              See the Reasoning Engine
-            </Button>
-          </div>
+          <Button size="lg" className="gap-2" onClick={openCalendly}>
+            Talk to us
+            <ArrowRight className="w-4 h-4" />
+          </Button>
         </div>
       </section>
 
