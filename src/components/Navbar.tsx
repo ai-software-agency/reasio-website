@@ -10,7 +10,7 @@ interface NavbarProps {
 
 const useCases = [
   { label: "E-commerce", href: "/ecommerce" },
-  { label: "Fulfilled by Amazon", href: "#" },
+  { label: "Fulfilled by Amazon", href: "/fba" },
 ];
 
 export const Navbar = ({ onCtaClick }: NavbarProps) => {
