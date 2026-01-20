@@ -67,6 +67,12 @@ const ArtifactCard = ({
   </div>
 );
 
+const openCalendly = () => {
+  if (window.Calendly) {
+    window.Calendly.initPopupWidget({ url: 'https://calendly.com/bdeol2/quick-chat' });
+  }
+};
+
 const Home = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -76,7 +82,7 @@ const Home = () => {
           <div className="px-6 py-3 flex items-center justify-between">
             <WordmarkBoxed size="md" />
             <div className="flex items-center gap-6">
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={openCalendly}>
                 Talk to us
               </Button>
             </div>
@@ -98,7 +104,7 @@ const Home = () => {
               Connect your databases and APIs. Ask real operational questions. Turn expert logic into repeatable,
               auditable decisions.
             </p>
-            <Button size="lg" className="gap-2">
+            <Button size="lg" className="gap-2" onClick={openCalendly}>
               See how it works
               <ArrowRight className="w-4 h-4" />
             </Button>
@@ -389,7 +395,7 @@ const Home = () => {
           <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-xl mx-auto">
             We're working closely with early teams connecting real systems and shaping the product.
           </p>
-          <Button size="lg" className="gap-2">
+          <Button size="lg" className="gap-2" onClick={openCalendly}>
             Talk to us
             <ArrowRight className="w-4 h-4" />
           </Button>
