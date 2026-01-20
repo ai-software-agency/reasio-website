@@ -3,7 +3,15 @@ import { LogoMark } from "@/components/logos/LogoMark";
 import { HeroDiagram } from "@/components/HeroDiagram";
 import { HeroTypingAnimation } from "@/components/HeroTypingAnimation";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, DatabaseZap, GitFork, TextCursorInput, Layers } from "lucide-react";
+import { ArrowRight, DatabaseZap, GitFork, TextCursorInput, Layers, Calendar } from "lucide-react";
+
+declare global {
+  interface Window {
+    Calendly?: {
+      initPopupWidget: (options: { url: string }) => void;
+    };
+  }
+}
 
 const SectionHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
   <div className="mb-8">
@@ -409,6 +417,19 @@ const Home = () => {
           </div>
         </div>
       </footer>
+
+      {/* Floating Calendly Widget Button */}
+      <button
+        onClick={() => {
+          if (window.Calendly) {
+            window.Calendly.initPopupWidget({ url: 'https://calendly.com/bdeol2/quick-chat' });
+          }
+        }}
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-foreground text-background px-4 py-3 rounded-lg shadow-lg hover:bg-foreground/90 transition-colors"
+      >
+        <Calendar className="w-5 h-5" />
+        <span className="text-sm font-medium">Schedule time with me</span>
+      </button>
     </div>
   );
 };
