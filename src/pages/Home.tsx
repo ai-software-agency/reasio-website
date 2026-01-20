@@ -124,8 +124,7 @@ const Home = () => {
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
-                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">1</span>
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center">
                     <DatabaseZap className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
                   <h3 className="font-medium text-foreground text-sm">Connect your data.</h3>
@@ -140,8 +139,7 @@ const Home = () => {
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
-                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">2</span>
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center">
                     <GitFork className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
                   <h3 className="font-medium text-foreground text-sm">Teach Reasio how things relate.</h3>
@@ -156,8 +154,7 @@ const Home = () => {
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
-                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">3</span>
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center">
                     <TextCursorInput className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
                   <h3 className="font-medium text-foreground text-sm">Ask questions and think together.</h3>
@@ -172,8 +169,7 @@ const Home = () => {
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
-                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">4</span>
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center">
                     <Layers className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
                   <h3 className="font-medium text-foreground text-sm">Reasio gets better the more you use it.</h3>
