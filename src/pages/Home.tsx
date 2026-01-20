@@ -123,23 +123,12 @@ const Home = () => {
             {/* Step 1 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                {/* Mobile: Icon, number, title on same line */}
-                <div className="flex items-center gap-3 md:hidden">
-                  <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                    <DatabaseZap className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
+                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">1</span>
+                    <DatabaseZap className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
-                  <span className="text-sm font-mono text-foreground">1</span>
                   <h3 className="font-medium text-foreground text-sm">Connect your data.</h3>
-                </div>
-                {/* Desktop: number on top, icon + title below */}
-                <div className="hidden md:block">
-                  <span className="text-sm font-mono text-foreground pl-2">1</span>
-                  <div className="flex items-center gap-3 mt-2">
-                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                      <DatabaseZap className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
-                    </span>
-                    <h3 className="font-medium text-foreground text-sm">Connect your data.</h3>
-                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
@@ -150,23 +139,12 @@ const Home = () => {
             {/* Step 2 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                {/* Mobile: Icon, number, title on same line */}
-                <div className="flex items-center gap-3 md:hidden">
-                  <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                    <GitFork className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
+                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">2</span>
+                    <GitFork className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
-                  <span className="text-sm font-mono text-foreground">2</span>
                   <h3 className="font-medium text-foreground text-sm">Teach Reasio how things relate.</h3>
-                </div>
-                {/* Desktop: number on top, icon + title below */}
-                <div className="hidden md:block">
-                  <span className="text-sm font-mono text-foreground pl-2">2</span>
-                  <div className="flex items-center gap-3 mt-2">
-                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                      <GitFork className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
-                    </span>
-                    <h3 className="font-medium text-foreground text-sm">Teach Reasio how things relate.</h3>
-                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
@@ -177,23 +155,12 @@ const Home = () => {
             {/* Step 3 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                {/* Mobile: Icon, number, title on same line */}
-                <div className="flex items-center gap-3 md:hidden">
-                  <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                    <TextCursorInput className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
+                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">3</span>
+                    <TextCursorInput className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
-                  <span className="text-sm font-mono text-foreground">3</span>
                   <h3 className="font-medium text-foreground text-sm">Ask questions and think together.</h3>
-                </div>
-                {/* Desktop: number on top, icon + title below */}
-                <div className="hidden md:block">
-                  <span className="text-sm font-mono text-foreground pl-2">3</span>
-                  <div className="flex items-center gap-3 mt-2">
-                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                      <TextCursorInput className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
-                    </span>
-                    <h3 className="font-medium text-foreground text-sm">Ask questions and think together.</h3>
-                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
@@ -204,23 +171,12 @@ const Home = () => {
             {/* Step 4 */}
             <div className="relative">
               <div className="bg-background relative z-10 pr-2">
-                {/* Mobile: Icon, number, title on same line */}
-                <div className="flex items-center gap-3 md:hidden">
-                  <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                    <Layers className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
+                <div className="flex items-center gap-3">
+                  <span className="w-10 h-10 rounded bg-muted flex items-center justify-center relative">
+                    <span className="absolute top-1 left-1.5 text-[10px] font-mono text-muted-foreground leading-none">4</span>
+                    <Layers className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                   </span>
-                  <span className="text-sm font-mono text-foreground">4</span>
                   <h3 className="font-medium text-foreground text-sm">Reasio gets better the more you use it.</h3>
-                </div>
-                {/* Desktop: number on top, icon + title below */}
-                <div className="hidden md:block">
-                  <span className="text-sm font-mono text-foreground pl-2">4</span>
-                  <div className="flex items-center gap-3 mt-2">
-                    <span className="w-8 h-8 rounded bg-muted flex items-center justify-center">
-                      <Layers className="w-[18px] h-[18px] text-muted-foreground" strokeWidth={1.5} />
-                    </span>
-                    <h3 className="font-medium text-foreground text-sm">Reasio gets better the more you use it.</h3>
-                  </div>
                 </div>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed mt-3">
