@@ -423,7 +423,7 @@ const Home = () => {
       {/* Floating Calendly Widget Button */}
       <button
         onClick={openCalendly}
-        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-lg shadow-lg hover:bg-primary/90 transition-colors"
+        className="fixed bottom-3 right-6 z-50 flex items-center gap-2 bg-primary text-primary-foreground px-4 py-3 rounded-lg shadow-lg hover:bg-primary/90 transition-colors"
       >
         <Calendar className="w-5 h-5" />
         <span className="text-sm font-medium">Book a tour</span>
