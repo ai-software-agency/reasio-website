@@ -1,8 +1,8 @@
-import { LogoMark } from "@/components/logos/LogoMark";
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { HeroDiagram } from "@/components/HeroDiagram";
 import { HeroTypingAnimation } from "@/components/HeroTypingAnimation";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, DatabaseZap, GitFork, TextCursorInput, Layers, Calendar } from "lucide-react";
 
@@ -391,22 +391,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-logo-primary text-white">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 py-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="invert">
-                <LogoMark size="sm" variant="boxed-dot" />
-              </div>
-              <span className="font-display text-lg tracking-logo">reasio</span>
-            </div>
-            <div className="text-sm text-white/40">
-              © 2026 Reasio. Operational reasoning, made executable.
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
     </div>
   );

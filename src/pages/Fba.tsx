@@ -1,6 +1,7 @@
 import { useState, useEffect, KeyboardEvent } from 'react';
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar } from "lucide-react";
 
@@ -389,17 +390,7 @@ const Fba = () => {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-logo-primary text-white">
-        <div className="max-w-5xl mx-auto px-6 md:px-8 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <WordmarkBoxed size="md" />
-            <p className="text-sm text-white/60">
-              © 2026 Reasio. Operational reasoning, made executable.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
     </div>
   );
