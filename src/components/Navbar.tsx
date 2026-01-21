@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronDown, ShoppingCart, Package } from "lucide-react";
+import { Calendar, ChevronDown, ShoppingCart, Package } from "lucide-react";
 
 interface NavbarProps {
   onCtaClick?: () => void;
@@ -66,8 +66,8 @@ export const Navbar = ({ onCtaClick }: NavbarProps) => {
             </div>
 
             <Button size="sm" onClick={onCtaClick} className="gap-2">
-              Talk to us
-              <ArrowRight className="w-4 h-4" />
+              <Calendar className="w-4 h-4" />
+              Let's Talk
             </Button>
           </div>
         </div>

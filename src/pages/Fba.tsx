@@ -401,15 +401,6 @@ const Fba = () => {
         </div>
       </footer>
 
-      {/* Floating CTA Button */}
-      <Button 
-        size="lg" 
-        className="fixed bottom-4 right-6 gap-2 shadow-lg z-40"
-        onClick={openCalendly}
-      >
-        <Calendar className="w-4 h-4" />
-        Book a tour
-      </Button>
     </div>
   );
 };
