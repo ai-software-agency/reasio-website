@@ -19,10 +19,10 @@ export const HeroSection = () => {
 
           <div className="flex flex-col sm:flex-row gap-3">
             <Button asChild variant="outline" className="gap-2">
-              <Link to="/justinx">
+              <a href="https://justinx.ai" target="_blank" rel="noopener noreferrer">
                 Streaming Data
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </a>
             </Button>
             <Button asChild variant="outline" className="gap-2">
               <Link to="/ev-charging">

@@ -9,8 +9,9 @@ interface NavbarProps {
 }
 
 const useCases = [
-  { label: "E-commerce", href: "/ecommerce", icon: ShoppingCart },
-  { label: "Fulfilled by Amazon", href: "/fba", icon: Package },
+  { label: "Streaming Data", href: "https://justinx.ai", icon: Package, external: true },
+  { label: "EV Charging", href: "/ev-charging", icon: Package, external: false },
+  { label: "E-commerce", href: "/ecommerce", icon: ShoppingCart, external: false },
 ];
 
 export const Navbar = ({ onCtaClick }: NavbarProps) => {
@@ -49,13 +50,25 @@ export const Navbar = ({ onCtaClick }: NavbarProps) => {
                         const Icon = item.icon;
                         return (
                           <li key={item.label}>
-                            <Link
-                              to={item.href}
-                              className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-md transition-colors"
-                            >
-                              <Icon className="w-4 h-4 stroke-[1.5]" />
-                              {item.label}
-                            </Link>
+                            {item.external ? (
+                              <a
+                                href={item.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-md transition-colors"
+                              >
+                                <Icon className="w-4 h-4 stroke-[1.5]" />
+                                {item.label}
+                              </a>
+                            ) : (
+                              <Link
+                                to={item.href}
+                                className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-md transition-colors"
+                              >
+                                <Icon className="w-4 h-4 stroke-[1.5]" />
+                                {item.label}
+                              </Link>
+                            )}
                           </li>
                         );
                       })}
