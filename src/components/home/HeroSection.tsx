@@ -14,12 +14,13 @@ export const HeroSection = () => {
             Your operations move fast. Your answers should too.
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground mb-4 leading-relaxed">
-            Reasio turns operational questions into instant answers. Ask in English, get dashboards, alerts, and reports—whether you're monitoring sensor streams, managing EV chargers, or tracking real profit.
+            Ask operational questions in English. Get dashboards, alerts, and reports in seconds—from sensor streams to
+            EV chargers to profit tracking.
           </p>
           <p className="text-base text-muted-foreground/70 mb-10 leading-relaxed">
-            No SQL. No engineering tickets. No waiting weeks for a simple dashboard. Just connect your data and start asking questions.
+            No SQL. No engineering tickets. No waiting weeks for a simple dashboard. Just connect your data and start
+            asking questions.
           </p>
-
         </div>
 
         {/* Three product cards with button + image */}
