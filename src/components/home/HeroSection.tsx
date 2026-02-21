@@ -51,9 +51,9 @@ export const HeroSection = () => {
           ].map(({ label, img }) => (
             <div
               key={label}
-              className="border border-border rounded bg-muted/30 aspect-[4/3] flex items-center justify-center overflow-hidden"
+              className="border border-border rounded bg-muted/30 flex items-center justify-center overflow-hidden"
             >
-              <img src={img} alt={label} className="w-full h-full object-cover" />
+              <img src={img} alt={label} className="w-full h-auto object-contain" />
             </div>
           ))}
         </div>
