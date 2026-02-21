@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import streamingDataImg from "@/assets/streaming-data.png";
+import evChargingImg from "@/assets/ev-charging.png";
+import ecommerceImg from "@/assets/ecommerce.png";
 
 export const HeroSection = () => {
   return (
@@ -41,12 +44,16 @@ export const HeroSection = () => {
 
         {/* Three product interface placeholders */}
         <div className="grid md:grid-cols-3 gap-6">
-          {["Streaming Data", "EV Charging", "E-commerce"].map((label) => (
+          {[
+            { label: "Streaming Data", img: streamingDataImg },
+            { label: "EV Charging", img: evChargingImg },
+            { label: "E-commerce", img: ecommerceImg },
+          ].map(({ label, img }) => (
             <div
               key={label}
-              className="border border-border rounded bg-muted/30 aspect-[4/3] flex items-center justify-center"
+              className="border border-border rounded bg-muted/30 aspect-[4/3] flex items-center justify-center overflow-hidden"
             >
-              <span className="text-sm text-muted-foreground font-mono">{label}</span>
+              <img src={img} alt={label} className="w-full h-full object-cover" />
             </div>
           ))}
         </div>
