@@ -33,12 +33,12 @@ const Home = () => {
       <HeroSection />
       <ProblemSection />
       <SolutionSection />
-      <ProductShowcase />
+      <ProductShowcase onDemoClick={openCalendly} />
       <HowItWorks />
       <IndustriesSection />
       <CustomerLogos />
       <WhyReasio />
-      <FinalCTA />
+      <FinalCTA onDemoClick={openCalendly} />
       <HomeFooter />
     </div>
   );
