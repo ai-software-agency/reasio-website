@@ -20,40 +20,32 @@ export const HeroSection = () => {
             No SQL. No engineering tickets. No waiting weeks for a simple dashboard. Just connect your data and start asking questions.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Button asChild variant="outline" className="gap-2">
-              <a href="https://justinx.ai" target="_blank" rel="noopener noreferrer">
-                Streaming Data
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </Button>
-            <Button asChild variant="outline" className="gap-2">
-              <Link to="/ev-charging">
-                EV Charging
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="gap-2">
-              <Link to="/ecommerce">
-                E-commerce
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
         </div>
 
-        {/* Three product interface placeholders */}
+        {/* Three product cards with button + image */}
         <div className="grid md:grid-cols-3 gap-6">
           {[
-            { label: "Streaming Data", img: streamingDataImg },
-            { label: "EV Charging", img: evChargingImg },
-            { label: "E-commerce", img: ecommerceImg },
-          ].map(({ label, img }) => (
-            <div
-              key={label}
-              className="border border-border rounded bg-muted/30 flex items-center justify-center overflow-hidden"
-            >
-              <img src={img} alt={label} className="w-full h-auto object-contain" />
+            { label: "Streaming Data", img: streamingDataImg, href: "https://justinx.ai", external: true },
+            { label: "EV Charging", img: evChargingImg, href: "/ev-charging", external: false },
+            { label: "E-commerce", img: ecommerceImg, href: "/ecommerce", external: false },
+          ].map(({ label, img, href, external }) => (
+            <div key={label} className="flex flex-col items-start gap-3">
+              <Button asChild variant="outline" className="gap-2">
+                {external ? (
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {label}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <Link to={href}>
+                    {label}
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                )}
+              </Button>
+              <div className="border border-border rounded bg-muted/30 flex items-center justify-center overflow-hidden w-full">
+                <img src={img} alt={label} className="w-full h-auto object-contain" />
+              </div>
             </div>
           ))}
         </div>
