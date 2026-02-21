@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Activity, Zap, TrendingUp } from "lucide-react";
 import { SectionHeader } from "./SectionHeader";
@@ -10,10 +9,12 @@ interface ProductCardProps {
   useCases: string[];
   proofPoint: string;
   ctaLabel: string;
-  ctaHref: string;
+  ctaHref?: string;
+  ctaExternal?: boolean;
+  onCtaClick?: () => void;
 }
 
-const ProductCard = ({ icon, headline, copy, useCases, proofPoint, ctaLabel, ctaHref }: ProductCardProps) => (
+const ProductCard = ({ icon, headline, copy, useCases, proofPoint, ctaLabel, ctaHref, ctaExternal, onCtaClick }: ProductCardProps) => (
   <div className="border border-border rounded bg-card p-8 flex flex-col h-full">
     <div className="mb-4">{icon}</div>
     <h3 className="font-semibold text-foreground text-lg mb-4">{headline}</h3>
@@ -28,16 +29,23 @@ const ProductCard = ({ icon, headline, copy, useCases, proofPoint, ctaLabel, cta
       ))}
     </ul>
     <p className="text-xs text-foreground font-medium mb-6 border-l-2 border-primary pl-3">{proofPoint}</p>
-    <Button asChild variant="outline" className="gap-2 w-fit">
-      <Link to={ctaHref}>
+    {ctaHref ? (
+      <Button asChild variant="outline" className="gap-2 w-fit">
+        <a href={ctaHref} target={ctaExternal ? "_blank" : undefined} rel={ctaExternal ? "noopener noreferrer" : undefined}>
+          {ctaLabel}
+          <ArrowRight className="w-4 h-4" />
+        </a>
+      </Button>
+    ) : (
+      <Button variant="outline" className="gap-2 w-fit" onClick={onCtaClick}>
         {ctaLabel}
         <ArrowRight className="w-4 h-4" />
-      </Link>
-    </Button>
+      </Button>
+    )}
   </div>
 );
 
-export const ProductShowcase = () => {
+export const ProductShowcase = ({ onDemoClick }: { onDemoClick?: () => void }) => {
   return (
     <section className="border-t border-border">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
@@ -65,7 +73,8 @@ export const ProductShowcase = () => {
             ]}
             proofPoint="60-second MQTT dashboard. No infrastructure setup."
             ctaLabel="See How JustinX Works"
-            ctaHref="/justinx"
+            ctaHref="https://justinx.ai/login"
+            ctaExternal
           />
           <ProductCard
             icon={<Zap className="w-6 h-6 text-foreground/70" strokeWidth={1.5} />}
@@ -85,7 +94,7 @@ export const ProductShowcase = () => {
             ]}
             proofPoint="Detected degradation 11 days early across 200+ chargers."
             ctaLabel="Request Energy Demo"
-            ctaHref="/ev-charging"
+            onCtaClick={onDemoClick}
           />
           <ProductCard
             icon={<TrendingUp className="w-6 h-6 text-foreground/70" strokeWidth={1.5} />}
@@ -104,7 +113,7 @@ export const ProductShowcase = () => {
             ]}
             proofPoint="See your actual profit margin, not what ad platforms want you to see."
             ctaLabel="Request Commerce Demo"
-            ctaHref="/ecommerce"
+            onCtaClick={onDemoClick}
           />
         </div>
       </div>

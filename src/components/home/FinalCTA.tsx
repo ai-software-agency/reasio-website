@@ -1,8 +1,7 @@
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
-export const FinalCTA = () => {
+export const FinalCTA = ({ onDemoClick }: { onDemoClick?: () => void }) => {
   return (
     <section className="border-t border-border">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28 text-center">
@@ -16,28 +15,24 @@ export const FinalCTA = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <div className="flex flex-col items-center gap-1">
             <Button asChild size="lg" className="gap-2">
-              <Link to="/justinx">
+              <a href="https://justinx.ai/login" target="_blank" rel="noopener noreferrer">
                 Try JustinX Free
                 <ArrowRight className="w-4 h-4" />
-              </Link>
+              </a>
             </Button>
             <span className="text-xs text-muted-foreground">For streaming data & IoT</span>
           </div>
           <div className="flex flex-col items-center gap-1">
-            <Button asChild size="lg" variant="outline" className="gap-2">
-              <Link to="/ev-charging">
-                Demo EV Charging
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <Button size="lg" variant="outline" className="gap-2" onClick={onDemoClick}>
+              Demo EV Charging
+              <ArrowRight className="w-4 h-4" />
             </Button>
             <span className="text-xs text-muted-foreground">For charging networks</span>
           </div>
           <div className="flex flex-col items-center gap-1">
-            <Button asChild size="lg" variant="outline" className="gap-2">
-              <Link to="/ecommerce">
-                Demo Commerce
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+            <Button size="lg" variant="outline" className="gap-2" onClick={onDemoClick}>
+              Demo Commerce
+              <ArrowRight className="w-4 h-4" />
             </Button>
             <span className="text-xs text-muted-foreground">For e-commerce profit tracking</span>
           </div>
