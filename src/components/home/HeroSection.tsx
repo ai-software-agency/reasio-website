@@ -27,7 +27,7 @@ export const HeroSection = () => {
         <div className="grid md:grid-cols-3 gap-6">
           {[
             { label: "Streaming Data", img: streamingDataImg, href: "https://justinx.ai", external: true },
-            { label: "EV Charging", img: evChargingImg, href: "/ev-charging", external: false },
+            { label: "EV Charging", img: evChargingImg, href: "https://edrv.io", external: true },
             { label: "E-commerce", img: ecommerceImg, href: "/ecommerce", external: false },
           ].map(({ label, img, href, external }) => (
             <div key={label} className="flex flex-col items-start gap-2">
@@ -42,9 +42,15 @@ export const HeroSection = () => {
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               )}
-              <div className="border border-border rounded bg-muted/30 flex items-center justify-center overflow-hidden w-full">
-                <img src={img} alt={label} className="w-full h-auto object-contain" />
-              </div>
+              {external ? (
+                <a href={href} target="_blank" rel="noopener noreferrer" className="border border-border rounded bg-muted/30 flex items-center justify-center overflow-hidden w-full">
+                  <img src={img} alt={label} className="w-full h-auto object-contain" />
+                </a>
+              ) : (
+                <Link to={href} className="border border-border rounded bg-muted/30 flex items-center justify-center overflow-hidden w-full">
+                  <img src={img} alt={label} className="w-full h-auto object-contain" />
+                </Link>
+              )}
             </div>
           ))}
         </div>
