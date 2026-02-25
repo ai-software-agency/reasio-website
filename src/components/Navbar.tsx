@@ -10,7 +10,7 @@ interface NavbarProps {
 
 const useCases = [
   { label: "Streaming Data", href: "https://justinx.ai", icon: Package, external: true },
-  { label: "EV Charging", href: "/ev-charging", icon: Package, external: false },
+  { label: "EV Charging", href: "https://edrv.io", icon: Package, external: true },
   { label: "E-commerce", href: "/ecommerce", icon: ShoppingCart, external: false },
 ];
 
