@@ -30,20 +30,18 @@ export const HeroSection = () => {
             { label: "EV Charging", img: evChargingImg, href: "/ev-charging", external: false },
             { label: "E-commerce", img: ecommerceImg, href: "/ecommerce", external: false },
           ].map(({ label, img, href, external }) => (
-            <div key={label} className="flex flex-col items-start gap-3">
-              <Button asChild variant="outline" className="gap-2">
-                {external ? (
-                  <a href={href} target="_blank" rel="noopener noreferrer">
-                    {label}
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                ) : (
-                  <Link to={href}>
-                    {label}
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                )}
-              </Button>
+            <div key={label} className="flex flex-col items-start gap-2">
+              {external ? (
+                <a href={href} target="_blank" rel="noopener noreferrer" className="font-bold text-foreground hover:text-primary transition-colors inline-flex items-center gap-1.5">
+                  {label}
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              ) : (
+                <Link to={href} className="font-bold text-foreground hover:text-primary transition-colors inline-flex items-center gap-1.5">
+                  {label}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
               <div className="border border-border rounded bg-muted/30 flex items-center justify-center overflow-hidden w-full">
                 <img src={img} alt={label} className="w-full h-auto object-contain" />
               </div>
