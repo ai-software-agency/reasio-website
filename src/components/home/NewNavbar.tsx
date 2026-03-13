@@ -1,0 +1,85 @@
+import { useState, useEffect } from "react";
+import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
+import { Button } from "@/components/ui/button";
+import { Calendar, Menu, X } from "lucide-react";
+
+interface NewNavbarProps {
+  onCtaClick: () => void;
+}
+
+const navLinks = [
+  { label: "Skills", href: "#skills" },
+  { label: "Data Sources", href: "#data-sources" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Pricing", href: "#pricing" },
+];
+
+export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollTo = (href: string) => {
+    setMobileOpen(false);
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
+      <nav className={`max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-lg shadow-sm transition-all ${scrolled ? "shadow-md" : ""}`}>
+        <div className="px-6 py-3 flex items-center justify-between">
+          <button onClick={() => scrollTo("#hero")} className="cursor-pointer">
+            <WordmarkBoxed size="md" />
+          </button>
+
+          {/* Desktop */}
+          <div className="hidden md:flex items-center gap-6">
+            {navLinks.map((link) => (
+              <button
+                key={link.label}
+                onClick={() => scrollTo(link.href)}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                {link.label}
+              </button>
+            ))}
+            <Button size="sm" onClick={onCtaClick} className="gap-2">
+              <Calendar className="w-4 h-4" />
+              Request Concierge Setup
+            </Button>
+          </div>
+
+          {/* Mobile toggle */}
+          <button className="md:hidden text-foreground" onClick={() => setMobileOpen(!mobileOpen)}>
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+
+        {/* Mobile menu */}
+        {mobileOpen && (
+          <div className="md:hidden px-6 pb-4 space-y-3 border-t border-border/30 pt-3">
+            {navLinks.map((link) => (
+              <button
+                key={link.label}
+                onClick={() => scrollTo(link.href)}
+                className="block text-sm text-muted-foreground hover:text-foreground transition-colors w-full text-left"
+              >
+                {link.label}
+              </button>
+            ))}
+            <Button size="sm" onClick={onCtaClick} className="gap-2 w-full">
+              <Calendar className="w-4 h-4" />
+              Request Concierge Setup
+            </Button>
+          </div>
+        )}
+      </nav>
+    </div>
+  );
+};

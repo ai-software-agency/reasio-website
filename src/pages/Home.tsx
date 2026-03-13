@@ -1,14 +1,16 @@
-import { Navbar } from "@/components/Navbar";
-import { HeroSection } from "@/components/home/HeroSection";
-import { ProblemSection } from "@/components/home/ProblemSection";
-import { SolutionSection } from "@/components/home/SolutionSection";
-import { ProductShowcase } from "@/components/home/ProductShowcase";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { IndustriesSection } from "@/components/home/IndustriesSection";
-import { CustomerLogos } from "@/components/home/CustomerLogos";
-import { WhyReasio } from "@/components/home/WhyReasio";
-import { FinalCTA } from "@/components/home/FinalCTA";
-import { HomeFooter } from "@/components/home/HomeFooter";
+import { NewNavbar } from "@/components/home/NewNavbar";
+import { NewHeroSection } from "@/components/home/NewHeroSection";
+import { NewProblemSection } from "@/components/home/NewProblemSection";
+import { SkillsSection } from "@/components/home/SkillsSection";
+import { NewHowItWorks } from "@/components/home/NewHowItWorks";
+import { DataSourcesSection } from "@/components/home/DataSourcesSection";
+import { LiveDataSection } from "@/components/home/LiveDataSection";
+import { AttributionCaseSection } from "@/components/home/AttributionCaseSection";
+import { DeveloperSection } from "@/components/home/DeveloperSection";
+import { ComparisonSection } from "@/components/home/ComparisonSection";
+import { PricingSection } from "@/components/home/PricingSection";
+import { BetaCTASection } from "@/components/home/BetaCTASection";
+import { NewFooter } from "@/components/home/NewFooter";
 
 declare global {
   interface Window {
@@ -27,19 +29,21 @@ const openCalendly = () => {
 const Home = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Navbar onCtaClick={openCalendly} />
+      <NewNavbar onCtaClick={openCalendly} />
       <div className="h-20" />
 
-      <HeroSection />
-      <ProblemSection />
-      <SolutionSection />
-      <ProductShowcase onDemoClick={openCalendly} />
-      <HowItWorks />
-      <IndustriesSection />
-      <CustomerLogos />
-      <WhyReasio />
-      <FinalCTA onDemoClick={openCalendly} />
-      <HomeFooter />
+      <NewHeroSection onCtaClick={openCalendly} />
+      <NewProblemSection />
+      <SkillsSection onCtaClick={openCalendly} />
+      <NewHowItWorks />
+      <DataSourcesSection />
+      <LiveDataSection />
+      <AttributionCaseSection />
+      <DeveloperSection />
+      <ComparisonSection />
+      <PricingSection onCtaClick={openCalendly} />
+      <BetaCTASection onCtaClick={openCalendly} />
+      <NewFooter />
     </div>
   );
 };
