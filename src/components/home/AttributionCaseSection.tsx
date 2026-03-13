@@ -3,7 +3,7 @@ export const AttributionCaseSection = () => {
     <section className="border-b border-border bg-muted/10">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
         <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-12">
-          Real-world example: Ecommerce attribution
+          Use case: Why Meta says you're profitable, but you're not
         </h2>
 
         <div className="grid md:grid-cols-2 gap-10">
