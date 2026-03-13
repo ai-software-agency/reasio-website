@@ -10,7 +10,7 @@ const skills = [
     title: "SaaS Analytics",
     emoji: "💼",
     items: [
-      "Revenue metrics (MRR, ARR, growth)",
+      "Revenue metrics (MRR, ARR, growth rate)",
       "Churn analysis by cohort",
       "Customer lifetime value",
       "Retention curves",
