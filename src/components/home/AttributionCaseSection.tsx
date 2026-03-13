@@ -40,6 +40,9 @@ export const AttributionCaseSection = () => {
                 <div className="text-muted-foreground text-xs">
                   Action: <span className="text-foreground">Shift budget to midweek campaigns</span>
                 </div>
+                <div className="text-primary text-xs font-semibold mt-1">
+                  Result: 40% improvement in true ROAS within 2 weeks
+                </div>
               </div>
             </div>
           </div>
