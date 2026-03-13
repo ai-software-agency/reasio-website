@@ -7,11 +7,12 @@ interface PricingSectionProps {
 
 const included = [
   "Unlimited queries",
-  "All skills included (20+)",
+  "All 20+ skills included",
   "All data sources supported",
   "Community support",
   "Export results",
   "Session history",
+  "Concierge onboarding ($500 value)",
 ];
 
 export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
@@ -23,8 +24,8 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
         </h2>
 
         <div className="max-w-md mx-auto border border-border rounded-lg bg-card p-8 text-center">
-          <h3 className="font-display text-xl font-semibold text-foreground mb-1">Free Beta Access</h3>
-          <p className="text-sm text-muted-foreground mb-6">While in beta, everything is free:</p>
+          <h3 className="font-display text-xl font-semibold text-foreground mb-1">Free Beta Access ($0)</h3>
+          <p className="text-sm text-muted-foreground mb-6">Everything included while in beta:</p>
 
           <ul className="space-y-2.5 text-left mb-8">
             {included.map((item) => (
@@ -39,11 +40,11 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
             <Calendar className="w-4 h-4" />
             Request Concierge Setup
           </Button>
-          <p className="text-xs text-muted-foreground mt-3">No credit card required. Help us shape the product.</p>
+          <p className="text-xs text-muted-foreground mt-3">No credit card required. We'll help you get set up.</p>
         </div>
 
         <p className="text-sm text-muted-foreground text-center mt-8">
-          Coming soon: Pro ($49/mo) and Enterprise (Custom) plans. Early beta users get lifetime discounts.
+          Coming soon: Pro ($49/mo) and Enterprise (custom pricing). Early beta users get 50% lifetime discount when we launch paid tiers. Lock in your discount — join beta now.
         </p>
       </div>
     </section>

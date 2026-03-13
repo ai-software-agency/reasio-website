@@ -33,10 +33,10 @@ export const BetaCTASection = ({ onCtaClick }: BetaCTASectionProps) => {
             <p className="text-sm text-muted-foreground mb-2.5">In return, you get:</p>
             <ul className="space-y-2.5">
               {[
-                "Free access during beta (and lifetime discounts after)",
-                "Direct line to the founders",
-                "Influence on roadmap priorities",
-                "Concierge onboarding — we'll help you configure everything",
+                "Concierge onboarding — we'll configure everything with you",
+                "Free access during beta + 50% lifetime discount after",
+                "Direct line to the founders (Slack/email)",
+                "Influence on roadmap — request custom skills",
               ].map((item) => (
                 <li key={item} className="flex items-center gap-2.5 text-sm text-foreground">
                   <Check className="w-4 h-4 text-primary flex-shrink-0" />

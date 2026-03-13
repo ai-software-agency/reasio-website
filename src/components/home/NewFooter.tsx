@@ -45,7 +45,7 @@ export const NewFooter = () => {
             <WordmarkBoxed size="md" />
           </div>
           <p className="text-sm text-background/40">
-            © 2026 Reasio. Built for technical teams who need analytical answers, not dashboards.
+            © 2026 Reasio. Built for technical teams who need answers, not dashboards.
           </p>
         </div>
       </div>

@@ -6,7 +6,7 @@ const rows = [
   { feature: "Interface", traditional: "SQL + drag & drop", reasio: "Natural language" },
   { feature: "Domain knowledge", traditional: "You build it", reasio: "Built in" },
   { feature: "Data sources", traditional: "Warehouse only", reasio: "Direct + APIs + MCP" },
-  { feature: "Target user", traditional: "Any business user", reasio: "Technical analysts" },
+  { feature: "Target user", traditional: "Non-technical stakeholders", reasio: "Technical data analysts" },
 ];
 
 export const ComparisonSection = () => {
@@ -42,6 +42,9 @@ export const ComparisonSection = () => {
               ))}
             </tbody>
           </table>
+          <p className="text-sm text-muted-foreground mt-8 leading-relaxed">
+            Reasio is purpose-built for fast answers to common analytical questions. Use it alongside traditional BI tools for the best of both worlds: Reasio for speed, BI tools for custom exploration.
+          </p>
         </div>
       </div>
     </section>

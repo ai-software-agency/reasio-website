@@ -4,7 +4,7 @@ const steps = [
   {
     icon: Database,
     title: "Configure your data sources",
-    desc: 'Add API keys for Shopify, Meta Ads, Stripe, or database credentials via JSON config. Supports PostgreSQL, MongoDB, Elasticsearch, and 100+ tools via MCP protocol.',
+    desc: 'Configure data sources via JSON: Add API keys (Shopify, Meta Ads, Stripe) or database credentials (PostgreSQL, MongoDB). Supports 100+ tools via MCP protocol.',
   },
   {
     icon: Box,

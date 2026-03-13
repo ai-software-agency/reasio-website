@@ -10,7 +10,7 @@ const skills = [
     title: "SaaS Analytics",
     emoji: "💼",
     items: [
-      "Revenue metrics (MRR, ARR, growth)",
+      "Revenue metrics (MRR, ARR, growth rate)",
       "Churn analysis by cohort",
       "Customer lifetime value",
       "Retention curves",
@@ -20,7 +20,7 @@ const skills = [
   {
     title: "Ecommerce Analytics",
     emoji: "🛍️",
-    label: "12 skills including:",
+    label: "12 pre-built skills including:",
     items: [
       "Order analysis & trends",
       "Customer segmentation",
@@ -52,9 +52,17 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
         <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-3">
           Pre-built skills that know your industry
         </h2>
-        <p className="text-base md:text-lg text-muted-foreground mb-12 max-w-2xl leading-relaxed">
-          Reasio comes with analytical expertise encoded as executable "skills" — not blank dashboards. Each skill knows: Your domain, Common questions teams ask, How to calculate the answers, Best practices for analysis.
-        </p>
+        <div className="text-base md:text-lg text-muted-foreground mb-12 max-w-2xl leading-relaxed">
+          <p className="mb-4">Reasio comes with analytical expertise encoded as executable "skills" — not blank dashboards.</p>
+          <p className="mb-3">Each skill knows:</p>
+          <ul className="space-y-1.5 mb-4">
+            <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span> Your domain (SaaS, ecommerce, marketing)</li>
+            <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span> Common questions teams ask</li>
+            <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span> How to calculate the answers</li>
+            <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span> Best practices for analysis</li>
+          </ul>
+          <p>Just connect your data and ask questions. The skills handle the rest.</p>
+        </div>
 
         <div className="grid md:grid-cols-3 gap-6 mb-10">
           {skills.map((skill) => (

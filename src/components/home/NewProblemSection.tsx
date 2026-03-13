@@ -1,7 +1,7 @@
 export const NewProblemSection = () => {
   const problems = [
     { q: '"What\'s our MRR growth?"', a: "Another Stripe dashboard" },
-    { q: '"Who are our best customers?"', a: "Another Shopify report" },
+    { q: '"Who are our best customers?"', a: "Another Shopify dashboard" },
     { q: '"What\'s our true ROAS?"', a: "Another attribution model" },
   ];
 

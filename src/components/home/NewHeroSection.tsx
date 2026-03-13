@@ -14,7 +14,7 @@ export const NewHeroSection = ({ onCtaClick }: NewHeroSectionProps) => {
             Pre-built analytics expertise for your data. Developer-first. Skills-first. No dashboards.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 leading-relaxed">
-            Reasio connects to your databases and APIs, bringing domain-specific analytical skills for SaaS, ecommerce, and marketing teams. Built for technical users who value power over simplicity.
+            Connect your databases and APIs to get domain-specific analytical skills for SaaS, ecommerce, and marketing. Built for technical teams who value power over simplicity.
           </p>
           <div className="flex flex-col sm:flex-row items-start gap-4">
             <Button size="lg" onClick={onCtaClick} className="gap-2">

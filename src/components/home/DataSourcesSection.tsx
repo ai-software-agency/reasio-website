@@ -25,9 +25,12 @@ export const DataSourcesSection = () => {
   return (
     <section id="data-sources" className="border-b border-border bg-muted/10">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
-        <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-12">
-          Connect your data
+        <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-4">
+          Bring your own data
         </h2>
+        <p className="text-base text-muted-foreground mb-12 max-w-2xl leading-relaxed">
+          Configure data sources with JSON. You control the credentials — API keys, database passwords, or MCP server endpoints.
+        </p>
 
         <div className="grid md:grid-cols-2 gap-10 mb-10">
           <div>
@@ -66,7 +69,7 @@ export const DataSourcesSection = () => {
 
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Lock className="w-4 h-4 text-primary" />
-          Credentials never sent to AI — Only used at query execution time
+          Secure: Credentials are never sent to the AI model. Only used at query execution time.
         </div>
       </div>
     </section>
