@@ -69,7 +69,7 @@ export const DataSourcesSection = () => {
 
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Lock className="w-4 h-4 text-primary" />
-          Credentials never sent to AI — Only used at query execution time
+          Secure: Credentials are never sent to the AI model. Only used at query execution time.
         </div>
       </div>
     </section>

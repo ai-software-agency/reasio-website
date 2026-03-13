@@ -44,7 +44,8 @@ export const DeveloperSection = () => {
                   <Icon className="w-5 h-5 text-foreground/70" strokeWidth={1.5} />
                 </span>
                 <div>
-                  <h3 className="font-display font-semibold text-foreground mb-1">{f.title}</h3>
+                  <h3 className="font-display font-semibold text-foreground mb-0.5">{f.title}</h3>
+                  <p className="text-xs font-mono text-muted-foreground/60 mb-1">{f.subtitle}</p>
                   <p className="text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
                 </div>
               </div>

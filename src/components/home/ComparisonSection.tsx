@@ -42,6 +42,9 @@ export const ComparisonSection = () => {
               ))}
             </tbody>
           </table>
+          <p className="text-sm text-muted-foreground mt-8 leading-relaxed">
+            Reasio is purpose-built for fast answers to common analytical questions. Use it alongside traditional BI tools for the best of both worlds: Reasio for speed, BI tools for custom exploration.
+          </p>
         </div>
       </div>
     </section>

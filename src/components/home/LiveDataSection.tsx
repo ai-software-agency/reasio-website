@@ -3,8 +3,8 @@ import { Check } from "lucide-react";
 const features = [
   "Query databases in real-time",
   "Stream API data on demand",
-  "No data copying required",
-  "Your data stays in your systems",
+  "No data copying or warehouses",
+  "Fully secure — data stays in your systems",
 ];
 
 export const LiveDataSection = () => {

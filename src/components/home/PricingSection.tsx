@@ -44,7 +44,7 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
         </div>
 
         <p className="text-sm text-muted-foreground text-center mt-8">
-          Coming soon: Pro ($49/mo) and Enterprise (Custom) plans. Early beta users get lifetime discounts.
+          Coming soon: Pro ($49/mo) and Enterprise (custom pricing). Early beta users get 50% lifetime discount when we launch paid tiers. Lock in your discount — join beta now.
         </p>
       </div>
     </section>
