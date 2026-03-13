@@ -6,7 +6,7 @@ const rows = [
   { feature: "Interface", traditional: "SQL + drag & drop", reasio: "Natural language" },
   { feature: "Domain knowledge", traditional: "You build it", reasio: "Built in" },
   { feature: "Data sources", traditional: "Warehouse only", reasio: "Direct + APIs + MCP" },
-  { feature: "Target user", traditional: "Any business user", reasio: "Technical analysts" },
+  { feature: "Target user", traditional: "Non-technical stakeholders", reasio: "Technical data analysts" },
 ];
 
 export const ComparisonSection = () => {
