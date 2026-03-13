@@ -7,7 +7,7 @@ interface BetaCTASectionProps {
 
 export const BetaCTASection = ({ onCtaClick }: BetaCTASectionProps) => {
   return (
-    <section className="border-b border-border bg-muted/10">
+    <section className="border-b border-border bg-primary/5">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
         <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-4">
           Join 50+ data teams testing Reasio
@@ -30,7 +30,7 @@ export const BetaCTASection = ({ onCtaClick }: BetaCTASectionProps) => {
             </ul>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground mb-2.5">In return, you get:</p>
+            <p className="text-sm text-muted-foreground mb-2.5 font-medium">In return, you get:</p>
             <ul className="space-y-2.5">
               {[
                 "Concierge onboarding — we'll configure everything with you",
@@ -48,13 +48,13 @@ export const BetaCTASection = ({ onCtaClick }: BetaCTASectionProps) => {
         </div>
 
         <div className="flex flex-col sm:flex-row items-start gap-4">
-          <Button size="lg" onClick={onCtaClick} className="gap-2">
+          <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
             <Calendar className="w-4 h-4" />
             Request Concierge Setup
           </Button>
           <a
             href="mailto:hello@reasio.com"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors py-3"
+            className="text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline transition-colors py-3"
           >
             Or email us: hello@reasio.com
           </a>

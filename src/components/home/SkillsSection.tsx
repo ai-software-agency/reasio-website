@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Calendar } from "lucide-react";
+import { Calendar, Briefcase, ShoppingBag, BarChart3 } from "lucide-react";
 
 interface SkillsSectionProps {
   onCtaClick: () => void;
@@ -8,7 +8,7 @@ interface SkillsSectionProps {
 const skills = [
   {
     title: "SaaS Analytics",
-    emoji: "💼",
+    icon: Briefcase,
     items: [
       "Revenue metrics (MRR, ARR, growth rate)",
       "Churn analysis by cohort",
@@ -19,8 +19,8 @@ const skills = [
   },
   {
     title: "Ecommerce Analytics",
-    emoji: "🛍️",
-    label: "12 pre-built skills including:",
+    icon: ShoppingBag,
+    label: "12 Pre-Built Skills",
     items: [
       "Order analysis & trends",
       "Customer segmentation",
@@ -34,7 +34,7 @@ const skills = [
   },
   {
     title: "Marketing Analytics",
-    emoji: "📊",
+    icon: BarChart3,
     items: [
       "Cross-platform attribution",
       "True ROAS calculation",
@@ -52,7 +52,7 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
         <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-3">
           Pre-built skills that know your industry
         </h2>
-        <div className="text-base md:text-lg text-muted-foreground mb-12 max-w-2xl leading-relaxed">
+        <div className="text-base md:text-lg text-muted-foreground mb-12 max-w-2xl leading-[1.7]">
           <p className="mb-4">Reasio comes with analytical expertise encoded as executable "skills" — not blank dashboards.</p>
           <p className="mb-3">Each skill knows:</p>
           <ul className="space-y-1.5 mb-4">
@@ -64,31 +64,44 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
           <p>Just connect your data and ask questions. The skills handle the rest.</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mb-10">
-          {skills.map((skill) => (
-            <div key={skill.title} className="border border-border rounded-lg bg-card p-6">
-              <h3 className="font-display font-semibold text-foreground text-lg mb-1">
-                {skill.emoji} {skill.title}
-              </h3>
-              {skill.label && (
-                <p className="text-xs text-muted-foreground mb-3">{skill.label}</p>
-              )}
-              <ul className="space-y-1.5 mt-3">
-                {skill.items.map((item, i) => (
-                  <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-                    <span className="text-primary mt-0.5">•</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
+          {skills.map((skill) => {
+            const Icon = skill.icon;
+            return (
+              <div
+                key={skill.title}
+                className="border border-border rounded-lg bg-card p-7 flex flex-col transition-all hover:shadow-md hover:shadow-foreground/5 hover:border-muted-foreground/20"
+              >
+                <div className="flex items-center gap-3 mb-1">
+                  <span className="w-9 h-9 rounded-md bg-primary/10 flex items-center justify-center">
+                    <Icon className="w-5 h-5 text-primary" strokeWidth={1.5} />
+                  </span>
+                  <h3 className="font-display font-semibold text-foreground text-lg">{skill.title}</h3>
+                </div>
+                {skill.label && (
+                  <span className="inline-block text-xs font-medium text-primary bg-primary/10 rounded-full px-2.5 py-0.5 mt-2 mb-1 w-fit">
+                    {skill.label}
+                  </span>
+                )}
+                <ul className="space-y-2 mt-4 flex-1">
+                  {skill.items.map((item, i) => (
+                    <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+                      <span className="text-primary mt-0.5">•</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
 
-        <Button size="lg" onClick={onCtaClick} className="gap-2">
-          <Calendar className="w-4 h-4" />
-          Request Concierge Setup
-        </Button>
+        <div className="text-center">
+          <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
+            <Calendar className="w-4 h-4" />
+            Request Concierge Setup
+          </Button>
+        </div>
       </div>
     </section>
   );

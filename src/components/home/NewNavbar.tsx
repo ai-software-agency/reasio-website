@@ -32,24 +32,24 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
-      <nav className={`max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-lg shadow-sm transition-all ${scrolled ? "shadow-md" : ""}`}>
+      <nav className={`max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-lg transition-all ${scrolled ? "shadow-lg shadow-foreground/5" : "shadow-sm"}`}>
         <div className="px-6 py-3 flex items-center justify-between">
           <button onClick={() => scrollTo("#hero")} className="cursor-pointer">
             <WordmarkBoxed size="md" />
           </button>
 
           {/* Desktop */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 onClick={() => scrollTo(link.href)}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="text-[0.9rem] tracking-wide text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
               </button>
             ))}
-            <Button size="sm" onClick={onCtaClick} className="gap-2">
+            <Button size="default" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
               <Calendar className="w-4 h-4" />
               Request Concierge Setup
             </Button>
@@ -68,12 +68,12 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
               <button
                 key={link.label}
                 onClick={() => scrollTo(link.href)}
-                className="block text-sm text-muted-foreground hover:text-foreground transition-colors w-full text-left"
+                className="block text-[0.9rem] tracking-wide text-muted-foreground hover:text-foreground transition-colors w-full text-left"
               >
                 {link.label}
               </button>
             ))}
-            <Button size="sm" onClick={onCtaClick} className="gap-2 w-full">
+            <Button size="default" onClick={onCtaClick} className="gap-2 w-full shadow-md shadow-primary/20">
               <Calendar className="w-4 h-4" />
               Request Concierge Setup
             </Button>
