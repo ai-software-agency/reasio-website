@@ -7,11 +7,12 @@ interface PricingSectionProps {
 
 const included = [
   "Unlimited queries",
-  "All skills included (20+)",
+  "All 20+ skills included",
   "All data sources supported",
   "Community support",
   "Export results",
   "Session history",
+  "Concierge onboarding ($500 value)",
 ];
 
 export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
