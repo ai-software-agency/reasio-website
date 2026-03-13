@@ -4,22 +4,26 @@ const features = [
   {
     icon: FileCode,
     title: "Configuration as Code",
-    desc: "datasources.json + mcp.json. Version control your analytics setup.",
+    subtitle: "datasources.json + mcp.json",
+    desc: "Version control your entire analytics setup.",
   },
   {
     icon: Puzzle,
     title: "Extensible Skills",
-    desc: "TypeScript scripts + schema references. Build custom skills for your domain.",
+    subtitle: "TypeScript scripts + schema references",
+    desc: "Build custom skills for your domain.",
   },
   {
     icon: Server,
     title: "Multi-Tenant Architecture",
-    desc: "Isolated containers per customer. Deploy once, serve many teams.",
+    subtitle: "Isolated Docker containers per tenant",
+    desc: "Deploy once, serve multiple teams securely.",
   },
   {
     icon: Wifi,
-    title: "API-First",
-    desc: "POST /api/chat for programmatic access. SSE streaming for real-time results.",
+    title: "API-First Design",
+    subtitle: "POST /api/chat with SSE streaming",
+    desc: "Programmatic access for automation.",
   },
 ];
 
