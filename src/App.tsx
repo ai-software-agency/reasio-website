@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Ecommerce from "./pages/Ecommerce";
+import HomeFeb from "./pages/HomeFeb";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
