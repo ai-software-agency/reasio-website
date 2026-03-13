@@ -20,7 +20,7 @@ const skills = [
   {
     title: "Ecommerce Analytics",
     emoji: "🛍️",
-    label: "12 skills including:",
+    label: "12 pre-built skills including:",
     items: [
       "Order analysis & trends",
       "Customer segmentation",
