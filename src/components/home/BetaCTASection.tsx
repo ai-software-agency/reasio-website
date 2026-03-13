@@ -47,18 +47,10 @@ export const BetaCTASection = ({ onCtaClick }: BetaCTASectionProps) => {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-start gap-4">
-          <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-            <Calendar className="w-4 h-4" />
-            Request Concierge Setup
-          </Button>
-          <a
-            href="mailto:hello@reasio.com"
-            className="text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline transition-colors py-3"
-          >
-            Or email us: hello@reasio.com
-          </a>
-        </div>
+        <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
+          <Calendar className="w-4 h-4" />
+          Request Concierge Setup
+        </Button>
       </div>
     </section>
   );
