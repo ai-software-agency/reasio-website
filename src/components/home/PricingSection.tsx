@@ -23,28 +23,28 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
           Simple pricing. Free during beta.
         </h2>
 
-        <div className="max-w-md mx-auto border border-border rounded-lg bg-card p-8 text-center">
+        <div className="max-w-md mx-auto border-2 border-primary/30 rounded-lg bg-card p-8 text-center shadow-lg shadow-primary/5">
           <h3 className="font-display text-xl font-semibold text-foreground mb-1">Free Beta Access ($0)</h3>
           <p className="text-sm text-muted-foreground mb-6">Everything included while in beta:</p>
 
-          <ul className="space-y-2.5 text-left mb-8">
+          <ul className="space-y-3 text-left mb-8">
             {included.map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-sm text-foreground">
-                <Check className="w-4 h-4 text-primary flex-shrink-0" />
+              <li key={item} className="flex items-center gap-3 text-sm text-foreground">
+                <Check className="w-5 h-5 text-primary flex-shrink-0" />
                 {item}
               </li>
             ))}
           </ul>
 
-          <Button size="lg" onClick={onCtaClick} className="gap-2 w-full">
+          <Button size="lg" onClick={onCtaClick} className="gap-2 w-full shadow-md shadow-primary/20">
             <Calendar className="w-4 h-4" />
             Request Concierge Setup
           </Button>
           <p className="text-xs text-muted-foreground mt-3">No credit card required. We'll help you get set up.</p>
         </div>
 
-        <p className="text-sm text-muted-foreground text-center mt-8">
-          Coming soon: Pro ($49/mo) and Enterprise (custom pricing). Early beta users get 50% lifetime discount when we launch paid tiers. Lock in your discount — join beta now.
+        <p className="text-sm text-muted-foreground text-center mt-8 max-w-lg mx-auto">
+          Coming soon: Pro ($49/mo) and Enterprise (custom pricing). Early beta users get <span className="font-medium text-foreground">50% lifetime discount</span> when we launch paid tiers. Lock in your discount — join beta now.
         </p>
       </div>
     </section>

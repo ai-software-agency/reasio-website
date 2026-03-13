@@ -57,19 +57,21 @@ export const DataSourcesSection = () => {
           </div>
         </div>
 
-        {/* Code snippet */}
-        <div className="border border-border rounded-lg bg-card overflow-hidden max-w-lg mb-8">
-          <div className="border-b border-border px-4 py-2 text-xs text-muted-foreground font-mono">
+        {/* Code snippet with dark theme */}
+        <div className="border border-border rounded-lg overflow-hidden max-w-lg mb-8 shadow-sm">
+          <div className="border-b border-foreground/10 bg-foreground px-4 py-2 text-xs text-background/60 font-mono">
             datasources.json
           </div>
-          <pre className="p-4 text-sm font-mono text-foreground overflow-x-auto">
+          <pre className="p-4 text-sm font-mono bg-foreground text-background/90 overflow-x-auto leading-relaxed">
             <code>{codeSnippet}</code>
           </pre>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Lock className="w-4 h-4 text-primary" />
-          Secure: Credentials are never sent to the AI model. Only used at query execution time.
+        <div className="flex items-center gap-3 text-sm text-foreground bg-primary/5 border border-primary/20 rounded-lg px-4 py-3 max-w-lg">
+          <Lock className="w-5 h-5 text-primary flex-shrink-0" />
+          <span>
+            <span className="font-medium">Secure:</span> Credentials are never sent to the AI model. Only used at query execution time.
+          </span>
         </div>
       </div>
     </section>
