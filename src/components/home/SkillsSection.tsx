@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Calendar, Briefcase, ShoppingBag, BarChart3 } from "lucide-react";
 
@@ -9,6 +10,8 @@ const skills = [
   {
     title: "SaaS Analytics",
     icon: Briefcase,
+    learnMoreHref: "#skills",
+    learnMoreType: "anchor" as const,
     items: [
       "Revenue metrics (MRR, ARR, growth rate)",
       "Churn analysis by cohort",
@@ -21,6 +24,8 @@ const skills = [
     title: "Ecommerce Analytics",
     icon: ShoppingBag,
     label: "12 Pre-Built Skills",
+    learnMoreHref: "/use-cases/ecommerce-attribution",
+    learnMoreType: "link" as const,
     items: [
       "Order analysis & trends",
       "Customer segmentation",
@@ -35,6 +40,8 @@ const skills = [
   {
     title: "Marketing Analytics",
     icon: BarChart3,
+    learnMoreHref: "#skills",
+    learnMoreType: "anchor" as const,
     items: [
       "Cross-platform attribution",
       "True ROAS calculation",
@@ -46,6 +53,11 @@ const skills = [
 ];
 
 export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
+  const scrollTo = (href: string) => {
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section id="skills" className="border-b border-border bg-muted/10">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
@@ -91,6 +103,23 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-5 pt-4 border-t border-border">
+                  {skill.learnMoreType === "anchor" ? (
+                    <button
+                      onClick={() => scrollTo(skill.learnMoreHref)}
+                      className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
+                    >
+                      Learn more →
+                    </button>
+                  ) : (
+                    <Link
+                      to={skill.learnMoreHref}
+                      className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
+                    >
+                      Learn more →
+                    </Link>
+                  )}
+                </div>
               </div>
             );
           })}
