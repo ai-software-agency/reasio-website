@@ -28,6 +28,9 @@ export const DataSourcesSection = () => {
         <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-4">
           Bring your own data
         </h2>
+        <p className="text-base text-muted-foreground mb-12 max-w-2xl leading-relaxed">
+          Configure data sources with JSON. You control the credentials — API keys, database passwords, or MCP server endpoints.
+        </p>
 
         <div className="grid md:grid-cols-2 gap-10 mb-10">
           <div>
