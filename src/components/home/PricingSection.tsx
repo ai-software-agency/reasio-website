@@ -24,8 +24,8 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
         </h2>
 
         <div className="max-w-md mx-auto border border-border rounded-lg bg-card p-8 text-center">
-          <h3 className="font-display text-xl font-semibold text-foreground mb-1">Free Beta Access</h3>
-          <p className="text-sm text-muted-foreground mb-6">While in beta, everything is free:</p>
+          <h3 className="font-display text-xl font-semibold text-foreground mb-1">Free Beta Access ($0)</h3>
+          <p className="text-sm text-muted-foreground mb-6">Everything included while in beta:</p>
 
           <ul className="space-y-2.5 text-left mb-8">
             {included.map((item) => (
