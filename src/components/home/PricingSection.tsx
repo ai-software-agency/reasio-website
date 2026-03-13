@@ -40,7 +40,7 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
             <Calendar className="w-4 h-4" />
             Request Concierge Setup
           </Button>
-          <p className="text-xs text-muted-foreground mt-3">No credit card required. Help us shape the product.</p>
+          <p className="text-xs text-muted-foreground mt-3">No credit card required. We'll help you get set up.</p>
         </div>
 
         <p className="text-sm text-muted-foreground text-center mt-8">
