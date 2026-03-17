@@ -10,8 +10,8 @@ const skills = [
   {
     title: "SaaS Analytics",
     icon: Briefcase,
-    learnMoreHref: "#skills",
-    learnMoreType: "anchor" as const,
+    learnMoreHref: "/skills",
+    learnMoreType: "link" as const,
     items: [
       "Revenue metrics (MRR, ARR, growth rate)",
       "Churn analysis by cohort",
@@ -24,7 +24,7 @@ const skills = [
     title: "Ecommerce Analytics",
     icon: ShoppingBag,
     label: "12 Pre-Built Skills",
-    learnMoreHref: "/use-cases/ecommerce-attribution",
+    learnMoreHref: "/skills",
     learnMoreType: "link" as const,
     items: [
       "Order analysis & trends",
@@ -40,8 +40,8 @@ const skills = [
   {
     title: "Marketing Analytics",
     icon: BarChart3,
-    learnMoreHref: "#skills",
-    learnMoreType: "anchor" as const,
+    learnMoreHref: "/skills",
+    learnMoreType: "link" as const,
     items: [
       "Cross-platform attribution",
       "True ROAS calculation",
@@ -104,21 +104,12 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
                   ))}
                 </ul>
                 <div className="mt-5 pt-4 border-t border-border">
-                  {skill.learnMoreType === "anchor" ? (
-                    <button
-                      onClick={() => scrollTo(skill.learnMoreHref)}
-                      className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
-                    >
-                      Learn more →
-                    </button>
-                  ) : (
-                    <Link
-                      to={skill.learnMoreHref}
-                      className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
-                    >
-                      Learn more →
-                    </Link>
-                  )}
+                  <Link
+                    to={skill.learnMoreHref}
+                    className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
+                  >
+                    Learn more →
+                  </Link>
                 </div>
               </div>
             );

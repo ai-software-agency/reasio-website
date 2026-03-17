@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { Button } from "@/components/ui/button";
 import { Calendar, Menu, X } from "lucide-react";
@@ -8,7 +9,7 @@ interface NewNavbarProps {
 }
 
 const navLinks = [
-  { label: "Skills", href: "#skills" },
+  { label: "Skills", href: "/skills" },
   { label: "Data Sources", href: "#data-sources" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
@@ -17,6 +18,8 @@ const navLinks = [
 export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -24,17 +27,25 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (href: string) => {
+  const handleNavClick = (href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (href.startsWith("#")) {
+      if (location.pathname === "/") {
+        const el = document.querySelector(href);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        navigate("/" + href);
+      }
+    } else {
+      navigate(href);
+    }
   };
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
       <nav className={`max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-lg transition-all ${scrolled ? "shadow-lg shadow-foreground/5" : "shadow-sm"}`}>
         <div className="px-6 py-3 flex items-center justify-between">
-          <button onClick={() => scrollTo("#hero")} className="cursor-pointer">
+          <button onClick={() => { setMobileOpen(false); if (location.pathname === "/") { window.scrollTo({ top: 0, behavior: "smooth" }); } else { navigate("/"); } }} className="cursor-pointer">
             <WordmarkBoxed size="md" />
           </button>
 
@@ -43,7 +54,7 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
             {navLinks.map((link) => (
               <button
                 key={link.label}
-                onClick={() => scrollTo(link.href)}
+                onClick={() => handleNavClick(link.href)}
                 className="text-[0.9rem] tracking-wide text-muted-foreground hover:text-foreground transition-colors"
               >
                 {link.label}
@@ -67,7 +78,7 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
             {navLinks.map((link) => (
               <button
                 key={link.label}
-                onClick={() => scrollTo(link.href)}
+                onClick={() => handleNavClick(link.href)}
                 className="block text-[0.9rem] tracking-wide text-muted-foreground hover:text-foreground transition-colors w-full text-left"
               >
                 {link.label}
