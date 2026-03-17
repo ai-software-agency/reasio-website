@@ -10,8 +10,8 @@ const skills = [
   {
     title: "SaaS Analytics",
     icon: Briefcase,
-    learnMoreHref: "#skills",
-    learnMoreType: "anchor" as const,
+    learnMoreHref: "/skills",
+    learnMoreType: "link" as const,
     items: [
       "Revenue metrics (MRR, ARR, growth rate)",
       "Churn analysis by cohort",
@@ -24,7 +24,7 @@ const skills = [
     title: "Ecommerce Analytics",
     icon: ShoppingBag,
     label: "12 Pre-Built Skills",
-    learnMoreHref: "/use-cases/ecommerce-attribution",
+    learnMoreHref: "/skills",
     learnMoreType: "link" as const,
     items: [
       "Order analysis & trends",
