@@ -9,7 +9,7 @@ interface NewNavbarProps {
 }
 
 const navLinks = [
-  { label: "Skills", href: "#skills" },
+  { label: "Skills", href: "/skills" },
   { label: "Data Sources", href: "#data-sources" },
   { label: "How It Works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
