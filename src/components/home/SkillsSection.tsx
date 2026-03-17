@@ -40,8 +40,8 @@ const skills = [
   {
     title: "Marketing Analytics",
     icon: BarChart3,
-    learnMoreHref: "#skills",
-    learnMoreType: "anchor" as const,
+    learnMoreHref: "/skills",
+    learnMoreType: "link" as const,
     items: [
       "Cross-platform attribution",
       "True ROAS calculation",

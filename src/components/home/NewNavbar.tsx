@@ -78,7 +78,7 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
             {navLinks.map((link) => (
               <button
                 key={link.label}
-                onClick={() => scrollTo(link.href)}
+                onClick={() => handleNavClick(link.href)}
                 className="block text-[0.9rem] tracking-wide text-muted-foreground hover:text-foreground transition-colors w-full text-left"
               >
                 {link.label}
