@@ -104,21 +104,12 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
                   ))}
                 </ul>
                 <div className="mt-5 pt-4 border-t border-border">
-                  {skill.learnMoreType === "anchor" ? (
-                    <button
-                      onClick={() => scrollTo(skill.learnMoreHref)}
-                      className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
-                    >
-                      Learn more →
-                    </button>
-                  ) : (
-                    <Link
-                      to={skill.learnMoreHref}
-                      className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
-                    >
-                      Learn more →
-                    </Link>
-                  )}
+                  <Link
+                    to={skill.learnMoreHref}
+                    className="text-sm text-primary hover:text-primary/80 font-medium transition-colors"
+                  >
+                    Learn more →
+                  </Link>
                 </div>
               </div>
             );
