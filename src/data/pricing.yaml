@@ -1,0 +1,348 @@
+# Reasio Pricing Structure
+# Last Updated: March 17, 2026
+# Note: Pricing is indicative for beta. Final pricing TBD based on user feedback.
+
+pricing_model: freemium
+currency: USD
+billing_cycles:
+  - monthly
+  - annual  # 20% discount
+
+tiers:
+  - id: free
+    name: Free
+    tagline: Get started with basic analytics
+    price:
+      monthly: 0
+      annual: 0
+    features:
+      queries_per_month: 50
+      data_sources: 1
+      skills_access: limited  # Core skills only
+      concurrent_conversations: 1
+      session_history_days: 7
+      workspace_storage_mb: 100
+      export_formats:
+        - PNG charts
+        - JSON data
+      support: Community (Discord/Forum)
+      api_access: false
+      scheduled_tasks: 0
+      team_members: 1
+
+    ideal_for:
+      - Solo founders exploring Reasio
+      - Students and learners
+      - Personal projects
+      - Trying before buying
+
+    cta: Start Free
+    highlighted: false
+
+  - id: starter
+    name: Starter
+    tagline: For individuals and small teams
+    price:
+      monthly: 49
+      annual: 470  # ~$39/month
+    features:
+      queries_per_month: 500
+      data_sources: 3
+      skills_access: all  # All skills
+      concurrent_conversations: 3
+      session_history_days: 30
+      workspace_storage_mb: 1000  # 1GB
+      export_formats:
+        - PNG charts
+        - Interactive HTML
+        - JSON data
+        - CSV export
+      support: Email (48hr response)
+      api_access: false
+      scheduled_tasks: 5
+      team_members: 1
+
+    ideal_for:
+      - E-commerce store owners (< 1000 orders/month)
+      - Solo consultants
+      - Indie SaaS founders
+      - Marketing freelancers
+
+    cta: Start 14-Day Trial
+    highlighted: false
+
+  - id: professional
+    name: Professional
+    tagline: For growing businesses and teams
+    price:
+      monthly: 149
+      annual: 1430  # ~$119/month
+    features:
+      queries_per_month: 2500
+      data_sources: 10
+      skills_access: all
+      concurrent_conversations: 10
+      session_history_days: 90
+      workspace_storage_mb: 5000  # 5GB
+      export_formats:
+        - PNG charts
+        - Interactive HTML
+        - JSON data
+        - CSV export
+        - PDF reports
+      support: Priority email (24hr response)
+      api_access: true
+      api_calls_per_month: 1000
+      scheduled_tasks: 25
+      team_members: 5
+      white_label_reports: false
+      custom_skills: 3
+
+    ideal_for:
+      - E-commerce stores (1K-10K orders/month)
+      - Growing SaaS companies
+      - Marketing agencies (< 5 clients)
+      - Mid-sized operations teams
+
+    cta: Start 14-Day Trial
+    highlighted: true  # Most popular
+
+  - id: business
+    name: Business
+    tagline: For agencies and larger organizations
+    price:
+      monthly: 399
+      annual: 3830  # ~$319/month
+    features:
+      queries_per_month: 10000
+      data_sources: unlimited
+      skills_access: all
+      concurrent_conversations: unlimited
+      session_history_days: 365
+      workspace_storage_mb: 25000  # 25GB
+      export_formats:
+        - PNG charts
+        - Interactive HTML
+        - JSON data
+        - CSV export
+        - PDF reports
+        - PowerPoint slides
+      support: Priority email + Slack channel
+      api_access: true
+      api_calls_per_month: 10000
+      scheduled_tasks: 100
+      team_members: 20
+      white_label_reports: true
+      custom_skills: 10
+      sso_authentication: true
+      audit_logs: true
+
+    ideal_for:
+      - Marketing agencies (5-20 clients)
+      - Large e-commerce operations
+      - SaaS companies (Series A+)
+      - Charging network operators
+
+    cta: Start 14-Day Trial
+    highlighted: false
+
+  - id: enterprise
+    name: Enterprise
+    tagline: Custom deployment for your organization
+    price:
+      monthly: custom
+      annual: custom
+    features:
+      queries_per_month: unlimited
+      data_sources: unlimited
+      skills_access: all
+      concurrent_conversations: unlimited
+      session_history_days: unlimited
+      workspace_storage_mb: unlimited
+      export_formats:
+        - All formats
+      support: Dedicated account manager + Slack channel
+      api_access: true
+      api_calls_per_month: unlimited
+      scheduled_tasks: unlimited
+      team_members: unlimited
+      white_label_reports: true
+      custom_skills: unlimited
+      sso_authentication: true
+      audit_logs: true
+      custom_deployment: true  # Self-hosted or private cloud
+      dedicated_infrastructure: true
+      sla_guarantee: 99.9%
+      custom_integrations: true
+      onboarding_training: true
+
+    ideal_for:
+      - Large enterprises
+      - Government agencies
+      - Franchises with 50+ locations
+      - Companies requiring on-premise deployment
+
+    cta: Contact Sales
+    highlighted: false
+
+# Add-ons (for Starter, Professional, Business tiers)
+addons:
+  - id: extra-queries
+    name: Additional Queries
+    price: 10
+    unit: per 100 queries
+    available_for:
+      - starter
+      - professional
+      - business
+
+  - id: extra-data-sources
+    name: Additional Data Source
+    price: 15
+    unit: per source per month
+    available_for:
+      - starter
+      - professional
+
+  - id: extra-team-members
+    name: Additional Team Member
+    price: 20
+    unit: per user per month
+    available_for:
+      - professional
+      - business
+
+  - id: custom-skill-development
+    name: Custom Skill Development
+    price: 500
+    unit: per skill (one-time)
+    description: We build a custom analytical skill for your specific use case
+    available_for:
+      - professional
+      - business
+      - enterprise
+
+  - id: white-label-reports
+    name: White Label Reports
+    price: 99
+    unit: per month
+    available_for:
+      - professional
+
+# Discounts
+discounts:
+  annual:
+    percentage: 20
+    description: Save 20% with annual billing
+
+  nonprofits:
+    percentage: 50
+    description: 50% discount for registered nonprofits
+    requires_verification: true
+
+  education:
+    percentage: 100  # Free
+    description: Free for students and educational institutions
+    requires_verification: true
+
+  early_adopter:
+    percentage: 30
+    description: 30% lifetime discount for first 100 customers
+    expires: "2026-04-30"
+    limited_quantity: 100
+
+# Feature comparison summary
+feature_matrix:
+  queries_per_month:
+    free: 50
+    starter: 500
+    professional: 2500
+    business: 10000
+    enterprise: Unlimited
+
+  data_sources:
+    free: 1
+    starter: 3
+    professional: 10
+    business: Unlimited
+    enterprise: Unlimited
+
+  team_members:
+    free: 1
+    starter: 1
+    professional: 5
+    business: 20
+    enterprise: Unlimited
+
+  api_access:
+    free: false
+    starter: false
+    professional: true
+    business: true
+    enterprise: true
+
+  custom_skills:
+    free: 0
+    starter: 0
+    professional: 3
+    business: 10
+    enterprise: Unlimited
+
+  support_level:
+    free: Community
+    starter: Email (48hr)
+    professional: Priority (24hr)
+    business: Priority + Slack
+    enterprise: Dedicated Manager
+
+# Common questions about pricing
+pricing_faq:
+  - question: What counts as a query?
+    answer: A query is any question you ask Reasio that triggers skill execution. Simple follow-ups in the same conversation don't count.
+
+  - question: Can I upgrade or downgrade anytime?
+    answer: Yes! Upgrade instantly. Downgrade takes effect at the end of your billing cycle.
+
+  - question: What happens if I exceed my query limit?
+    answer: We'll notify you at 80% usage. At 100%, you can purchase additional queries or upgrade. Your data remains accessible.
+
+  - question: Do you offer refunds?
+    answer: Yes, 14-day money-back guarantee. No questions asked.
+
+  - question: Is there a free trial?
+    answer: Yes! All paid plans include a 14-day free trial. No credit card required.
+
+  - question: How is pricing calculated for Enterprise?
+    answer: Custom based on your needs (users, queries, deployment type, SLA requirements). Contact sales for a quote.
+
+  - question: Can I pay annually?
+    answer: Yes! Annual plans save 20% (~2 months free).
+
+  - question: Do data source connections count against my limit?
+    answer: Yes. One Shopify + one Meta Ads = 2 data sources.
+
+# Call-to-action messages
+cta_messages:
+  free_to_starter: Unlock unlimited skills and 10x your queries. Upgrade to Starter for just $49/month.
+  starter_to_professional: Need more data sources and team access? Professional starts at $149/month.
+  professional_to_business: Scale your analytics with unlimited conversations and white-label reports.
+  try_free: Start with our free plan. No credit card required.
+  trial: Try any paid plan free for 14 days. Cancel anytime.
+
+# Value propositions per tier
+value_props:
+  starter:
+    headline: "Stop wasting 8 hours/week on manual reports"
+    roi_example: "Save $1,600/month in analyst time. Reasio pays for itself 32x over."
+
+  professional:
+    headline: "Automated insights for your entire team"
+    roi_example: "Marketing agencies save 15 hours/week per client. That's $6,000/month recovered."
+
+  business:
+    headline: "Enterprise-grade analytics without the enterprise price"
+    roi_example: "Replace $2,000/month BI tools + $8,000/month data analyst. Total savings: $9,600/month."
+
+  enterprise:
+    headline: "Your data, your infrastructure, our expertise"
+    roi_example: "Custom deployment meets compliance. Skills architecture scales to 1000+ users."

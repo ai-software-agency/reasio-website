@@ -1,0 +1,187 @@
+# Reasio Product Features
+# This file defines the product capabilities for website display
+# Generated: 2026-03-17
+
+core_capabilities:
+  - id: conversational-analytics
+    name: Conversational Analytics
+    tagline: Ask questions in natural language, get instant answers
+    description: No SQL needed. Ask questions like "what's my revenue this week?" and get immediate insights with charts and tables.
+    icon: 💬
+    demo_video_url: null  # To be added
+
+  - id: skills-architecture
+    name: Pre-built Analytical Skills
+    tagline: Domain expertise as executable code
+    description: Instead of building dashboards from scratch, leverage pre-built skills that encode best practices for your industry.
+    icon: 🧠
+    demo_video_url: null  # To be added
+
+  - id: multi-data-source
+    name: Multi-Data Source Connectivity
+    tagline: Connect any database or API
+    description: PostgreSQL, MySQL, Elasticsearch, Shopify, Meta Ads, and more. All in one unified interface.
+    icon: 🔌
+    demo_video_url: null  # To be added
+
+  - id: interactive-visualizations
+    name: Interactive Visualizations
+    tagline: Charts that tell stories
+    description: Plotly-powered interactive charts rendered inline. Download as PNG or explore in HTML.
+    icon: 📊
+    demo_video_url: null  # To be added
+
+  - id: workspace-isolation
+    name: Secure Workspaces
+    tagline: Each conversation is isolated
+    description: Every analysis runs in a sandboxed workspace. Your credentials stay secure and never reach the AI model.
+    icon: 🔒
+    demo_video_url: null  # To be added
+
+  - id: session-continuity
+    name: Session Continuity
+    tagline: Resume conversations with full context
+    description: Pick up where you left off. Full conversation history and context across multiple sessions.
+    icon: 🔄
+    demo_video_url: null  # To be added
+
+technical_features:
+  - id: model-routing
+    name: Intelligent Model Routing
+    description: Automatically routes queries to the optimal Claude model (Haiku/Sonnet/Opus) based on complexity, optimizing for cost and performance.
+    benefit: Reduce AI costs by 60-80% without sacrificing quality
+
+  - id: custom-skills
+    name: Custom Skill Creation
+    description: Build your own analytical skills with TypeScript. Package domain knowledge, schemas, and queries into reusable modules.
+    benefit: Extend Reasio for your specific use cases
+
+  - id: mcp-integration
+    name: MCP Server Integration
+    description: Connect to Model Context Protocol (MCP) servers for extended functionality and third-party integrations.
+    benefit: Leverage the growing MCP ecosystem
+
+  - id: multi-tenant
+    name: Multi-Tenant Deployment
+    description: Isolated configurations per customer with dedicated data sources, skills, and environments.
+    benefit: One platform, infinite customizations
+
+  - id: scheduled-tasks
+    name: Scheduled Analytics
+    description: Run analysis scripts on a cron schedule. Automated reports delivered when you need them.
+    benefit: Set it and forget it reporting
+
+  - id: real-time-streaming
+    name: Real-time Streaming
+    description: Server-Sent Events (SSE) for live query results. Watch analysis unfold in real-time.
+    benefit: Immediate feedback, no waiting
+
+integrations:
+  databases:
+    - name: PostgreSQL
+      icon: 🐘
+      status: supported
+    - name: MySQL
+      icon: 🐬
+      status: supported
+    - name: Elasticsearch
+      icon: 🔍
+      status: supported
+    - name: MongoDB
+      icon: 🍃
+      status: planned
+
+  saas_platforms:
+    - name: Shopify
+      icon: 🛍️
+      status: supported
+      capabilities:
+        - Orders & customers
+        - Products & inventory
+        - Revenue analytics
+        - Attribution tracking
+
+    - name: Meta Ads (Facebook/Instagram)
+      icon: 📱
+      status: supported
+      capabilities:
+        - Campaign performance
+        - ROAS analysis
+        - Ad spend tracking
+        - Creative insights
+
+    - name: Google Analytics 4
+      icon: 📈
+      status: planned
+
+    - name: Stripe
+      icon: 💳
+      status: planned
+      capabilities:
+        - Subscription metrics
+        - MRR/ARR tracking
+        - Churn analysis
+
+  custom:
+    - name: REST APIs
+      icon: 🌐
+      status: supported
+      description: Connect any REST API with custom authentication
+
+    - name: MCP Servers
+      icon: 🔌
+      status: supported
+      description: Leverage the Model Context Protocol ecosystem
+
+deployment_options:
+  - id: cloud-hosted
+    name: Cloud Hosted
+    description: Fully managed, multi-tenant SaaS deployment
+    availability: Coming soon
+
+  - id: docker
+    name: Docker / Kubernetes
+    description: Deploy in your own infrastructure with Docker Compose or K8s
+    availability: Available now
+
+  - id: self-hosted
+    name: Self-Hosted
+    description: Run entirely in your environment with full control
+    availability: Available now
+
+security_features:
+  - name: Credential Isolation
+    description: Database credentials never sent to AI models. Only used at query execution time.
+
+  - name: Workspace Sandboxing
+    description: Each conversation runs in an isolated directory with restricted permissions.
+
+  - name: Read-Only Skills
+    description: Skills directories are read-only at runtime. No code injection possible.
+
+  - name: Multi-Tenant Isolation
+    description: Complete separation between customers. No data leakage.
+
+  - name: Audit Logging
+    description: All queries and skill executions are logged for compliance.
+
+coming_soon:
+  - name: GitHub Integration
+    description: Connect to GitHub repos for code analysis and issue tracking
+    eta: Q2 2026
+
+  - name: Slack/Teams Bots
+    description: Get analytics insights directly in your team chat
+    eta: Q2 2026
+
+  - name: Email Reports
+    description: Scheduled email delivery of analysis results
+    eta: Q2 2026
+
+  - name: Collaborative Workspaces
+    description: Share conversations and results with team members
+    eta: Q3 2026
+
+  - name: Python Script Support
+    description: Extend skills with Python for advanced data science
+    eta: Q3 2026

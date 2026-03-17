@@ -1,0 +1,319 @@
+{
+  "version": "1.0.0",
+  "generated": "2026-03-17",
+  "categories": {
+    "ecommerce": {
+      "name": "E-commerce & Marketing",
+      "description": "Analyze Shopify stores, Meta ads, customer behavior, and marketing attribution",
+      "icon": "🛍️",
+      "skills": [
+        {
+          "id": "shopify_analytics",
+          "name": "Shopify Analytics",
+          "description": "Query and analyze Shopify store data including orders, customers, products, and inventory. Use for: order summaries, revenue analysis, regional/geographic sales breakdown (by state/province/country), ticket size distribution, cancellation tracking, seasonal trends, customer segmentation, inventory alerts, top buyers analysis, and attribution analysis.",
+          "useCases": [
+            "Order summaries and revenue analysis",
+            "Regional sales breakdown by state/city/country",
+            "Customer segmentation by value",
+            "Inventory alerts and low stock warnings",
+            "Top buyers and seasonal trends"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        },
+        {
+          "id": "meta_ads_analytics",
+          "name": "Meta Ads Analytics",
+          "description": "Query and analyze Meta (Facebook/Instagram) advertising data including campaigns, ad sets, ads, and performance metrics. Use for: campaign performance, ROAS analysis, ad spend tracking, impressions/clicks/CTR, conversion tracking, creative performance comparison, and audience insights.",
+          "useCases": [
+            "Campaign performance and ROAS analysis",
+            "Ad spend tracking and budget optimization",
+            "Creative performance comparison",
+            "Audience insights and targeting",
+            "Conversion tracking across campaigns"
+          ],
+          "dataSources": ["Meta Marketing API"]
+        },
+        {
+          "id": "attribution-analysis",
+          "name": "Marketing Attribution",
+          "description": "Connect Meta ad spend to Shopify revenue to calculate true ROAS and understand channel attribution. Analyzes UTM parameters, referring sites, and source attribution to compare Meta-reported vs Shopify-tracked ROAS, identify attribution gaps, and break down revenue by channel.",
+          "useCases": [
+            "Calculate true ROAS across channels",
+            "Identify attribution gaps and tracking issues",
+            "Compare paid vs organic performance",
+            "Optimize marketing spend allocation",
+            "Multi-touch attribution analysis"
+          ],
+          "dataSources": ["Meta Ads API", "Shopify Admin API"]
+        },
+        {
+          "id": "campaign-optimizer",
+          "name": "Campaign Optimizer",
+          "description": "Optimize Meta ad campaign performance and budget allocation using true ROAS calculated from Shopify revenue. Compares campaigns side-by-side, ranks by profitability, and recommends budget reallocation to maximize returns.",
+          "useCases": [
+            "Evaluate campaign profitability",
+            "Budget allocation recommendations",
+            "Identify winning campaigns to scale",
+            "Find underperforming campaigns to pause",
+            "Maximize ad spend efficiency"
+          ],
+          "dataSources": ["Meta Marketing API", "Shopify Admin API"]
+        },
+        {
+          "id": "traffic-source-analysis",
+          "name": "Traffic Source Analysis",
+          "description": "Analyze where orders come from across all traffic sources: paid social, organic social, organic search, email, referral, direct. Breaks down revenue, orders, AOV, and quality metrics per source.",
+          "useCases": [
+            "Understand traffic mix and sources",
+            "Evaluate marketing channel effectiveness",
+            "Compare organic vs paid performance",
+            "Identify high-quality traffic sources",
+            "Decide where to invest marketing efforts"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        },
+        {
+          "id": "geographic-analysis",
+          "name": "Geographic Analysis",
+          "description": "Break down orders, revenue, and ROAS by state and city with quality metrics. Shows orders per city/state, revenue per region, ROAS by region, COD success rates, cancellation rates, top performing cities, and underperforming regions.",
+          "useCases": [
+            "Plan geographic ad targeting",
+            "Evaluate regional performance",
+            "Calculate regional ROAS",
+            "Identify expansion opportunities",
+            "Avoid fraud-prone regions"
+          ],
+          "dataSources": ["Shopify Admin API", "Meta Marketing API"]
+        },
+        {
+          "id": "temporal-analysis",
+          "name": "Temporal Analysis",
+          "description": "Analyze order patterns by time of day, day of week, and identify peak traffic/sales times. Shows orders by hour, peak shopping hours, day of week performance, weekend vs weekday patterns, and hourly heatmaps.",
+          "useCases": [
+            "Plan social media posting schedules",
+            "Optimize email send times",
+            "Decide campaign timing",
+            "Understand customer shopping behavior",
+            "Schedule promotional activities"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        },
+        {
+          "id": "product-performance",
+          "name": "Product Performance",
+          "description": "Comprehensive product performance analysis including top sellers, underperformers, collection/category performance, price range analysis, inventory turnover, and return rates. Identifies products to promote, discontinue, or discount.",
+          "useCases": [
+            "Evaluate product catalog health",
+            "Make inventory decisions",
+            "Identify bestsellers vs dead stock",
+            "Optimize product mix",
+            "Analyze category performance"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        },
+        {
+          "id": "abandoned-checkout-analysis",
+          "name": "Abandoned Checkout Analysis",
+          "description": "Analyze cart abandonment rates, trends, and recovery opportunities. Calculates abandonment rates, lost revenue, identifies top abandoned products, analyzes abandonment by traffic source, tracks trends over time, and provides recovery recommendations.",
+          "useCases": [
+            "Evaluate checkout performance",
+            "Calculate revenue recovery potential",
+            "Identify friction points in checkout flow",
+            "Decide on cart recovery campaigns",
+            "Understand abandonment patterns"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        },
+        {
+          "id": "fraud-detection",
+          "name": "Fraud Detection",
+          "description": "Detect fraudulent and suspicious order patterns including mass order attacks, velocity anomalies, incomplete addresses, and geographic fraud clusters. Automatically flags high-risk patterns and generates customer blocklists.",
+          "useCases": [
+            "Identify fraudulent customers",
+            "Detect mass order attacks",
+            "Validate address completeness",
+            "Prevent COD fraud",
+            "Stop repeat offenders"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        },
+        {
+          "id": "cod-performance",
+          "name": "COD Performance",
+          "description": "Analyze Cash on Delivery order performance including completion rates, failure patterns, geographic breakdown, ticket size analysis, and financial impact. Provides data-driven recommendations for COD strategy.",
+          "useCases": [
+            "Evaluate COD viability",
+            "Identify problematic regions",
+            "Compare COD vs prepaid performance",
+            "Calculate ROI of COD option",
+            "Generate COD strategy recommendations"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        },
+        {
+          "id": "anomaly-detection",
+          "name": "Anomaly Detection",
+          "description": "Early warning system for detecting business anomalies and significant drops in key metrics. Uses statistical analysis comparing recent 7 days vs 30-90 day baseline. Generates alerts with severity levels and recommended actions.",
+          "useCases": [
+            "Detect sudden sales drops",
+            "Monitor conversion rate declines",
+            "Track traffic source drops",
+            "Identify cancellation spikes",
+            "Spot unusual geographic patterns"
+          ],
+          "dataSources": ["Shopify Admin API"]
+        }
+      ]
+    },
+    "ev-charging": {
+      "name": "EV Charging Operations",
+      "description": "Monitor charger health, analyze charging sessions, track vehicle fleets, and optimize charging operations",
+      "icon": "⚡",
+      "skills": [
+        {
+          "id": "locations_analysis",
+          "name": "Locations Analysis",
+          "description": "Query and analyze EV charging locations with metrics for utilization, energy delivery, and charger inventory. Use for location lookups, session analysis per location, charger status, daily aggregated metrics, and comparative analysis across locations.",
+          "useCases": [
+            "Location utilization metrics",
+            "Energy delivery per location",
+            "Charger inventory and availability",
+            "Compare locations performance",
+            "Real-time location status"
+          ],
+          "dataSources": ["PostgreSQL"]
+        },
+        {
+          "id": "sessions_analysis",
+          "name": "Sessions Analysis",
+          "description": "Query EV charging sessions by session ID, vehicle, or location. Use for session metrics (energy, duration, power, SOC), sessions for a vehicle, sessions at a location, and session error diagnosis.",
+          "useCases": [
+            "Find session by ID",
+            "Session metrics and performance",
+            "Sessions for a vehicle",
+            "Sessions at a location",
+            "Session error diagnosis"
+          ],
+          "dataSources": ["PostgreSQL", "Elasticsearch"]
+        },
+        {
+          "id": "chargestations_analysis",
+          "name": "Chargestations Analysis",
+          "description": "Analyze individual EV chargestations. Use for charger status, heartbeat monitoring, OCPP messages (charger or session), sessions at a specific charger, performance metrics, and charger comparisons.",
+          "useCases": [
+            "Charger status and health",
+            "Heartbeat monitoring",
+            "OCPP message logs",
+            "Sessions at specific charger",
+            "Compare charger performance"
+          ],
+          "dataSources": ["PostgreSQL", "Elasticsearch"]
+        },
+        {
+          "id": "vehicles_analysis",
+          "name": "Vehicles Analysis",
+          "description": "Analyze EV vehicles: lookups by license plate, charging history, port usage (Primary/Secondary), energy and duration metrics, and vehicle comparisons.",
+          "useCases": [
+            "Find vehicle by license plate",
+            "Vehicle charging history",
+            "Port usage analysis",
+            "Vehicle energy metrics",
+            "Compare vehicle performance"
+          ],
+          "dataSources": ["PostgreSQL"]
+        },
+        {
+          "id": "charger-health-monitoring",
+          "name": "Charger Health Monitoring",
+          "description": "Query and analyze pre-calculated EV charger health check results from overnight monitoring. Use for querying charger faults, connectivity problems, and session health issues like zero-energy or low-energy sessions.",
+          "useCases": [
+            "Query charger faults",
+            "Check connectivity issues",
+            "Analyze session health",
+            "Zero-energy session detection",
+            "Filter by charger and date range"
+          ],
+          "dataSources": ["PostgreSQL (secondary)"]
+        },
+        {
+          "id": "fleet-readiness",
+          "name": "Fleet Readiness",
+          "description": "Fleet readiness and vehicles-at-location for EV operations. Use for overnight charging window analysis, listing vehicles that charged at a location, and fleet readiness reports.",
+          "useCases": [
+            "Fleet readiness by location",
+            "Overnight charging analysis",
+            "Vehicles ready by target time",
+            "List vehicles at location",
+            "Fleet readiness reports"
+          ],
+          "dataSources": ["PostgreSQL", "Elasticsearch"]
+        },
+        {
+          "id": "soc-analysis",
+          "name": "SoC Analysis",
+          "description": "Find when EV vehicles reached a target State of Charge percentage during charging. Use for SoC timestamp queries for one or multiple vehicles and analyzing charging completeness over a time window.",
+          "useCases": [
+            "Find when vehicle reached SoC",
+            "Multi-vehicle SoC queries",
+            "Analyze charging completeness",
+            "SoC timestamp tracking",
+            "Target SoC achievement"
+          ],
+          "dataSources": ["PostgreSQL", "Elasticsearch"]
+        },
+        {
+          "id": "power-module-analysis",
+          "name": "Power Module Analysis",
+          "description": "Identify EV chargers with potential power module issues by analyzing OCPP MeterValues Power.Active.Import data. Use for finding chargers that under-deliver power vs site median and real-time power diagnostics.",
+          "useCases": [
+            "Identify underperforming chargers",
+            "Power vs site median comparison",
+            "Real-time power diagnostics",
+            "Rank chargers by power output",
+            "Flag chargers for investigation"
+          ],
+          "dataSources": ["PostgreSQL", "Elasticsearch"]
+        }
+      ]
+    },
+    "general": {
+      "name": "General Utilities",
+      "description": "Schedule tasks, create custom skills, and extend Reasio capabilities",
+      "icon": "🛠️",
+      "skills": [
+        {
+          "id": "scheduled-tasks",
+          "name": "Scheduled Tasks",
+          "description": "Create, manage, and monitor scheduled background tasks (cron jobs). Schedule TypeScript scripts to run on a cron schedule. View run history, stdout/stderr, and trigger immediate execution.",
+          "useCases": [
+            "Schedule TypeScript scripts",
+            "Cron job management",
+            "View run history",
+            "Monitor task execution",
+            "Trigger immediate runs"
+          ],
+          "dataSources": ["Internal"]
+        },
+        {
+          "id": "skill-creator",
+          "name": "Skill Creator",
+          "description": "Guide for creating effective skills. This skill should be used when users want to create a new skill (or update an existing skill) that extends Claude's capabilities with specialized knowledge, workflows, or tool integrations.",
+          "useCases": [
+            "Create new custom skills",
+            "Update existing skills",
+            "Extend Reasio capabilities",
+            "Add specialized knowledge",
+            "Build workflow integrations"
+          ],
+          "dataSources": ["Internal"]
+        }
+      ]
+    }
+  },
+  "stats": {
+    "totalSkills": 22,
+    "ecommerceSkills": 12,
+    "evChargingSkills": 8,
+    "generalSkills": 2
+  }
+}
