@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { Button } from "@/components/ui/button";
 import { Calendar, Menu, X } from "lucide-react";
