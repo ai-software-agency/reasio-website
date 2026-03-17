@@ -45,7 +45,7 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
     <div className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
       <nav className={`max-w-5xl mx-auto bg-background/70 backdrop-blur-xl border border-border/50 rounded-lg transition-all ${scrolled ? "shadow-lg shadow-foreground/5" : "shadow-sm"}`}>
         <div className="px-6 py-3 flex items-center justify-between">
-          <button onClick={() => scrollTo("#hero")} className="cursor-pointer">
+          <button onClick={() => { setMobileOpen(false); if (location.pathname === "/") { window.scrollTo({ top: 0, behavior: "smooth" }); } else { navigate("/"); } }} className="cursor-pointer">
             <WordmarkBoxed size="md" />
           </button>
 
