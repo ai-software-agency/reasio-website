@@ -107,7 +107,7 @@ const Pricing = () => {
             <Switch checked={annual} onCheckedChange={setAnnual} />
             <span className={`text-sm font-medium ${annual ? "text-foreground" : "text-muted-foreground"}`}>Annual</span>
             {annual && (
-              <Badge className="bg-green-100 text-green-700 border-green-200 dark:bg-green-900/30 dark:text-green-400 dark:border-green-800 text-xs">
+              <Badge className="bg-accent text-accent-foreground border-border text-xs">
                 Save 20%
               </Badge>
             )}
@@ -251,7 +251,7 @@ const Pricing = () => {
         </div>
       </section>
 
-      <NewFooter onCtaClick={openCalendly} />
+      <NewFooter />
     </div>
   );
 };
