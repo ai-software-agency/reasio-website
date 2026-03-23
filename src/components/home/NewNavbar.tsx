@@ -12,7 +12,7 @@ const navLinks = [
   { label: "Skills", href: "/skills" },
   { label: "Data Sources", href: "#data-sources" },
   { label: "How It Works", href: "#how-it-works" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Pricing", href: "#pricing" },
 ];
 
 export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
