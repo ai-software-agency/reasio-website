@@ -38,7 +38,7 @@ tiers:
   # ==========================================
   - id: free
     name: Free
-    tagline: Try Reasio, see the magic
+    tagline: Get started with core AI capabilities
     badge: "Limited to first 100 accounts"
     price:
       monthly: 0
@@ -104,7 +104,7 @@ tiers:
   # ==========================================
   - id: growth
     name: Growth
-    tagline: For serious store owners who want data-driven decisions
+    tagline: For teams scaling operations with AI
     badge: Most Popular
     price:
       monthly: 49
@@ -180,7 +180,7 @@ tiers:
   # ==========================================
   - id: business
     name: Business
-    tagline: For agencies and scaling stores
+    tagline: For enterprises with complex workflows
     badge: null
     price:
       monthly: 199
