@@ -383,7 +383,11 @@ feature_matrix:
 # ==========================================
 pricing_faq:
   - question: What counts as a query?
-    answer: A query is any question you ask Reasio that triggers skill execution. Simple follow-ups in the same conversation don't count. Example: "Show me revenue" = 1 query. "Now break that down by city" = still 1 query (same conversation).
+    answer: >-
+      A query is any question you ask Reasio that triggers skill execution.
+      Simple follow-ups in the same conversation don't count.
+      Example: "Show me revenue" = 1 query.
+      "Now break that down by city" = still 1 query (same conversation).
 
   - question: What happens when Free tier reaches 100 signups?
     answer: Once 100 people sign up for Free, that tier closes permanently. New users must start with Growth ($49/month) or try the 14-day free trial.
