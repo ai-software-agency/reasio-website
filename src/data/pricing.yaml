@@ -147,8 +147,33 @@ tiers:
       reason: You hit 50 queries in week 1 and need more
       value: "$49/month = ~$1.60/day for unlimited insights"
 
-    cta: Start 14-Day Free Trial
-    highlighted: true  # Highlight this as recommended
+    cta: Start Free Trial
+    popular: true
+    cta_note: "30% lifetime discount for first 100 paying customers"
+    no_credit_card: true
+    display_features:
+      - label: "500 queries per month"
+        highlighted: false
+      - label: "5 data sources"
+        highlighted: false
+      - label: "10 scheduled background jobs"
+        highlighted: true
+      - label: "Email + chat support"
+        highlighted: false
+      - label: "3 team members"
+        highlighted: false
+      - label: "CSV & interactive exports"
+        highlighted: false
+    display_all_features:
+      - "500 queries/month"
+      - "5 data sources"
+      - "10 scheduled background jobs"
+      - "5 concurrent conversations"
+      - "30-day session history"
+      - "PNG, JSON, CSV & HTML exports"
+      - "Email support (48hr)"
+      - "3 team members"
+      - "Everything in Free"
 
   # ==========================================
   # TIER 3: BUSINESS (AGENCIES & SCALING)
@@ -203,8 +228,47 @@ tiers:
       reason: Need white-label reports OR API OR custom skills
       value: "$199/month for agency-grade features = ~$20/client for 10 clients"
 
-    cta: Start 14-Day Free Trial
-    highlighted: false
+    cta: Contact Sales
+    popular: false
+    cta_note: "White-label options available"
+    no_credit_card: false
+    display_features:
+      - label: "5,000 queries per month"
+        highlighted: false
+      - label: "Unlimited data sources"
+        highlighted: false
+      - label: "50 scheduled background jobs"
+        highlighted: true
+      - label: "Priority support + dedicated success manager"
+        highlighted: false
+      - label: "10 team members"
+        highlighted: false
+      - label: "API access"
+        highlighted: false
+      - label: "White-label reports"
+        highlighted: false
+      - label: "5 custom skills"
+        highlighted: false
+      - label: "Advanced audit logging"
+        highlighted: false
+      - label: "Role-based access control (RBAC)"
+        highlighted: false
+    display_all_features:
+      - "5,000 queries/month"
+      - "Unlimited data sources"
+      - "50 scheduled background jobs"
+      - "Unlimited conversations"
+      - "90-day session history"
+      - "All export formats + PDF & PowerPoint"
+      - "Priority email (24hr) + Slack channel"
+      - "10 team members"
+      - "API access (5,000 calls/month)"
+      - "White-label reports"
+      - "5 custom skills built for you"
+      - "SSO authentication"
+      - "Advanced audit logging"
+      - "Role-based access control"
+      - "Everything in Growth"
 
 # ==========================================
 # ADD-ONS (for Growth and Business tiers)
