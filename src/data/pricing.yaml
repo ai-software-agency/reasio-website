@@ -74,8 +74,30 @@ tiers:
       - 50 queries run out fast (upgrade in week 1)
       - Cannot do multi-source attribution (need 3+ sources)
 
-    cta: Start Free (Limited Spots)
-    highlighted: false
+    cta: Start Free
+    popular: false
+    cta_note: "Limited to first 100 accounts"
+    no_credit_card: true
+    display_features:
+      - label: "50 queries per month"
+        highlighted: false
+      - label: "2 data sources"
+        highlighted: false
+      - label: "AI skills library"
+        highlighted: false
+      - label: "Community support"
+        highlighted: false
+      - label: "1 team member"
+        highlighted: false
+    display_all_features:
+      - "50 queries/month"
+      - "2 data sources"
+      - "All AI skills"
+      - "1 concurrent conversation"
+      - "7-day session history"
+      - "PNG & JSON exports"
+      - "Community support"
+      - "1 team member"
 
   # ==========================================
   # TIER 2: GROWTH (MAIN TIER)
