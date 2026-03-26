@@ -13,131 +13,41 @@ import {
   BadgeCheck,
   GraduationCap,
 } from "lucide-react";
+import yaml from "js-yaml";
+import pricingRaw from "@/data/pricing.yaml?raw";
 
 interface PricingSectionProps {
   onCtaClick: () => void;
 }
 
-const tiers = [
-  {
-    id: "free",
-    name: "Free",
-    tagline: "Get started with core AI capabilities",
-    monthlyPrice: 0,
-    annualPrice: 0,
-    popular: false,
-    cta: "Start Free",
-    ctaNote: "Limited to first 100 accounts",
-    features: [
-      { label: "50 queries per month", highlighted: false },
-      { label: "2 data sources", highlighted: false },
-      { label: "AI skills library", highlighted: false },
-      { label: "Community support", highlighted: false },
-      { label: "1 team member", highlighted: false },
-    ],
-    allFeatures: [
-      "50 queries/month",
-      "2 data sources",
-      "All AI skills",
-      "1 concurrent conversation",
-      "7-day session history",
-      "PNG & JSON exports",
-      "Community support",
-      "1 team member",
-    ],
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    tagline: "For teams scaling operations with AI",
-    monthlyPrice: 49,
-    annualPrice: 470,
-    popular: true,
-    cta: "Start Free Trial",
-    ctaNote: "30% lifetime discount for first 100 paying customers",
-    features: [
-      { label: "500 queries per month", highlighted: false },
-      { label: "5 data sources", highlighted: false },
-      { label: "10 scheduled background jobs", highlighted: true },
-      { label: "Email + chat support", highlighted: false },
-      { label: "3 team members", highlighted: false },
-      { label: "CSV & interactive exports", highlighted: false },
-    ],
-    allFeatures: [
-      "500 queries/month",
-      "5 data sources",
-      "10 scheduled background jobs",
-      "5 concurrent conversations",
-      "30-day session history",
-      "PNG, JSON, CSV & HTML exports",
-      "Email support (48hr)",
-      "3 team members",
-      "Everything in Free",
-    ],
-  },
-  {
-    id: "business",
-    name: "Business",
-    tagline: "For enterprises with complex workflows",
-    monthlyPrice: 199,
-    annualPrice: 1910,
-    popular: false,
-    cta: "Contact Sales",
-    ctaNote: "White-label options available",
-    features: [
-      { label: "5,000 queries per month", highlighted: false },
-      { label: "Unlimited data sources", highlighted: false },
-      { label: "50 scheduled background jobs", highlighted: true },
-      { label: "Priority support + dedicated success manager", highlighted: false },
-      { label: "10 team members", highlighted: false },
-      { label: "API access", highlighted: false },
-      { label: "White-label reports", highlighted: false },
-      { label: "5 custom skills", highlighted: false },
-      { label: "Advanced audit logging", highlighted: false },
-      { label: "Role-based access control (RBAC)", highlighted: false },
-    ],
-    allFeatures: [
-      "5,000 queries/month",
-      "Unlimited data sources",
-      "50 scheduled background jobs",
-      "Unlimited conversations",
-      "90-day session history",
-      "All export formats + PDF & PowerPoint",
-      "Priority email (24hr) + Slack channel",
-      "10 team members",
-      "API access (5,000 calls/month)",
-      "White-label reports",
-      "5 custom skills built for you",
-      "SSO authentication",
-      "Advanced audit logging",
-      "Role-based access control",
-      "Everything in Growth",
-    ],
-  },
-];
+// Parse YAML once at module level
+const pricingData = yaml.load(pricingRaw) as any;
 
-const faqs = [
-  {
-    q: "Can I upgrade or downgrade anytime?",
-    a: "Yes. Upgrades apply immediately with pro-rated billing. Downgrades take effect at the end of your billing cycle. Your data stays accessible throughout.",
-  },
-  {
-    q: "What counts as a query?",
-    a: "Each question or data request to the AI counts as one query. Follow-up questions within the same conversation thread don't consume additional queries.",
-  },
-  {
-    q: "What are background jobs?",
-    a: "Automated scripts that run on a schedule—reports, alerts, and data syncing that execute without manual work. Set them once and they run on your cadence.",
-  },
-  {
-    q: "Do you offer enterprise contracts?",
-    a: "Yes. Contact sales for volume discounts, custom SLAs, and dedicated infrastructure options tailored to your organization.",
-  },
-  {
-    q: "What data sources do you support?",
-    a: "PostgreSQL, MySQL, MongoDB, Shopify, Meta Ads, REST APIs, and 100+ more via Composio. See our Data Sources page for the full list.",
-  },
-];
+const section = pricingData.section;
+const callouts = pricingData.callouts;
+const trustBadges: string[] = pricingData.trust_badges;
+
+const tiers = pricingData.tiers.map((t: any) => ({
+  id: t.id,
+  name: t.name,
+  tagline: t.tagline,
+  monthlyPrice: t.price.monthly,
+  annualPrice: t.price.annual,
+  popular: t.popular ?? false,
+  cta: t.cta,
+  ctaNote: t.cta_note ?? "",
+  noCreditCard: t.no_credit_card ?? false,
+  features: (t.display_features ?? []).map((f: any) => ({
+    label: f.label,
+    highlighted: f.highlighted ?? false,
+  })),
+  allFeatures: (t.display_all_features ?? []) as string[],
+}));
+
+const faqs = (pricingData.pricing_faq ?? []).map((f: any) => ({
+  q: f.question,
+  a: f.answer,
+}));
 
 export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
   const [annual, setAnnual] = useState(false);
@@ -160,17 +70,17 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
       <div className="max-w-6xl mx-auto px-6 md:px-8 py-20 md:py-28">
         {/* Header */}
         <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground text-center">
-          Pricing that scales with your operations
+          {section.headline}
         </h2>
         <p className="text-muted-foreground text-center mt-3 max-w-xl mx-auto">
-          From startups to ecommerce leaders. Choose the plan that fits your team—upgrade anytime.
+          {section.subheadline}
         </p>
 
         {/* Early Adopter Callout */}
         <div className="mt-10 max-w-2xl mx-auto rounded-lg border border-primary/20 bg-primary/5 px-5 py-4 flex items-start gap-3">
           <Clock className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
           <p className="text-sm text-foreground">
-            <span className="font-semibold">Early Adopter Offer:</span> First 100 paying customers get 30% off for life. Lock in your discount before June 30, 2026.
+            <span className="font-semibold">Early Adopter Offer:</span> {callouts.early_adopter}
           </p>
         </div>
 
@@ -255,7 +165,7 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
                     {tier.cta}
                   </Button>
                   <p className="text-xs text-muted-foreground text-center">{tier.ctaNote}</p>
-                  {(tier.id === "free" || tier.id === "growth") && (
+                  {tier.noCreditCard && (
                     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mt-1">
                       <BadgeCheck className="w-3.5 h-3.5" /> No credit card required
                     </span>
@@ -275,23 +185,22 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
 
         {/* Trust Badges */}
         <div className="flex flex-wrap justify-center gap-6 mt-14 text-sm text-muted-foreground">
-          {[
-            { icon: Shield, label: "SOC 2 Type II in progress" },
-            { icon: Shield, label: "GDPR compliant" },
-            { icon: Zap, label: "99.9% uptime SLA (Business)" },
-          ].map(({ icon: Icon, label }) => (
-            <span key={label} className="flex items-center gap-2">
-              <Icon className="w-4 h-4 text-primary" /> {label}
-            </span>
-          ))}
+          {trustBadges.map((label, i) => {
+            const Icon = i < 2 ? Shield : Zap;
+            return (
+              <span key={label} className="flex items-center gap-2">
+                <Icon className="w-4 h-4 text-primary" /> {label}
+              </span>
+            );
+          })}
         </div>
 
         <p className="text-center text-sm text-muted-foreground mt-3">
-          Used by operations teams at <span className="font-medium text-foreground">Hitachi</span>
+          {section.social_proof}
         </p>
 
         <p className="text-center text-sm font-medium text-foreground mt-6">
-          Teams save 40+ hours/month on manual reporting
+          {section.metric}
         </p>
 
         {/* FAQ */}
@@ -319,13 +228,13 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
           <div className="rounded-lg border border-border bg-muted/30 px-5 py-4 flex items-start gap-3">
             <Zap className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
             <p className="text-sm text-foreground">
-              <span className="font-semibold">Free Tier Closing Soon:</span> Only 100 free accounts available. Claim yours before we close signups.
+              <span className="font-semibold">Free Tier Closing Soon:</span> {callouts.free_closing}
             </p>
           </div>
 
           <p className="text-xs text-muted-foreground text-center">
             <GraduationCap className="w-3.5 h-3.5 inline mr-1" />
-            50% discount for nonprofits • 100% free for students with valid .edu email
+            {callouts.discounts_note}
           </p>
         </div>
       </div>
