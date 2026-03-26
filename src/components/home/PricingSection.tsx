@@ -13,131 +13,41 @@ import {
   BadgeCheck,
   GraduationCap,
 } from "lucide-react";
+import yaml from "js-yaml";
+import pricingRaw from "@/data/pricing.yaml?raw";
 
 interface PricingSectionProps {
   onCtaClick: () => void;
 }
 
-const tiers = [
-  {
-    id: "free",
-    name: "Free",
-    tagline: "Get started with core AI capabilities",
-    monthlyPrice: 0,
-    annualPrice: 0,
-    popular: false,
-    cta: "Start Free",
-    ctaNote: "Limited to first 100 accounts",
-    features: [
-      { label: "50 queries per month", highlighted: false },
-      { label: "2 data sources", highlighted: false },
-      { label: "AI skills library", highlighted: false },
-      { label: "Community support", highlighted: false },
-      { label: "1 team member", highlighted: false },
-    ],
-    allFeatures: [
-      "50 queries/month",
-      "2 data sources",
-      "All AI skills",
-      "1 concurrent conversation",
-      "7-day session history",
-      "PNG & JSON exports",
-      "Community support",
-      "1 team member",
-    ],
-  },
-  {
-    id: "growth",
-    name: "Growth",
-    tagline: "For teams scaling operations with AI",
-    monthlyPrice: 49,
-    annualPrice: 470,
-    popular: true,
-    cta: "Start Free Trial",
-    ctaNote: "30% lifetime discount for first 100 paying customers",
-    features: [
-      { label: "500 queries per month", highlighted: false },
-      { label: "5 data sources", highlighted: false },
-      { label: "10 scheduled background jobs", highlighted: true },
-      { label: "Email + chat support", highlighted: false },
-      { label: "3 team members", highlighted: false },
-      { label: "CSV & interactive exports", highlighted: false },
-    ],
-    allFeatures: [
-      "500 queries/month",
-      "5 data sources",
-      "10 scheduled background jobs",
-      "5 concurrent conversations",
-      "30-day session history",
-      "PNG, JSON, CSV & HTML exports",
-      "Email support (48hr)",
-      "3 team members",
-      "Everything in Free",
-    ],
-  },
-  {
-    id: "business",
-    name: "Business",
-    tagline: "For enterprises with complex workflows",
-    monthlyPrice: 199,
-    annualPrice: 1910,
-    popular: false,
-    cta: "Contact Sales",
-    ctaNote: "White-label options available",
-    features: [
-      { label: "5,000 queries per month", highlighted: false },
-      { label: "Unlimited data sources", highlighted: false },
-      { label: "50 scheduled background jobs", highlighted: true },
-      { label: "Priority support + dedicated success manager", highlighted: false },
-      { label: "10 team members", highlighted: false },
-      { label: "API access", highlighted: false },
-      { label: "White-label reports", highlighted: false },
-      { label: "5 custom skills", highlighted: false },
-      { label: "Advanced audit logging", highlighted: false },
-      { label: "Role-based access control (RBAC)", highlighted: false },
-    ],
-    allFeatures: [
-      "5,000 queries/month",
-      "Unlimited data sources",
-      "50 scheduled background jobs",
-      "Unlimited conversations",
-      "90-day session history",
-      "All export formats + PDF & PowerPoint",
-      "Priority email (24hr) + Slack channel",
-      "10 team members",
-      "API access (5,000 calls/month)",
-      "White-label reports",
-      "5 custom skills built for you",
-      "SSO authentication",
-      "Advanced audit logging",
-      "Role-based access control",
-      "Everything in Growth",
-    ],
-  },
-];
+// Parse YAML once at module level
+const pricingData = yaml.load(pricingRaw) as any;
 
-const faqs = [
-  {
-    q: "Can I upgrade or downgrade anytime?",
-    a: "Yes. Upgrades apply immediately with pro-rated billing. Downgrades take effect at the end of your billing cycle. Your data stays accessible throughout.",
-  },
-  {
-    q: "What counts as a query?",
-    a: "Each question or data request to the AI counts as one query. Follow-up questions within the same conversation thread don't consume additional queries.",
-  },
-  {
-    q: "What are background jobs?",
-    a: "Automated scripts that run on a schedule—reports, alerts, and data syncing that execute without manual work. Set them once and they run on your cadence.",
-  },
-  {
-    q: "Do you offer enterprise contracts?",
-    a: "Yes. Contact sales for volume discounts, custom SLAs, and dedicated infrastructure options tailored to your organization.",
-  },
-  {
-    q: "What data sources do you support?",
-    a: "PostgreSQL, MySQL, MongoDB, Shopify, Meta Ads, REST APIs, and 100+ more via Composio. See our Data Sources page for the full list.",
-  },
-];
+const section = pricingData.section;
+const callouts = pricingData.callouts;
+const trustBadges: string[] = pricingData.trust_badges;
+
+const tiers = pricingData.tiers.map((t: any) => ({
+  id: t.id,
+  name: t.name,
+  tagline: t.tagline,
+  monthlyPrice: t.price.monthly,
+  annualPrice: t.price.annual,
+  popular: t.popular ?? false,
+  cta: t.cta,
+  ctaNote: t.cta_note ?? "",
+  noCreditCard: t.no_credit_card ?? false,
+  features: (t.display_features ?? []).map((f: any) => ({
+    label: f.label,
+    highlighted: f.highlighted ?? false,
+  })),
+  allFeatures: (t.display_all_features ?? []) as string[],
+}));
+
+const faqs = (pricingData.pricing_faq ?? []).map((f: any) => ({
+  q: f.question,
+  a: f.answer,
+}));
 
 export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
   const [annual, setAnnual] = useState(false);
