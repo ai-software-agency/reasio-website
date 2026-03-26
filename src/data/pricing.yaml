@@ -38,7 +38,7 @@ tiers:
   # ==========================================
   - id: free
     name: Free
-    tagline: Try Reasio, see the magic
+    tagline: Get started with core AI capabilities
     badge: "Limited to first 100 accounts"
     price:
       monthly: 0
@@ -104,7 +104,7 @@ tiers:
   # ==========================================
   - id: growth
     name: Growth
-    tagline: For serious store owners who want data-driven decisions
+    tagline: For teams scaling operations with AI
     badge: Most Popular
     price:
       monthly: 49
@@ -180,7 +180,7 @@ tiers:
   # ==========================================
   - id: business
     name: Business
-    tagline: For agencies and scaling stores
+    tagline: For enterprises with complex workflows
     badge: null
     price:
       monthly: 199
@@ -383,7 +383,11 @@ feature_matrix:
 # ==========================================
 pricing_faq:
   - question: What counts as a query?
-    answer: A query is any question you ask Reasio that triggers skill execution. Simple follow-ups in the same conversation don't count. Example: "Show me revenue" = 1 query. "Now break that down by city" = still 1 query (same conversation).
+    answer: >-
+      A query is any question you ask Reasio that triggers skill execution.
+      Simple follow-ups in the same conversation don't count.
+      Example: "Show me revenue" = 1 query.
+      "Now break that down by city" = still 1 query (same conversation).
 
   - question: What happens when Free tier reaches 100 signups?
     answer: Once 100 people sign up for Free, that tier closes permanently. New users must start with Growth ($49/month) or try the 14-day free trial.
@@ -419,12 +423,12 @@ value_props:
   growth:
     headline: "Stop wasting 8 hours/week on manual reports"
     roi_example: "Growth tier = $49/month. Saves 8 hours/week = 32 hours/month. At $50/hr, that's $1,600/month saved. ROI: 32x"
-    customer_quote: "I used to spend every Monday morning building reports. Now Reasio does it in 30 seconds." - Sarah, Shopify store owner
+    customer_quote: '"I used to spend every Monday morning building reports. Now Reasio does it in 30 seconds." - Sarah, Shopify store owner'
 
   business:
     headline: "Agency-grade analytics without the enterprise price tag"
     roi_example: "Business tier = $199/month for 10 clients = $20/client. Saves 3 hours/week per client. At $100/hr agency rate, that's $12,000/month saved. ROI: 60x"
-    customer_quote: "We manage 8 e-commerce clients. Reasio white-label reports save us 24 hours/week of manual work." - Mike, Marketing Agency
+    customer_quote: '"We manage 8 e-commerce clients. Reasio white-label reports save us 24 hours/week of manual work." - Mike, Marketing Agency'
 
 # ==========================================
 # CALL-TO-ACTION MESSAGES
