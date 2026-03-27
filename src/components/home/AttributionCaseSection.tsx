@@ -1,9 +1,18 @@
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+
 export const AttributionCaseSection = () => {
+  const handleCtaClick = () => {
+    if (window.Calendly) {
+      window.Calendly.initPopupWidget({ url: 'https://calendly.com/bdeol2/quick-chat' });
+    }
+  };
+
   return (
     <section className="border-b border-border bg-muted/10">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28">
         <h2 className="font-display text-2xl md:text-3xl font-medium text-foreground mb-12">
-          Use case: Why Meta says you're profitable, but you're not
+          Meta says your ROAS is 3.5x. Your bank account says break-even. Here's why.
         </h2>
 
         <div className="grid md:grid-cols-2 gap-8">
@@ -57,6 +66,13 @@ export const AttributionCaseSection = () => {
               ))}
             </div>
           </div>
+        </div>
+
+        <div className="text-center mt-12">
+          <Button size="lg" onClick={handleCtaClick} className="gap-2 shadow-md shadow-primary/20">
+            See what Reasio finds in your account
+            <ArrowRight className="w-4 h-4" />
+          </Button>
         </div>
       </div>
     </section>

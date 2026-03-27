@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Calendar, Briefcase, ShoppingBag, BarChart3 } from "lucide-react";
+import { ArrowRight, ShoppingBag, BarChart3, Zap } from "lucide-react";
 
 interface SkillsSectionProps {
   onCtaClick: () => void;
@@ -8,33 +8,18 @@ interface SkillsSectionProps {
 
 const skills = [
   {
-    title: "SaaS Analytics",
-    icon: Briefcase,
-    learnMoreHref: "/skills",
-    learnMoreType: "link" as const,
-    items: [
-      "Revenue metrics (MRR, ARR, growth rate)",
-      "Churn analysis by cohort",
-      "Customer lifetime value",
-      "Retention curves",
-      "Subscription analytics",
-    ],
-  },
-  {
     title: "Ecommerce Analytics",
     icon: ShoppingBag,
     label: "12 Pre-Built Skills",
     learnMoreHref: "/skills",
     learnMoreType: "link" as const,
     items: [
-      "Order analysis & trends",
-      "Customer segmentation",
-      "Product performance",
-      "Cart abandonment",
-      "Marketing attribution (Meta → Shopify)",
-      "Campaign ROAS optimization",
+      "True ROAS (Meta → Shopify)",
       "Fraud detection",
+      "Cart abandonment recovery",
       "Geographic analysis",
+      "Customer segmentation",
+      "+ 7 more",
     ],
   },
   {
@@ -44,10 +29,22 @@ const skills = [
     learnMoreType: "link" as const,
     items: [
       "Cross-platform attribution",
-      "True ROAS calculation",
-      "Campaign performance",
-      "Ad spend optimization",
-      "Traffic source analysis",
+      "Campaign optimizer",
+      "Ad spend analysis",
+      "Traffic source breakdown",
+    ],
+  },
+  {
+    title: "Operations",
+    icon: Zap,
+    label: "Live at Hitachi Zero Carbon",
+    learnMoreHref: "/skills",
+    learnMoreType: "link" as const,
+    items: [
+      "Fleet readiness reports",
+      "Charger health monitoring",
+      "Real-time anomaly detection",
+      "Custom skills for your domain",
     ],
   },
 ];
@@ -73,7 +70,7 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
             <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span> How to calculate the answers</li>
             <li className="flex items-start gap-2"><span className="text-primary mt-0.5">•</span> Best practices for analysis</li>
           </ul>
-          <p>Just connect your data and ask questions. The skills handle the rest.</p>
+          <p>Connect your data. Ask a question. The answer is waiting.</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -118,8 +115,8 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
 
         <div className="text-center">
           <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-            <Calendar className="w-4 h-4" />
-            Request Concierge Setup
+            Start Free
+            <ArrowRight className="w-4 h-4" />
           </Button>
         </div>
       </div>

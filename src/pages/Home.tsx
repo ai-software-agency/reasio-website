@@ -1,13 +1,9 @@
 import { NewNavbar } from "@/components/home/NewNavbar";
 import { NewHeroSection } from "@/components/home/NewHeroSection";
+import { SocialProofBar } from "@/components/home/SocialProofBar";
 import { NewProblemSection } from "@/components/home/NewProblemSection";
-import { SkillsSection } from "@/components/home/SkillsSection";
-import { NewHowItWorks } from "@/components/home/NewHowItWorks";
-import { DataSourcesSection } from "@/components/home/DataSourcesSection";
-import { LiveDataSection } from "@/components/home/LiveDataSection";
 import { AttributionCaseSection } from "@/components/home/AttributionCaseSection";
-import { DeveloperSection } from "@/components/home/DeveloperSection";
-import { ComparisonSection } from "@/components/home/ComparisonSection";
+import { SkillsSection } from "@/components/home/SkillsSection";
 import { PricingSection } from "@/components/home/PricingSection";
 import { BetaCTASection } from "@/components/home/BetaCTASection";
 import { NewFooter } from "@/components/home/NewFooter";
@@ -33,14 +29,10 @@ const Home = () => {
       <div className="h-20" />
 
       <NewHeroSection onCtaClick={openCalendly} />
+      <SocialProofBar />
       <NewProblemSection />
-      <SkillsSection onCtaClick={openCalendly} />
-      <NewHowItWorks />
-      <DataSourcesSection />
-      <LiveDataSection />
       <AttributionCaseSection />
-      <DeveloperSection />
-      <ComparisonSection />
+      <SkillsSection onCtaClick={openCalendly} />
       <PricingSection onCtaClick={openCalendly} />
       <BetaCTASection onCtaClick={openCalendly} />
       <NewFooter />

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Calendar, Star } from "lucide-react";
+import { ArrowRight, Star } from "lucide-react";
 
 interface NewHeroSectionProps {
   onCtaClick: () => void;
@@ -11,16 +11,15 @@ export const NewHeroSection = ({ onCtaClick }: NewHeroSectionProps) => {
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
         <div className="max-w-3xl">
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-foreground mb-6 leading-[1.1]">
-            <span className="block">Pre-built analytics expertise for your data.</span>
-            <span className="block">Developer-first. Skills-first. No dashboards.</span>
+            <span className="block">Every data team rebuilds the same dashboards from scratch.</span>
+            <span className="block">Yours shouldn't have to.</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 leading-relaxed">
-            Connect your databases and APIs to get domain-specific analytical skills for SaaS, ecommerce, and marketing. Built for technical teams who value power over simplicity.
+            Reasio connects to your Shopify store, Meta Ads, and databases. Ask questions in plain English — "What's my true ROAS?" or "Which campaigns are losing money?" — and get answers with charts in seconds.
           </p>
           <div className="flex flex-col sm:flex-row items-start gap-4">
             <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-              <Calendar className="w-4 h-4" />
-              Request Concierge Setup
+              Start Free — Limited Spots
             </Button>
             <Button variant="outline" size="lg" className="gap-2 text-muted-foreground hover:text-foreground">
               Watch Demo (90s)
@@ -39,19 +38,22 @@ export const NewHeroSection = ({ onCtaClick }: NewHeroSectionProps) => {
           </div>
           <div className="p-6 space-y-4 font-mono text-sm">
             <div className="text-muted-foreground">
-              <span className="text-primary">→</span> What's my MRR growth over the last 6 months?
+              <span className="text-primary">→</span> What's my true ROAS from Meta Ads last month?
             </div>
             <div className="border-l-2 border-primary/30 pl-4 space-y-2">
-              <div className="text-foreground">Analyzing Stripe subscription data...</div>
-              <div className="text-muted-foreground text-xs">skills: [mrr_calculation, growth_trend, cohort_analysis]</div>
-              <div className="mt-3 grid grid-cols-6 gap-1 items-end h-20">
-                {[35, 42, 48, 55, 61, 72].map((h, i) => (
-                  <div key={i} className="bg-primary/20 rounded-t" style={{ height: `${h}%` }}>
-                    <div className="bg-primary rounded-t h-full opacity-60" />
-                  </div>
-                ))}
+              <div className="text-foreground">Connecting Shopify + Meta Ads...</div>
+              <div className="text-muted-foreground text-xs">skills: [attribution_analysis, true_roas, shopify_orders, meta_ads]</div>
+              <div className="mt-3 space-y-2">
+                <div className="flex justify-between text-xs">
+                  <span className="text-muted-foreground">Meta Reports:</span>
+                  <span className="text-foreground">$12,450 → $43,200 = <span className="text-muted-foreground">3.47x ROAS</span></span>
+                </div>
+                <div className="flex justify-between text-xs">
+                  <span className="text-muted-foreground">Actual (Shopify):</span>
+                  <span className="text-foreground">$12,450 → $28,900 = <span className="text-primary font-semibold">2.32x ROAS</span></span>
+                </div>
               </div>
-              <div className="text-foreground mt-2">MRR grew <span className="text-primary font-semibold">+18.2%</span> over 6 months. Strongest growth in Month 5 (+11.4%).</div>
+              <div className="text-foreground mt-2">Gap: <span className="text-destructive font-semibold">-$14,300</span> over-attribution. Best day: Thursday (6.97x).</div>
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { WordmarkBoxed } from "@/components/logos/WordmarkBoxed";
 import { Button } from "@/components/ui/button";
-import { Calendar, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 
 interface NewNavbarProps {
   onCtaClick: () => void;
@@ -10,8 +10,6 @@ interface NewNavbarProps {
 
 const navLinks = [
   { label: "Skills", href: "/skills" },
-  { label: "Data Sources", href: "#data-sources" },
-  { label: "How It Works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
 ];
 
@@ -61,8 +59,8 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
               </button>
             ))}
             <Button size="default" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-              <Calendar className="w-4 h-4" />
-              Request Concierge Setup
+              Start Free
+              <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
 
@@ -85,8 +83,8 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
               </button>
             ))}
             <Button size="default" onClick={onCtaClick} className="gap-2 w-full shadow-md shadow-primary/20">
-              <Calendar className="w-4 h-4" />
-              Request Concierge Setup
+              Start Free
+              <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
         )}

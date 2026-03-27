@@ -76,7 +76,7 @@ tiers:
 
     cta: Start Free
     popular: false
-    cta_note: "Limited to first 100 accounts"
+    cta_note: "Limited to first 100 accounts — 23 spots remaining"
     no_credit_card: true
     display_features:
       - label: "50 queries per month"
@@ -147,9 +147,9 @@ tiers:
       reason: You hit 50 queries in week 1 and need more
       value: "$49/month = ~$1.60/day for unlimited insights"
 
-    cta: Start Free Trial
+    cta: Start Free — 30% off for life
     popular: true
-    cta_note: "30% lifetime discount for first 100 paying customers"
+    cta_note: "Limited to first 100 paying customers"
     no_credit_card: true
     display_features:
       - label: "500 queries per month"
@@ -382,39 +382,11 @@ feature_matrix:
 # PRICING FAQ
 # ==========================================
 pricing_faq:
-  - question: What counts as a query?
-    answer: >-
-      A query is any question you ask Reasio that triggers skill execution.
-      Simple follow-ups in the same conversation don't count.
-      Example: "Show me revenue" = 1 query.
-      "Now break that down by city" = still 1 query (same conversation).
+  - question: Is it really free to start?
+    answer: Yes! The Free tier is 100% free forever with no credit card required. Limited to the first 100 signups. All paid plans also include a 14-day free trial with full access to all features.
 
-  - question: What happens when Free tier reaches 100 signups?
-    answer: Once 100 people sign up for Free, that tier closes permanently. New users must start with Growth ($49/month) or try the 14-day free trial.
-
-  - question: Can I upgrade or downgrade anytime?
-    answer: Yes! Upgrade instantly and get charged pro-rata. Downgrade takes effect at the end of your billing cycle. Your data remains accessible during downgrade.
-
-  - question: What happens if I exceed my query limit?
+  - question: What happens when I exceed my query limit?
     answer: We'll notify you at 80% usage. At 100%, you can purchase additional queries ($10 per 100) or upgrade to the next tier. Your data and conversations remain accessible.
-
-  - question: Do you offer refunds?
-    answer: Yes, 14-day money-back guarantee on all paid plans. No questions asked. Just email us.
-
-  - question: What's included in the 14-day free trial?
-    answer: All paid plans include a 14-day free trial with full access to all features. No credit card required to start.
-
-  - question: Can I connect multiple Shopify stores on one account?
-    answer: Yes! Each store counts as 1 data source. Growth tier supports 5 data sources, Business supports unlimited.
-
-  - question: What if I need more than 5 custom skills (Business tier)?
-    answer: Additional custom skills are $500 each (one-time fee, 2-4 week turnaround). Or contact us for Enterprise pricing with unlimited custom skills.
-
-  - question: Do data source connections count against my limit?
-    answer: Yes. One Shopify store + one Meta Ads account = 2 data sources. Free tier supports 2, Growth supports 5, Business is unlimited.
-
-  - question: Is the early adopter discount really lifetime?
-    answer: Yes! First 100 paying customers get 30% off forever. Even if you upgrade tiers later, the discount stays. Expires June 30, 2026.
 
 # ==========================================
 # VALUE PROPOSITIONS PER TIER
