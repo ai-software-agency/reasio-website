@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ShoppingBag, BarChart3, Zap } from "lucide-react";
 
 interface SkillsSectionProps {
-  onCtaClick: () => void;
+  onCtaClick?: () => void;
 }
 
 const skills = [
@@ -114,9 +114,11 @@ export const SkillsSection = ({ onCtaClick }: SkillsSectionProps) => {
         </div>
 
         <div className="text-center">
-          <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-            Start Free
-            <ArrowRight className="w-4 h-4" />
+          <Button size="lg" asChild className="gap-2 shadow-md shadow-primary/20">
+            <a href="https://app.reasio.ai/sign-up" target="_blank" rel="noopener noreferrer">
+              Start Free
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </Button>
         </div>
       </div>

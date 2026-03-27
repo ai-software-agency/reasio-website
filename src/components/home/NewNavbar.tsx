@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 interface NewNavbarProps {
-  onCtaClick: () => void;
+  onCtaClick?: () => void;
 }
 
 const navLinks = [
@@ -58,9 +58,11 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
                 {link.label}
               </button>
             ))}
-            <Button size="default" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-              Start Free
-              <ArrowRight className="w-4 h-4" />
+            <Button size="default" asChild className="gap-2 shadow-md shadow-primary/20">
+              <a href="https://app.reasio.ai/sign-up" target="_blank" rel="noopener noreferrer">
+                Start Free
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </Button>
           </div>
 
@@ -82,9 +84,11 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
                 {link.label}
               </button>
             ))}
-            <Button size="default" onClick={onCtaClick} className="gap-2 w-full shadow-md shadow-primary/20">
-              Start Free
-              <ArrowRight className="w-4 h-4" />
+            <Button size="default" asChild className="gap-2 w-full shadow-md shadow-primary/20">
+              <a href="https://app.reasio.ai/sign-up" target="_blank" rel="noopener noreferrer">
+                Start Free
+                <ArrowRight className="w-4 h-4" />
+              </a>
             </Button>
           </div>
         )}

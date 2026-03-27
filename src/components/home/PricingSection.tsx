@@ -156,14 +156,27 @@ export const PricingSection = ({ onCtaClick }: PricingSectionProps) => {
                 </CardContent>
 
                 <CardFooter className="flex-col gap-2 pt-4">
-                  <Button
-                    onClick={onCtaClick}
-                    size="lg"
-                    variant={tier.popular ? "default" : "outline"}
-                    className={`w-full ${tier.popular ? "shadow-md shadow-primary/20" : ""}`}
-                  >
-                    {tier.cta}
-                  </Button>
+                  {tier.cta === "Contact Sales" ? (
+                    <Button
+                      onClick={onCtaClick}
+                      size="lg"
+                      variant={tier.popular ? "default" : "outline"}
+                      className={`w-full ${tier.popular ? "shadow-md shadow-primary/20" : ""}`}
+                    >
+                      {tier.cta}
+                    </Button>
+                  ) : (
+                    <Button
+                      asChild
+                      size="lg"
+                      variant={tier.popular ? "default" : "outline"}
+                      className={`w-full ${tier.popular ? "shadow-md shadow-primary/20" : ""}`}
+                    >
+                      <a href="https://app.reasio.ai/sign-up" target="_blank" rel="noopener noreferrer">
+                        {tier.cta}
+                      </a>
+                    </Button>
+                  )}
                   <p className="text-xs text-muted-foreground text-center">{tier.ctaNote}</p>
                   {tier.noCreditCard && (
                     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground mt-1">

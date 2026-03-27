@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
 
 interface BetaCTASectionProps {
-  onCtaClick: () => void;
+  onCtaClick?: () => void;
 }
 
-export const BetaCTASection = ({ onCtaClick }: BetaCTASectionProps) => {
+export const BetaCTASection = ({ }: BetaCTASectionProps) => {
   return (
     <section className="border-b border-border bg-primary/5">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-28 text-center">
@@ -16,8 +16,10 @@ export const BetaCTASection = ({ onCtaClick }: BetaCTASectionProps) => {
           Ask your first question. See what you've been missing.
         </p>
 
-        <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-          Start Free — No credit card required
+        <Button size="lg" asChild className="gap-2 shadow-md shadow-primary/20">
+          <a href="https://app.reasio.ai/sign-up" target="_blank" rel="noopener noreferrer">
+            Start Free — No credit card required
+          </a>
         </Button>
 
         <p className="text-sm text-muted-foreground mt-4">

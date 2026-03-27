@@ -2,10 +2,10 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Star } from "lucide-react";
 
 interface NewHeroSectionProps {
-  onCtaClick: () => void;
+  onCtaClick?: () => void;
 }
 
-export const NewHeroSection = ({ onCtaClick }: NewHeroSectionProps) => {
+export const NewHeroSection = ({ }: NewHeroSectionProps) => {
   return (
     <section id="hero" className="border-b border-border">
       <div className="max-w-5xl mx-auto px-6 md:px-8 py-20 md:py-32">
@@ -18,8 +18,10 @@ export const NewHeroSection = ({ onCtaClick }: NewHeroSectionProps) => {
             Reasio connects to your Shopify store, Meta Ads, and databases. Ask questions in plain English — "What's my true ROAS?" or "Which campaigns are losing money?" — and get answers with charts in seconds.
           </p>
           <div className="flex flex-col sm:flex-row items-start gap-4">
-            <Button size="lg" onClick={onCtaClick} className="gap-2 shadow-md shadow-primary/20">
-              Start Free — Limited Spots
+            <Button size="lg" asChild className="gap-2 shadow-md shadow-primary/20">
+              <a href="https://app.reasio.ai/sign-up" target="_blank" rel="noopener noreferrer">
+                Start Free — Limited Spots
+              </a>
             </Button>
             <Button variant="outline" size="lg" className="gap-2 text-muted-foreground hover:text-foreground">
               Watch Demo (90s)
