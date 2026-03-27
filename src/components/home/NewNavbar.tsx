@@ -11,6 +11,7 @@ interface NewNavbarProps {
 const navLinks = [
   { label: "Skills", href: "/skills" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Book a Call", href: "calendly", special: true },
 ];
 
 export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
@@ -27,7 +28,11 @@ export const NewNavbar = ({ onCtaClick }: NewNavbarProps) => {
 
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
-    if (href.startsWith("#")) {
+    if (href === "calendly") {
+      if (window.Calendly) {
+        window.Calendly.initPopupWidget({ url: 'https://calendly.com/bdeol2/quick-chat' });
+      }
+    } else if (href.startsWith("#")) {
       if (location.pathname === "/") {
         const el = document.querySelector(href);
         if (el) el.scrollIntoView({ behavior: "smooth" });
